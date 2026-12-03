@@ -1,2 +1,11 @@
-# MWHE_PRACTICA_FINAL
-Práctica Final - Jaime Amaya Sánchez, Martina García Blasco, Aitor Ochoa Arrastio y Alena Robles Padua - G41
+# Proyecto final: web con *scroll storytelling*
+
+**Asignatura:** Maquetación Web con Hojas de Estilo\
+**Grupo:** 4.1
+
+## Equipo
+
+- Jaime Amaya Sánchez
+- Martina García Blasco
+- Aitor Ochoa Arrastio
+- Alena Robles Padua
