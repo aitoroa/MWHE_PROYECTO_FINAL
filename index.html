@@ -1,83 +1,130 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LEGO | Pieza a pieza</title>
-  <link rel="icon" type="image/webp" href="images/favicon.webp">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGO | Pieza a pieza</title>
+    <link rel="icon" type="image/webp" href="media/fotos/favicon.webp">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme {
-      --color-lego-red: #d01012;
-      --color-lego-red-dark: #a30c0e;
-      --color-lego-yellow: #ffd500;
-      --color-lego-blue: #006cb7;
-      --color-lego-black: #1b1b1b;
-      --color-lego-white: #ffffff;
-      --font-display: "Bungee", sans-serif;
-      --font-title: "Fredoka", sans-serif;
-      --font-body: "Plus Jakarta Sans", sans-serif;
-      --font-pixel: "Silkscreen", monospace;
-    }
-  </style>
-  <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+            @theme {
+            --color-lego-red: #d01012;
+            --color-lego-red-dark: #a30c0e;
+            --color-lego-yellow: #ffd500;
+            --color-lego-blue: #006cb7;
+            --color-lego-black: #1b1b1b;
+            --color-lego-white: #ffffff;
+            --font-display: "Bungee", sans-serif;
+            --font-title: "Fredoka", sans-serif;
+            --font-body: "Plus Jakarta Sans", sans-serif;
+            --font-pixel: "Silkscreen", monospace;
+        }
+    </style>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body id="top">
 
-  <header class="fixed inset-x-0 top-0 z-50 border-b-4 border-lego-yellow bg-lego-black text-lego-white">
-    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8" aria-label="Principal">
-      <a href="index.html" class="brand" aria-label="LEGO, ir al inicio">
-        <img src="images/logo-lego.webp" alt="" width="40" height="40" class="h-10 w-10 rounded-sm">
-      </a>
-
-      <button id="nav-toggle" type="button" class="nav-btn md:hidden"
-              aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
-
-      <ul id="nav-menu" class="nav-menu absolute inset-x-0 top-full flex flex-col gap-1 bg-lego-black px-4 pb-6 pt-2 md:static md:flex-row md:items-center md:gap-2 md:bg-transparent md:p-0">
-        <li><a href="index.html" class="nav-link" aria-current="page">Inicio</a></li>
-        <li><a href="universos.html" class="nav-link">Universos</a></li>
-        <li><a href="fabrica.html" class="nav-link">La fábrica</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main class="pt-16">
-    <!-- ¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡Aquí van las secciones de cada uno!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
-  </main>
-
-  <footer class="footer relative bg-lego-red pb-6 pt-12 font-body text-lego-white">
-    <div class="mx-auto grid max-w-7xl gap-8 px-4 md:grid-cols-3 md:px-8">
-      <div>
-        <a href="index.html" aria-label="LEGO, ir al inicio">
-          <img src="images/logo-lego.webp" alt="" width="56" height="56" class="h-14 w-14 rounded-sm">
+    <header class="fixed inset-x-0 top-0 z-50 border-b-4 border-lego-yellow bg-lego-black text-lego-white">
+        <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8" aria-label="Principal">
+        <a href="index.html" class="brand" aria-label="LEGO, ir al inicio">
+            <img src="media/fotos/logo-lego.webp" alt="" width="40" height="40" class="h-10 w-10 rounded-sm">
         </a>
-        <p class="mt-2 text-sm">Descubre la marca pieza a pieza.</p>
-      </div>
-      <nav aria-label="Pie de página">
-        <h2 class="font-title text-lg font-semibold text-lego-yellow">Navegación</h2>
-        <ul class="mt-2 space-y-1 text-sm">
-          <li><a class="foot-link" href="index.html">Inicio</a></li>
-          <li><a class="foot-link" href="universos.html">Universos</a></li>
-          <li><a class="foot-link" href="fabrica.html">La fábrica</a></li>
+
+        <button id="nav-toggle" type="button" class="nav-btn md:hidden"
+                aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+
+        <ul id="nav-menu" class="nav-menu absolute inset-x-0 top-full flex flex-col gap-1 bg-lego-black px-4 pb-6 pt-2 md:static md:flex-row md:items-center md:gap-2 md:bg-transparent md:p-0">
+            <li><a href="index.html" class="nav-link" aria-current="page">Inicio</a></li>
+            <li><a href="universos.html" class="nav-link">Universos</a></li>
+            <li><a href="fabrica.html" class="nav-link">La fábrica</a></li>
         </ul>
-      </nav>
-      <div>
-        <h2 class="font-title text-lg font-semibold text-lego-yellow">Equipo</h2>
-        <p class="mt-2 text-sm">Alena Robles, Jaime Amaya, Martina García y Aitor Ochoa</p>
-        <a class="foot-link mt-2 inline-block text-sm" href="https://github.com/ORG/REPO" target="_blank" rel="noopener">Repositorio en GitHub</a>
-      </div>
-    </div>
-    <div class="mx-auto mt-8 flex max-w-7xl flex-col gap-2 border-t border-lego-white/40 px-4 pt-4 text-xs md:flex-row md:items-center md:justify-between md:px-8">
-      <p>Proyecto académico, UDIT 2026/27. LEGO® es marca registrada del Grupo LEGO, que no está afiliado a esta web.</p>
-      <a class="foot-link font-pixel" href="#top">Volver arriba ↑</a>
-    </div>
-  </footer>
+        </nav>
+    </header>
+
+    <main class="pt-16">
+        <!-- ¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡Aquí van las secciones de cada uno!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+    </main>
+
+    <footer class="footer relative bg-lego-red pb-6 pt-12 font-body text-lego-white">
+        <div class="mx-auto max-w-7xl px-4 md:px-8">
+
+            <div class="grid gap-8 md:grid-cols-[1fr_3fr]">
+                <div>
+                    <a href="index.html" aria-label="LEGO, ir al inicio">
+                        <img src="media/fotos/logo-lego.webp" alt="" width="56" height="56" class="h-14 w-14 rounded-sm">
+                    </a>
+                    <p class="mt-2 text-sm">Descubre la marca pieza a pieza.</p>
+                    <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-pixel text-xs" aria-label="Redes sociales">
+                        <li><a class="foot-link" href="https://www.instagram.com/lego" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a class="foot-link" href="https://www.youtube.com/lego" target="_blank" rel="noopener">YouTube</a></li>
+                        <li><a class="foot-link" href="https://www.tiktok.com/@lego" target="_blank" rel="noopener">TikTok</a></li>
+                        <li><a class="foot-link" href="https://www.facebook.com/LEGO" target="_blank" rel="noopener">Facebook</a></li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+                    <nav aria-label="Quiénes somos">
+                        <h2 class="font-title text-lg font-semibold text-lego-yellow">Quiénes somos</h2>
+                        <ul class="mt-2 space-y-1 text-sm">
+                            <li><a class="foot-link" href="https://www.lego.com/es-es/aboutus" target="_blank" rel="noopener">Sobre LEGO</a></li>
+                            <li><a class="foot-link" href="https://www.lego.com/es-es/aboutus" target="_blank" rel="noopener">Sostenibilidad</a></li>
+                            <li><a class="foot-link" href="https://www.lego.com/es-es/aboutus" target="_blank" rel="noopener">Empleo</a></li>
+                        </ul>
+                    </nav>
+                    <nav aria-label="Atención al cliente">
+                        <h2 class="font-title text-lg font-semibold text-lego-yellow">Atención al cliente</h2>
+                        <ul class="mt-2 space-y-1 text-sm">
+                            <li><a class="foot-link" href="https://www.lego.com/es-es/service" target="_blank" rel="noopener">Contacto</a></li>
+                            <li><a class="foot-link" href="https://www.lego.com/es-es/service" target="_blank" rel="noopener">Preguntas frecuentes</a></li>
+                            <li><a class="foot-link" href="https://www.lego.com/es-es/service" target="_blank" rel="noopener">Instrucciones</a></li>
+                        </ul>
+                    </nav>
+                    <nav aria-label="Atracciones">
+                        <h2 class="font-title text-lg font-semibold text-lego-yellow">Atracciones</h2>
+                        <ul class="mt-2 space-y-1 text-sm">
+                            <li><a class="foot-link" href="https://www.legoland.com" target="_blank" rel="noopener">LEGOLAND</a></li>
+                            <li><a class="foot-link" href="https://www.lego.com/es-es" target="_blank" rel="noopener">LEGO House</a></li>
+                            <li><a class="foot-link" href="https://www.lego.com/es-es" target="_blank" rel="noopener">LEGO Stores</a></li>
+                        </ul>
+                    </nav>
+                    <nav aria-label="Más información">
+                        <h2 class="font-title text-lg font-semibold text-lego-yellow">Más información</h2>
+                        <ul class="mt-2 space-y-1 text-sm">
+                            <li><a class="foot-link" href="index.html">Inicio</a></li>
+                            <li><a class="foot-link" href="universos.html">Universos</a></li>
+                            <li><a class="foot-link" href="fabrica.html">La fábrica</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t border-lego-white/40 pt-4 text-xs">
+            <ul class="flex flex-wrap gap-x-5 gap-y-1">
+                <li><a class="foot-link" href="https://www.lego.com/es-es/legal" target="_blank" rel="noopener">Cookies</a></li>
+                <li><a class="foot-link" href="https://www.lego.com/es-es/legal" target="_blank" rel="noopener">Accesibilidad</a></li>
+                <li><a class="foot-link" href="https://www.lego.com/es-es/legal" target="_blank" rel="noopener">Privacidad</a></li>
+            </ul>
+            <div class="mt-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+                <div>
+                <p><span class="font-semibold text-lego-yellow">Integrantes:</span> Alena Robles, Jaime Amaya, Martina García y Aitor Ochoa</p>
+                <p class="mt-1">
+                    Proyecto académico UDIT 2026/27 ·
+                    <a class="foot-link" href="https://github.com/ORG/REPO" target="_blank" rel="noopener">Repositorio en GitHub</a>
+                </p>
+                <p class="mt-1">LEGO® es marca registrada del Grupo LEGO, que no está afiliado a esta web.</p>
+                </div>
+                <a class="foot-link font-pixel" href="#top">Volver arriba ↑</a>
+            </div>
+            </div>
+
+        </div>
+    </footer>
 
   <script src="js/nav.js" defer></script>
 </body>
