@@ -1,0 +1,92 @@
+@layer base {
+  html { scroll-behavior: auto; }
+  body { font-family: var(--font-body); }
+  :focus-visible { outline: 3px solid var(--color-lego-yellow); outline-offset: 3px; }
+}
+
+@layer components {
+  .brand { display: inline-flex; align-items: center; }
+
+  /* Enlaces del menú */
+  .nav-link {
+    position: relative; isolation: isolate; display: block; padding: .55rem .9rem;
+    font-family: var(--font-title); font-weight: 500; color: var(--color-lego-white);
+  }
+
+  /* Hover: mosaico de fichas que caen tipo Tetris (lo genera nav.js) */
+  .nav-link .mosaic {
+    position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: .4rem; pointer-events: none;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-template-rows: repeat(var(--rows), 1fr);
+  }
+  .nav-link .mosaic.is-boom { overflow: visible; }
+
+  .mosaic .b {
+    --n: 1; opacity: 0;
+    background-color: var(--c);
+    background-image: radial-gradient(circle closest-side, rgba(255,255,255,.3) 0 55%, rgba(0,0,0,.25) 58% 78%, transparent 80%);
+    background-size: calc(100% / var(--n)) 100%;
+    background-repeat: repeat-x;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), inset 0 -3px 0 rgba(0,0,0,.16), inset 0 2px 0 rgba(255,255,255,.2);
+  }
+  .b.c-red    { --c: var(--color-brick-red); }
+  .b.c-blue   { --c: var(--color-brick-blue); }
+  .b.c-green  { --c: var(--color-brick-green); }
+  .b.c-yellow { --c: var(--color-brick-yellow); }
+  .b.c-orange { --c: var(--color-brick-orange); }
+
+  .mosaic.is-on .b   { animation: brick-fall .45s var(--d, 0ms) both; }
+  .mosaic.is-off .b  { animation: brick-out .25s both; }
+  .mosaic.is-boom .b { animation: brick-explode .65s var(--bd, 0ms) cubic-bezier(.2, .6, .4, 1) both; }
+
+  /* Texto con contorno negro mientras hay mosaico, para que se lea sobre cualquier color */
+  .nav-link.is-lit { -webkit-text-stroke: 4px var(--color-lego-black); paint-order: stroke fill; }
+
+  .nav-btn { display: grid; gap: 5px; padding: .6rem; border-radius: .5rem; }
+  .nav-btn:hover { background: var(--color-lego-red); }
+  .nav-btn .bar { display: block; width: 24px; height: 3px; background: currentColor; border-radius: 2px;
+                  transition: transform .3s, opacity .3s; }
+  .nav-btn[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-btn[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+  .nav-btn[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .nav-menu { visibility: hidden; opacity: 0; transform: translateY(-.5rem);
+              transition: opacity .25s, transform .25s, visibility .25s; }
+  .nav-menu[data-open="true"] { visibility: visible; opacity: 1; transform: none; }
+  @media (min-width: 48rem) {
+    .nav-menu { visibility: visible; opacity: 1; transform: none; }
+  }
+
+  .foot-link { text-decoration: none; transition: color .2s; }
+  .foot-link:hover, .foot-link:focus-visible { color: var(--color-lego-yellow); }
+
+  .social { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem;
+            border-radius: 9999px; background: var(--color-lego-white); color: var(--color-lego-red);
+            font-size: 1.1rem; transition: background-color .2s, color .2s, transform .2s; }
+  .social:hover, .social:focus-visible { background: var(--color-lego-yellow); color: var(--color-lego-black); transform: translateY(-3px); }
+}
+
+@layer utilities {
+  @keyframes brick-fall {
+    0%   { opacity: 0; transform: translateY(-48px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+    15%  { opacity: 1; }
+    72%  { opacity: 1; transform: translateY(0); animation-timing-function: ease-out; }
+    84%  { transform: scale(1.05, .88); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes brick-out {
+    from { opacity: 1; transform: none; }
+    to   { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes brick-explode {
+    0%   { opacity: 1; transform: none; }
+    40%  { opacity: 1; transform: translate(calc(var(--dx) * .6), calc(var(--dy) * .6 - 24px)) rotate(calc(var(--rot) * .5)); }
+    100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(var(--rot)) scale(.5); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .mosaic.is-on .b { opacity: 1; }
+}
