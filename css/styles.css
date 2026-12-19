@@ -89,6 +89,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .mosaic.is-on .b { opacity: 1; }
+  .cargador__logo .b.on { opacity: 1; }
 }
 
 /* =====================================================================
@@ -102,17 +103,20 @@
 }
 
 @layer components {
-  /* ---------- pantalla de carga: el muñeco se monta pieza a pieza ---------- */
+  /* ---------- pantalla de carga: las fichas del menú construyen el logo de LEGO ---------- */
   .cargador {
-    position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: .75rem;
+    position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 1rem;
     background: var(--color-lego-black); color: var(--color-lego-white);
     transition: opacity .5s ease, visibility .5s ease;
   }
   .cargador.is-hidden { opacity: 0; visibility: hidden; }
-  .cargador__lego { width: min(48vw, 11rem); height: auto; overflow: visible; }
-  .cargador__sombra { fill: rgba(0, 0, 0, .45); }
-  .cargador__pieza { transform: translateY(-150px); opacity: 0; transition: transform .75s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease; }
-  .cargador.e1 .p-piernas, .cargador.e2 .p-torso, .cargador.e3 .p-cabeza { transform: none; opacity: 1; }
+  .cargador__logo {
+    display: grid; width: min(78vw, 24rem); aspect-ratio: 1;
+    grid-template-columns: repeat(var(--cols, 44), 1fr); grid-template-rows: repeat(var(--cols, 44), 1fr);
+  }
+  .b.c-white { --c: #ffffff; }
+  .b.c-black { --c: var(--color-lego-black); }
+  .cargador__logo .b.on { animation: brick-fall .5s both; }
   .cargador__texto { margin-top: .5rem; font-family: var(--font-pixel); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-lego-yellow); }
   .cargador__pct { font-family: var(--font-pixel); font-size: .75rem; color: var(--color-lego-gray); }
 
