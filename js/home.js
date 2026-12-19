@@ -1,6 +1,6 @@
 /* ===========================================================================
    HOME · scroll storytelling
-   - Pantalla de carga propia para los 4 modelos de <model-viewer>
+   - Pantalla de carga: un muñeco de LEGO que se monta mientras se descargan los modelos
    - Lenis (scroll suave) sincronizado con ScrollTrigger
    - Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza, el muñeco gira
    - Historia: sección fijada con scroll horizontal (pin + scrub) · evolución de los logos
@@ -15,11 +15,16 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   /* ------------------------------------------------------------------ carga */
+  // El muñeco de la pantalla de carga se monta según avanza la descarga de los modelos.
+  // Se muestra un mínimo de 1,6 s para que la animación se vea aunque los modelos ya estén en caché.
   const cargador = $('#cargador');
-  const relleno = $('#cargador-progreso');
   const pct = $('#cargador-pct');
   const visores = $$('model-viewer');
   const progreso = new Map(visores.map((v) => [v, v.loaded ? 1 : 0]));
+  const MINIMO_MS = 1600;
+  const inicio = performance.now();
+  let real = 0;
+  let mostrado = 0;
   let cerrado = false;
 
   document.documentElement.classList.add('cargando');
@@ -33,11 +38,21 @@
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
 
+  function pintarCarga() {
+    if (cerrado) return;
+    const objetivo = Math.min(real, (performance.now() - inicio) / MINIMO_MS);
+    mostrado += (objetivo - mostrado) * 0.2;
+    if (objetivo - mostrado < 0.003) mostrado = objetivo;
+    pct.textContent = `${Math.round(mostrado * 100)}%`;
+    cargador.classList.toggle('e1', mostrado >= 0.04);   // piernas
+    cargador.classList.toggle('e2', mostrado >= 0.40);   // torso y brazos
+    cargador.classList.toggle('e3', mostrado >= 0.72);   // cabeza y casco
+    if (mostrado >= 1) { setTimeout(cerrar, 450); return; }
+    requestAnimationFrame(pintarCarga);
+  }
+
   function actualizar() {
-    const media = Array.from(progreso.values()).reduce((a, b) => a + b, 0) / progreso.size;
-    relleno.style.transform = `scaleX(${media})`;
-    pct.textContent = `${Math.round(media * 100)}%`;
-    if (media >= 1) setTimeout(cerrar, 250);
+    real = Array.from(progreso.values()).reduce((a, b) => a + b, 0) / progreso.size;
   }
 
   visores.forEach((v) => {
@@ -46,6 +61,7 @@
     v.addEventListener('error', () => { progreso.set(v, 1); actualizar(); });
   });
   actualizar();
+  requestAnimationFrame(pintarCarga);
   setTimeout(cerrar, 15000); // seguridad: si algo falla, no dejamos al usuario bloqueado
 
   /* ------------------------------------------------- control libre del muñeco */
@@ -117,7 +133,6 @@
     const partes = [piernas, torso, cabeza];
     const texto = $('.montaje__texto');
     const aviso = $('.montaje__aviso');
-    const aro = $('.montaje__aro');
     const giro = { a: 0 };
 
     // estado inicial: las piezas arriba, fuera de pantalla; el muñeco completo oculto
@@ -155,8 +170,7 @@
       .set(completo, { pointerEvents: 'auto' }, 8.9);
 
     // el muñeco gira una vuelta con el scroll
-    tl.to(giro, { a: 360, duration: 4, onUpdate: () => { completo.cameraOrbit = `${giro.a}deg 80deg 1.05m`; } }, 9.0)
-      .to(aro, { rotation: 200, duration: 4 }, 9.0);
+    tl.to(giro, { a: 360, duration: 4, onUpdate: () => { completo.cameraOrbit = `${giro.a}deg 80deg 1.05m`; } }, 9.0);
 
     // aparece "LEGO · Pieza a pieza, una historia de juego"
     tl.to(texto, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power2.out' }, 11.2)

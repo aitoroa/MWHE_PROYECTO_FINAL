@@ -60,8 +60,39 @@
   </header>
 
   <div id="cargador" class="cargador" role="status" aria-live="polite">
-    <p class="cargador__texto">Cargando el muñeco</p>
-    <div class="cargador__barra" aria-hidden="true"><span id="cargador-progreso" class="cargador__relleno"></span></div>
+    <svg class="cargador__lego" viewBox="0 0 140 220" aria-hidden="true" focusable="false">
+      <ellipse class="cargador__sombra" cx="70" cy="209" rx="40" ry="5"/>
+      <g class="cargador__pieza p-piernas">
+        <rect x="44" y="138" width="52" height="15" rx="3" fill="#f2751a"/>
+        <rect x="44" y="141" width="52" height="9" fill="#1b1b1b"/>
+        <rect x="52" y="143" width="6" height="5" fill="#6f6a60"/><rect x="82" y="143" width="6" height="5" fill="#6f6a60"/>
+        <rect x="66" y="141" width="8" height="9" rx="1" fill="#e9e1cd"/>
+        <rect x="44" y="153" width="25" height="50" rx="4" fill="#f2751a"/>
+        <rect x="71" y="153" width="25" height="50" rx="4" fill="#f2751a"/>
+        <rect x="44" y="178" width="25" height="7" fill="#b9b9b3"/><rect x="71" y="178" width="25" height="7" fill="#b9b9b3"/>
+        <rect x="42" y="197" width="29" height="8" rx="3" fill="#f2751a"/><rect x="69" y="197" width="29" height="8" rx="3" fill="#f2751a"/>
+      </g>
+      <g class="cargador__pieza p-torso">
+        <rect x="30" y="90" width="14" height="42" rx="6" fill="#245cbd"/>
+        <rect x="96" y="90" width="14" height="42" rx="6" fill="#245cbd"/>
+        <rect x="31" y="128" width="12" height="11" rx="5" fill="#ffd500"/><rect x="97" y="128" width="12" height="11" rx="5" fill="#ffd500"/>
+        <rect x="44" y="86" width="52" height="53" rx="5" fill="#f2751a"/>
+        <rect x="52" y="86" width="7" height="53" fill="#b9b9b3"/><rect x="81" y="86" width="7" height="53" fill="#b9b9b3"/>
+        <rect x="44" y="118" width="52" height="6" fill="#b9b9b3"/>
+        <polygon points="62,86 78,86 70,104" fill="#19468f"/>
+        <rect x="62" y="81" width="16" height="6" rx="2" fill="#ffd500"/>
+      </g>
+      <g class="cargador__pieza p-cabeza">
+        <rect x="48" y="38" width="44" height="46" rx="7" fill="#ffd500"/>
+        <circle cx="61" cy="66" r="2.8" fill="#1b1b1b"/><circle cx="79" cy="66" r="2.8" fill="#1b1b1b"/>
+        <path d="M57 72 H83 Q70 90 57 72 Z" fill="#1b1b1b"/>
+        <rect x="60" y="72" width="20" height="3.4" fill="#fff"/>
+        <ellipse cx="70" cy="80" rx="5" ry="2.4" fill="#d01012"/>
+        <path d="M44 56 C44 20 96 20 96 56 Z" fill="#d01012"/>
+        <rect x="37" y="54" width="66" height="8" rx="3.5" fill="#b00f18"/>
+      </g>
+    </svg>
+    <p class="cargador__texto">Montando el muñeco</p>
     <p id="cargador-pct" class="cargador__pct">0%</p>
   </div>
 
@@ -71,8 +102,6 @@
     <section id="montaje" class="montaje" aria-labelledby="titulo-inicio">
       <div class="montaje__escena">
         <div class="montaje__visor">
-          <span class="montaje__aro" aria-hidden="true"></span>
-          <span class="montaje__disco" aria-hidden="true"></span>
           <model-viewer class="mv mv--completo" src="media/modelos/lego_completo.glb?v=3" alt="Emmet, minifigura de LEGO con casco rojo y chaleco naranja, ya montado. Haz clic y arrastra para girarlo, acércalo con la rueda o pellizcando." camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 0deg 0.85m" max-camera-orbit="auto 180deg 1.3m" min-field-of-view="30deg" max-field-of-view="30deg" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager" camera-controls disable-zoom touch-action="pan-y" interaction-policy="allow-when-focused"></model-viewer>
           <model-viewer class="mv mv--parte mv--piernas" src="media/modelos/lego_piernas.glb?v=3" alt="Piernas naranjas de la minifigura con cinturón y placa EMMET" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
           <model-viewer class="mv mv--parte mv--torso" src="media/modelos/lego_torso.glb?v=3" alt="Torso de la minifigura con chaleco reflectante y brazos azules" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
