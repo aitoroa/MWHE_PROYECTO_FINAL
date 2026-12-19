@@ -1,0 +1,14 @@
+Modelo 3D de Emmet generado con piezas de la LDraw Parts Library (https://www.ldraw.org),
+licencia CC BY 2.0 / CCAL 2.0 (Creative Commons Attribution). LEGO® es una marca de The LEGO Group;
+este proyecto es académico y no está afiliado ni respaldado por The LEGO Group.
+
+Piezas usadas y autores (primer nivel):
+  3626cp04.dat: Evert-Jan Boer [ejboer]
+  3815bp8i.dat: Chris Dee [cwdee]
+  3816bp8h.dat: Chris Dee [cwdee]
+  3817bp8h.dat: Chris Dee [cwdee]
+  3818.dat: Chris Dee [cwdee]
+  3819.dat: Chris Dee [cwdee]
+  3820.dat: Orion Pobursky [OrionP]
+  3833.dat: Chris Dee [cwdee]
+  973p8i.dat: Earnest J. Banbury [Banbury]

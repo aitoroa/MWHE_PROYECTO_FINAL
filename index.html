@@ -18,6 +18,11 @@
       --color-lego-blue: #006cb7;
       --color-lego-black: #1b1b1b;
       --color-lego-white: #ffffff;
+      --color-lego-paper: #f6f1e6;
+      --color-lego-sand: #e9e1cd;
+      --color-lego-line: #d9d1bc;
+      --color-lego-gray: #6f6a60;
+      --color-lego-charcoal: #2a2a2a;
 
       --color-brick-red: #ee1c25;
       --color-brick-blue: #0a84e8;
@@ -54,11 +59,180 @@
     </nav>
   </header>
 
-  <main class="pt-16">
-    <!-- Aquí van las secciones de Inicio -->
+  <div id="cargador" class="cargador" role="status" aria-live="polite">
+    <span class="sr-only">Cargando</span>
+    <div class="cargador__escena" aria-hidden="true">
+      <span class="cargador__suelo"></span>
+      <span class="lb" style="--c:0;--r:0;--w:1;--dx:2.01;--dy:5.27;--rot:-32.5deg;--d:0.99s"></span>
+      <span class="lb" style="--c:1;--r:0;--w:5;--dx:0.47;--dy:4.76;--rot:-33.6deg;--d:1.02s"></span>
+      <span class="lb" style="--c:0;--r:1;--w:4;--dx:2.97;--dy:3.23;--rot:-31.1deg;--d:0.85s"></span>
+      <span class="lb" style="--c:4;--r:1;--w:2;--dx:-1.53;--dy:4.59;--rot:-28.6deg;--d:0.87s"></span>
+      <span class="lb" style="--c:0;--r:2;--w:2;--dx:-1.21;--dy:3.14;--rot:-7.9deg;--d:0.76s"></span>
+      <span class="lb" style="--c:2;--r:2;--w:2;--dx:-3.31;--dy:2.18;--rot:27.2deg;--d:0.74s"></span>
+      <span class="lb" style="--c:4;--r:2;--w:2;--dx:-1.41;--dy:2.66;--rot:24.0deg;--d:0.76s"></span>
+      <span class="lb" style="--c:0;--r:3;--w:2;--dx:2.75;--dy:2.15;--rot:10.6deg;--d:0.59s"></span>
+      <span class="lb" style="--c:2;--r:3;--w:4;--dx:-1.65;--dy:1.21;--rot:-22.3deg;--d:0.64s"></span>
+      <span class="lb" style="--c:0;--r:4;--w:3;--dx:1.3;--dy:0.87;--rot:-14.1deg;--d:0.47s"></span>
+      <span class="lb" style="--c:3;--r:4;--w:3;--dx:-3.04;--dy:1.53;--rot:15.1deg;--d:0.48s"></span>
+      <span class="lb" style="--c:0;--r:5;--w:4;--dx:1.47;--dy:0.13;--rot:1.9deg;--d:0.36s"></span>
+      <span class="lb" style="--c:4;--r:5;--w:2;--dx:-2.2;--dy:0.86;--rot:-29.0deg;--d:0.36s"></span>
+      <img class="cargador__img" src="media/fotos/logo-lego.webp" alt="" width="512" height="512">
+    </div>
+  </div>
+
+  <main id="contenido" class="pt-16">
+
+    <!-- MONTAJE: sección fijada (pin + scrub) con el muñeco en 3 piezas -->
+    <section id="montaje" class="montaje" aria-labelledby="titulo-inicio">
+      <div class="montaje__escena">
+        <div class="montaje__visor">
+          <model-viewer class="mv mv--completo" src="media/modelos/lego_completo.glb?v=3" alt="Emmet, minifigura de LEGO con casco rojo y chaleco naranja, ya montado. Haz clic y arrastra para girarlo, acércalo con la rueda o pellizcando." camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 0deg 0.85m" max-camera-orbit="auto 180deg 1.3m" min-field-of-view="30deg" max-field-of-view="30deg" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager" camera-controls disable-zoom touch-action="pan-y" interaction-policy="allow-when-focused"></model-viewer>
+          <model-viewer class="mv mv--parte mv--piernas" src="media/modelos/lego_piernas.glb?v=3" alt="Piernas naranjas de la minifigura con cinturón y placa EMMET" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <model-viewer class="mv mv--parte mv--torso" src="media/modelos/lego_torso.glb?v=3" alt="Torso de la minifigura con chaleco reflectante y brazos azules" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <model-viewer class="mv mv--parte mv--cabeza" src="media/modelos/lego_cabeza.glb?v=3" alt="Cabeza sonriente de la minifigura con casco rojo de obra" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+        </div>
+
+        <div class="montaje__texto">
+          <h1 id="titulo-inicio" class="montaje__h1">LEGO</h1>
+          <p class="montaje__sub">Pieza a pieza, una historia de juego</p>
+          <div class="montaje__acciones">
+            <a href="#historia" class="btn btn--amarillo">Empieza el viaje <span aria-hidden="true">↓</span></a>
+            <button type="button" id="reset-vista" class="btn btn--fantasma">Restablecer vista</button>
+          </div>
+          <p class="montaje__ayuda">Haz clic en el muñeco para girarlo a tu gusto, moverlo y acercarlo.</p>
+        </div>
+        <p class="montaje__aviso" aria-hidden="true">Baja para montarlo ↓</p>
+      </div>
+    </section>
+
+    <!-- HISTORIA: sección fijada con scroll horizontal (pin + scrub) y los logos de LEGO a lo largo del tiempo -->
+    <section id="historia" class="historia" aria-labelledby="titulo-historia">
+      <div class="historia__marco">
+        <header class="historia__cab">
+          <p class="etiqueta etiqueta--amarilla">Historia</p>
+          <h2 id="titulo-historia" class="titulo titulo--claro">Una historia pieza a pieza</h2>
+        </header>
+        <div class="historia__progreso" aria-hidden="true">
+          <div class="historia__barra"><span class="historia__avance"></span></div>
+          <ol class="historia__anios"></ol>
+        </div>
+        <div class="historia__viewport">
+          <ol class="historia__pista">
+            <li class="epoca">
+              <p class="epoca__anio">1934</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1934"><span class="etiqueta">Logo 1934</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1936</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1936"><span class="etiqueta">Logo 1936</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1946</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1946"><span class="etiqueta">Logo 1946</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1950</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1950"><span class="etiqueta">Logo 1950</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1953</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1953"><span class="etiqueta">Logo 1953</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1955</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1955"><span class="etiqueta">Logo 1955</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1964</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1964"><span class="etiqueta">Logo 1964</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1973</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1973"><span class="etiqueta">Logo 1973</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1998</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1998"><span class="etiqueta">Logo 1998</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca epoca--hoy">
+              <p class="epoca__anio">Hoy</p>
+              <div class="epoca__logo"><img src="media/fotos/logo-lego.webp" alt="Logotipo actual de LEGO" width="160" height="160" class="epoca__img"></div>
+              <h3 class="epoca__titulo">LEGO en la actualidad</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIFRAS: contadores con toggleActions -->
+    <section id="cifras" class="cifras" aria-labelledby="titulo-cifras">
+      <div class="contenedor">
+        <p class="etiqueta">LEGO en cifras</p>
+        <h2 id="titulo-cifras" class="titulo">LEGO en cifras</h2>
+        <ul class="cifras__lista">
+          <li class="dato">
+            <div class="dato__in"><p class="dato__num" data-contador="100">100</p><p class="etiqueta">Dato clave 1</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+          </li>
+          <li class="dato">
+            <div class="dato__in"><p class="dato__num" data-contador="3000">3000</p><p class="etiqueta">Dato clave 2</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+          </li>
+          <li class="dato">
+            <div class="dato__in"><p class="dato__num" data-contador="75">75</p><p class="etiqueta">Dato clave 3</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SIGUE EXPLORANDO: tarjetas sencillas (se maquetan después) -->
+    <section id="explorar" class="explorar" aria-labelledby="titulo-explorar">
+      <div class="contenedor">
+        <p class="etiqueta etiqueta--negra">Explora la marca</p>
+        <h2 id="titulo-explorar" class="titulo">Sigue explorando</h2>
+        <ul class="explorar__lista">
+          <li class="tarjeta-wrap">
+            <a class="tarjeta" href="universos.html">
+              <div class="ph" role="img" aria-label="Marcador de posición: imagen de Universos"><span class="etiqueta">Imagen de Universos</span></div>
+              <div class="tarjeta__cuerpo">
+                <div><p class="etiqueta">Sets y catálogo</p><h3 class="tarjeta__titulo">Universos</h3><p class="tarjeta__txt">Elige un universo y descubre sus sets.</p></div>
+                <span class="tarjeta__flecha" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li class="tarjeta-wrap">
+            <a class="tarjeta" href="fabrica.html">
+              <div class="ph" role="img" aria-label="Marcador de posición: imagen de La fábrica"><span class="etiqueta">Imagen de La fábrica</span></div>
+              <div class="tarjeta__cuerpo">
+                <div><p class="etiqueta">Cómo se hace</p><h3 class="tarjeta__titulo">La fábrica</h3><p class="tarjeta__txt">Mira cómo nace cada pieza, paso a paso.</p></div>
+                <span class="tarjeta__flecha" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="footer bg-lego-red pb-6 pt-12 font-body text-lego-white">
+  <footer class="footer bg-lego-black pb-6 pt-12 font-body text-lego-white">
     <div class="mx-auto max-w-7xl px-4 md:px-8">
 
       <div class="grid gap-8 md:grid-cols-[1fr_3fr]">
@@ -122,6 +296,7 @@
           <div>
             <p><span class="font-semibold text-lego-yellow">Integrantes:</span> Alena Robles, Jaime Amaya, Martina García y Aitor Ochoa</p>
             <p class="mt-1">Proyecto académico UDIT 2026/27  MWHE</p>
+            <p class="mt-1 max-w-3xl">Modelo 3D de Emmet: piezas de la <a class="foot-link underline" href="https://www.ldraw.org" target="_blank" rel="noopener">LDraw Parts Library</a> (CC BY 2.0), <a class="foot-link underline" href="media/modelos/CREDITOS_LDRAW.txt">autores de las piezas</a>. LEGO® es una marca de The LEGO Group; este proyecto académico no está afiliado a ella.</p>
           </div>
           <a class="foot-link font-pixel" href="#top">Volver arriba ↑</a>
         </div>
@@ -130,6 +305,11 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
   <script src="js/nav.js" defer></script>
+  <script src="js/home.js" defer></script>
 </body>
 </html>

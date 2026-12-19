@@ -89,9 +89,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .mosaic.is-on .b { opacity: 1; }
-<<<<<<< Updated upstream
-}
-=======
 }
 
 /* =====================================================================
@@ -265,4 +262,3 @@
   @keyframes lb-logo  { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
   @keyframes lb-sombra { from { opacity: .6; transform: scaleX(1.5); } to { opacity: .4; transform: none; } }
 }
->>>>>>> Stashed changes
