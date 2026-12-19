@@ -117,10 +117,18 @@
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     document.documentElement.classList.add('js-montaje');
     montaje();
-    historia();
     cifras(true);
     return () => document.documentElement.classList.remove('js-montaje');
   });
+
+  // La historia se mueve con el scroll solo en escritorio (ratón). En móvil/táctil se desliza libremente
+  // con el dedo, sin fijar la sección: así se puede mirar y deslizar a gusto en cuanto se ve.
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 48rem) and (hover: hover)', () => {
+    document.documentElement.classList.add('js-historia-pin');
+    historia();
+    return () => document.documentElement.classList.remove('js-historia-pin');
+  });
+  historiaLibre();
 
   /* ------------------------------------------------------- movimiento reducido */
   mm.add('(prefers-reduced-motion: reduce)', () => {
@@ -202,6 +210,21 @@
         },
       },
     });
+  }
+
+  // barra de progreso y años siguen el deslizamiento libre (cuando no hay pin)
+  function historiaLibre() {
+    const viewport = $('.historia__viewport');
+    const avance = $('.historia__avance');
+    const anios = $$('.historia__anios li');
+    if (!viewport || !avance) return;
+    viewport.addEventListener('scroll', () => {
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      const prog = max > 0 ? viewport.scrollLeft / max : 0;
+      avance.style.transform = `scaleX(${Math.max(0.03, prog)})`;
+      const i = Math.min(anios.length - 1, Math.floor(prog * anios.length));
+      anios.forEach((li, k) => li.classList.toggle('is-activo', k === i));
+    }, { passive: true });
   }
 
   /* ====================================================== cifras (toggleActions) */

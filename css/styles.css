@@ -131,6 +131,7 @@
                 #d8171b calc(var(--u) * .8), transparent calc(var(--u) * .8), transparent var(--u));
     border-radius: 3px 3px 0 0; animation: lb-tacos .3s 2.1s both;
   }
+  .lb--cima::before { display: none; }   /* la fila de arriba no lleva dientes: no hay ninguna ficha encima que los use */
   .lb::after {                        /* volumen del ladrillo (luz arriba, sombra abajo); se desvanece al encajar */
     content: ""; position: absolute; inset: 0;
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, .22), inset 0 -3px 0 rgba(0, 0, 0, .22), 0 2px 3px rgba(80, 0, 0, .3);
@@ -210,7 +211,9 @@
   /* sin animación: la fila se recorre con scroll horizontal normal; con GSAP se oculta el desbordamiento */
   .historia__viewport { padding-left: 1.25rem; overflow-x: auto; scroll-snap-type: x proximity; }
   .epoca { scroll-snap-align: start; }
-  html.js-montaje .historia__viewport { overflow: hidden; scroll-snap-type: none; }
+  html.js-historia-pin .historia__viewport { overflow: hidden; scroll-snap-type: none; }   /* solo en escritorio: ahí lo mueve el scroll */
+  .historia__viewport { overscroll-behavior-x: contain; scrollbar-width: none; }
+  .historia__viewport::-webkit-scrollbar { display: none; }
   .historia__pista { display: flex; gap: 1.25rem; width: max-content; padding-right: 1.25rem; }
   .epoca { flex: none; width: min(74vw, 20rem); display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border-radius: 1.25rem; background: var(--color-lego-charcoal); }
   .epoca__anio { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; color: var(--color-lego-yellow); }
@@ -279,4 +282,14 @@
   @keyframes lb-tacos { from { opacity: 1; } to { opacity: 0; } }
   @keyframes lb-fin { to { opacity: 0; visibility: hidden; } }
   @keyframes lb-logo  { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* ---------- menú móvil a pantalla completa ---------- */
+@media (max-width: 47.99rem) {
+  .nav-menu {
+    position: fixed; top: calc(4rem + 4px); right: 0; bottom: 0; left: 0; height: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+    padding: 2rem 1.25rem; background: var(--color-lego-black); overflow-y: auto;
+  }
+  .nav-menu .nav-link { font-size: clamp(2rem, 9vw, 2.75rem); padding: .6rem 1.4rem; text-align: center; }
 }
