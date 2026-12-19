@@ -96,7 +96,7 @@
           <h1 id="titulo-inicio" class="montaje__h1">LEGO</h1>
           <p class="montaje__sub">Pieza a pieza, una historia de juego</p>
           <div class="montaje__acciones">
-            <a href="#historia" class="btn btn--amarillo">Empieza el viaje</a>
+            <a href="#historia" class="btn btn--fantasma">Empieza el viaje</a>
             <button type="button" id="reset-vista" class="btn btn--fantasma">Restablecer vista</button>
           </div>
         </div>
@@ -105,17 +105,13 @@
       </div>
     </section>
 
-    <!-- HISTORIA: sección fijada (pin + scrub). Con el scroll, el logotipo va cambiando de forma hasta llegar al actual -->
+    <!-- HISTORIA: línea de tiempo vertical; cada época es un ladrillo que cae al llegar a pantalla -->
     <section id="historia" class="historia" aria-labelledby="titulo-historia">
       <div class="historia__marco">
         <header class="historia__cab">
           <p class="etiqueta etiqueta--amarilla">Historia</p>
           <h2 id="titulo-historia" class="titulo titulo--claro">Una historia pieza a pieza</h2>
         </header>
-        <div class="historia__progreso" aria-hidden="true">
-          <div class="historia__barra"><span class="historia__avance"></span></div>
-          <ol class="historia__anios"></ol>
-        </div>
         <div class="historia__viewport">
           <ol class="historia__pista">
             <li class="epoca">
