@@ -176,12 +176,12 @@ function abrirModal(boton) {
   const imagen = tarjeta.querySelector(".tarjeta-imagen");
   const modalImagen = modal.querySelector(".modal-imagen");
 
-  const estilo = getComputedStyle(imagen);
-  modalImagen.style.backgroundColor = estilo.backgroundColor;
-  modalImagen.style.color = estilo.color;
-  const icono = imagen.querySelector("i").classList[1];
-  modalImagen.innerHTML =
-    '<i class="fa-solid ' + icono + '" aria-hidden="true"></i>';
+  // La cabecera del modal copia el color y la foto del set de la tarjeta
+  modalImagen.style.backgroundColor = getComputedStyle(imagen).backgroundColor;
+  const foto = imagen.querySelector("img").cloneNode();
+  foto.className = "max-h-80 w-full object-contain drop-shadow-xl";
+  foto.removeAttribute("loading");
+  modalImagen.replaceChildren(foto);
 
   modal.querySelector(".modal-universo").textContent = tarjeta
     .querySelector(".tarjeta-universo")
@@ -195,8 +195,7 @@ function abrirModal(boton) {
     tarjeta.querySelector(".tarjeta-edad").textContent;
   modal.querySelector(".modal-ref").textContent = tarjeta.dataset.ref;
   modal.querySelector(".modal-desc").textContent = tarjeta.dataset.desc;
-  modal.querySelector(".modal-enlace").href =
-    "https://www.lego.com/es-es/search?q=" + tarjeta.dataset.ref;
+  modal.querySelector(".modal-enlace").href = tarjeta.dataset.url;
 
   botonQueAbrio = boton;
   modal.setAttribute("aria-hidden", "false");
