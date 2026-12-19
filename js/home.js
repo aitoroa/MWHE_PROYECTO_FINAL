@@ -118,6 +118,7 @@
     montaje();
     evolucion();
     cifras(true);
+    tarjetas();
     return () => document.documentElement.classList.remove('js-montaje', 'js-evolucion');
   });
 
@@ -135,6 +136,16 @@
     const partes = [piernas, torso, cabeza];
     const texto = $('.montaje__texto');
     const aviso = $('.montaje__aviso');
+    // cada letra de "LEGO" cae como un ladrillo y rebota (como en el título de Universos)
+    const h1 = $('.montaje__h1');
+    const palabra = h1.textContent.trim();
+    h1.setAttribute('aria-label', palabra);
+    h1.replaceChildren(...Array.from(palabra).map((ch) => {
+      const s = document.createElement('span');
+      s.className = 'letra'; s.textContent = ch; s.setAttribute('aria-hidden', 'true');
+      return s;
+    }));
+    const letras = $$('.letra', h1);
 
     // estado inicial: las piezas arriba, fuera de pantalla; el muñeco completo oculto
     gsap.set(completo, { autoAlpha: 0 });
@@ -171,7 +182,8 @@
       .set(completo, { pointerEvents: 'auto' }, 8.9);
 
     // aparece "LEGO · Pieza a pieza, una historia de juego"
-    tl.to(texto, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power2.out' }, 9.4)
+    tl.to(texto, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 9.4)
+      .from(letras, { y: -320, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'bounce.out' }, 9.4)
       .to({}, { duration: 1.2 }); // pequeña pausa final antes de soltar la sección
   }
 
@@ -185,7 +197,7 @@
     const anios = $$('.historia__anios li');
     if (epocas.length < 2) return;
     const n = epocas.length;
-    const logo = (e) => $('.epoca__logo', e);
+    const logo = (e) => $('.epoca__img', e);   // solo se anima el logotipo; el marco con sombra se queda quieto
     const texto = (e) => [$('.epoca__anio', e), $('.epoca__titulo', e), $('.epoca__texto', e)];
 
     gsap.set(epocas, { autoAlpha: 0 });
@@ -226,6 +238,25 @@
         .set(sale, { autoAlpha: 0 }, t + 0.6);
     }
     tl.to({}, { duration: 0.5 }); // se queda un momento en el logotipo actual antes de soltar la sección
+  }
+
+  /* ============================== tarjetas: entran al hacer scroll (como en Universos) */
+  function tarjetas() {
+    // las cifras suben por tandas, con un pequeño rebote
+    const datos = $$('.dato');
+    gsap.set(datos, { y: 60, opacity: 0 });
+    ScrollTrigger.batch(datos, {
+      start: 'top 88%',
+      once: true,
+      onEnter: (lote) => gsap.to(lote, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'back.out(1.4)' }),
+    });
+    // las tarjetas de "Sigue explorando" entran desde los lados, una por cada lado
+    $$('.tarjeta-wrap').forEach((el, i) => {
+      gsap.from(el, {
+        xPercent: i % 2 === 0 ? -30 : 30, opacity: 0, duration: 0.7, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
+      });
+    });
   }
 
   /* ====================================================== cifras (toggleActions) */
