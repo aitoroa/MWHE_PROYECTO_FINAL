@@ -44,4 +44,28 @@ function animarPagina() {
       },
       "-=0.4",
     );
+
+  // La frase se queda fija y se ilumina palabra a palabra (pin + scrub)
+  const frase = document.querySelector(".frase-texto");
+  frase.innerHTML = frase.textContent
+    .trim()
+    .split(/\s+/)
+    .map(function (palabra) {
+      return '<span class="palabra">' + palabra + "</span>";
+    })
+    .join(" ");
+
+  gsap.from(".palabra", {
+    opacity: 0.15,
+    stagger: 0.1,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".frase",
+      start: "top top",
+      end: "+=120%",
+      pin: true,
+      scrub: true,
+      markers: verMarcadores,
+    },
+  });
 }
