@@ -21,6 +21,40 @@ if (reducirMovimiento) {
   animarPagina();
 }
 
+/* ---------- Pantalla de carga del ladrillo 3D ---------- */
+const modelo = document.querySelector(".modelo");
+const carga = document.querySelector(".carga");
+
+// model-viewer avisa de cuánto lleva cargado (de 0 a 1)
+modelo.addEventListener("progress", function (evento) {
+  const porcentaje = Math.round(evento.detail.totalProgress * 100);
+  carga.querySelector(".carga-relleno").style.width = porcentaje + "%";
+  carga.querySelector(".carga-porcentaje").textContent = porcentaje + " %";
+});
+
+modelo.addEventListener("load", function () {
+  if (reducirMovimiento) {
+    carga.hidden = true;
+    return;
+  }
+  gsap.to(carga, {
+    opacity: 0,
+    duration: 0.4,
+    onComplete: function () {
+      carga.hidden = true;
+    },
+  });
+});
+
+if (modelo.loaded) {
+  carga.hidden = true;
+}
+
+modelo.addEventListener("error", function () {
+  carga.querySelector(".carga-porcentaje").textContent =
+    "No se ha podido cargar el modelo";
+});
+
 /* ---------- UNIVERSOS: abrir y cerrar cada banner ---------- */
 const botonesMundo = document.querySelectorAll(".mundo-boton");
 
@@ -258,7 +292,37 @@ function animarPagina() {
         ease: "power2.out",
       },
       "-=0.4",
+    )
+    // Ladrillo 3D girando
+    .from(
+      ".hero-pieza",
+      {
+        scale: 0.6,
+        rotate: -20,
+        opacity: 0,
+        duration: 1,
+        ease: "back.out(1.7)",
+      },
+      "<",
     );
+
+  gsap.fromTo(
+    ".hero-pieza",
+    { rotate: 0, y: 0 },
+    {
+      rotate: 25,
+      y: 120,
+      ease: "none",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        markers: verMarcadores,
+      },
+    },
+  );
 
   // La frase se queda fija y se ilumina palabra a palabra (pin + scrub)
   const frase = document.querySelector(".frase-texto");

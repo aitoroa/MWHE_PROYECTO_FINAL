@@ -79,6 +79,20 @@
 
 /* ---------- ANIMACIONES (fuera de capas) ---------- */
 
+/* El ladrillo 3D del hero sube y baja sin parar */
+@keyframes flotar {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
 /* ---------- MOVIMIENTO REDUCIDO ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .animate-flotar {
+    animation: none;
+  }
 }
