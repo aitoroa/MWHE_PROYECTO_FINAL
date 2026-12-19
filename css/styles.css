@@ -129,17 +129,21 @@
     transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
   }
   .btn--amarillo { background: var(--color-lego-yellow); color: var(--color-lego-black); }
+  .btn--fantasma { background: transparent; color: var(--color-lego-white); border-color: var(--color-lego-white); }
+  .btn--fantasma:hover, .btn--fantasma:focus-visible { background: var(--color-lego-white); color: var(--color-lego-black); box-shadow: 0 6px 0 var(--color-lego-yellow); }
   .btn:hover, .btn:focus-visible { transform: translateY(-3px); box-shadow: 0 6px 0 var(--color-lego-black); }
   .btn:active { transform: translateY(0); box-shadow: none; }
 
   /* marcador de imagen (se sustituye por la foto real) */
   .ph { display: grid; place-items: center; background: var(--color-lego-sand); min-height: 12rem; }
-  .ph--oscuro { background: var(--color-lego-black); border: 1px solid var(--color-lego-charcoal); border-radius: .75rem; min-height: 9rem; }
+  .ph--oscuro { background: var(--color-lego-black); border-radius: .75rem; min-height: 9rem; }
 
   /* ---------- 01 · montaje ---------- */
   .montaje { background: var(--color-lego-black); color: var(--color-lego-white); }
   .montaje__escena { position: relative; height: calc(100svh - 4rem); min-height: 32rem; overflow: hidden; }
-  .montaje__visor { position: absolute; inset: 0; }
+  /* en móvil el muñeco ocupa la parte de arriba y el texto final va debajo, sin taparlo */
+  .montaje__visor { position: absolute; inset: 2.75rem 0 17rem 0; }
+  @media (min-width: 64rem) { .montaje__visor { inset: 0; } }
   .mv { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
   .mv--parte { opacity: 0; visibility: hidden; pointer-events: none; }
   .mv--completo { cursor: grab; }
@@ -149,30 +153,31 @@
     position: absolute; left: 50%; top: 50%; translate: -50% -50%; aspect-ratio: 1; border-radius: 50%;
   }
   .montaje__disco { width: min(62svh, 78vw); background: var(--color-lego-charcoal); }
-  .montaje__aro { width: min(72svh, 90vw); border: 3px solid var(--color-lego-yellow); border-right-color: transparent; }
+  .montaje__aro { width: min(72svh, 90vw); border: 10px solid var(--color-lego-yellow); border-right-color: transparent; border-bottom-color: transparent; }
 
-  .montaje__pasos { position: absolute; z-index: 2; left: 1.25rem; right: 1.25rem; top: 1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .montaje__pasos { position: absolute; z-index: 2; left: 1.25rem; right: 1.25rem; top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
   .paso { display: flex; align-items: center; gap: .6rem; color: var(--color-lego-gray); font-family: var(--font-title); font-weight: 500; transition: color .3s ease; }
-  .paso__num {
-    display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1.5px solid var(--color-lego-gray); border-radius: .4rem;
-    font-family: var(--font-pixel); font-size: .7rem; transition: background-color .3s ease, color .3s ease, border-color .3s ease;
-  }
+  .paso__marca { flex: none; width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-lego-charcoal); transition: background-color .3s ease, transform .3s ease; }
   .paso__txt { display: none; }
   .paso.is-activo { color: var(--color-lego-white); }
-  .paso.is-activo .paso__num { background: var(--color-lego-yellow); border-color: var(--color-lego-yellow); color: var(--color-lego-black); }
+  .paso.is-activo .paso__marca { background: var(--color-lego-yellow); transform: scale(1.25); }
   .paso.is-activo .paso__txt { display: inline; }
   @media (min-width: 64rem) {
     .montaje__pasos { left: 4rem; right: auto; top: 50%; translate: 0 -50%; flex-direction: column; gap: 1.25rem; }
     .paso__txt { display: inline; font-size: 1.15rem; }
+    .paso__marca { width: 1.15rem; height: 1.15rem; }
   }
 
-  .montaje__texto { position: absolute; z-index: 2; left: 1.25rem; right: 1.25rem; bottom: 1.5rem; display: grid; gap: .75rem; justify-items: start; }
+  .montaje__texto { pointer-events: none; position: absolute; z-index: 2; left: 1.25rem; right: 1.25rem; bottom: 1.5rem; display: grid; gap: .75rem; justify-items: start; }
   .montaje__h1 { font-family: var(--font-display); font-size: clamp(3.5rem, 18vw, 5.5rem); line-height: 1; color: var(--color-lego-white); }
   .montaje__sub { font-family: var(--font-title); font-weight: 600; font-size: clamp(1.25rem, 4.5vw, 1.75rem); line-height: 1.15; max-width: 22rem; }
   @media (min-width: 64rem) {
     .montaje__texto { left: 4rem; right: auto; bottom: auto; top: 50%; translate: 0 -50%; max-width: 28rem; gap: 1.1rem; }
     .montaje__h1 { font-size: clamp(5rem, 9vw, 8.5rem); }
   }
+  .montaje__texto a, .montaje__texto button { pointer-events: auto; }
+  .montaje__acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .montaje__ayuda { max-width: 22rem; font-size: .85rem; line-height: 1.5; color: var(--color-lego-line); }
   .montaje__aviso {
     position: absolute; z-index: 2; left: 50%; bottom: 1.25rem; translate: -50% 0; font-family: var(--font-pixel); font-size: .75rem;
     letter-spacing: .1em; text-transform: uppercase; color: var(--color-lego-yellow); animation: aviso-flota 1.8s ease-in-out infinite;
@@ -184,8 +189,8 @@
   .historia { background: var(--color-lego-black); color: var(--color-lego-white); }
   .historia__marco { min-height: calc(100svh - 4rem); display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: 3rem 0; overflow: hidden; }
   .historia__cab, .historia__progreso { padding-inline: 1.25rem; }
-  .historia__barra { height: 3px; background: var(--color-lego-charcoal); }
-  .historia__avance { display: block; height: 100%; background: var(--color-lego-yellow); transform: scaleX(.25); transform-origin: left; }
+  .historia__barra { height: 10px; border-radius: 999px; background: var(--color-lego-charcoal); overflow: hidden; }
+  .historia__avance { display: block; height: 100%; border-radius: 999px; background: var(--color-lego-yellow); transform: scaleX(.25); transform-origin: left; }
   .historia__anios { display: flex; justify-content: space-between; margin-top: .75rem; font-family: var(--font-pixel); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-lego-gray); }
   .historia__anios .is-activo { color: var(--color-lego-yellow); }
   /* sin animación: la fila se recorre con scroll horizontal normal; con GSAP se oculta el desbordamiento */
@@ -196,6 +201,10 @@
   .epoca { flex: none; width: min(78vw, 22rem); display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border-radius: 1.25rem; background: var(--color-lego-charcoal); }
   .epoca__anio { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; color: var(--color-lego-yellow); }
   .epoca__titulo { font-family: var(--font-title); font-weight: 600; font-size: 1.4rem; line-height: 1.2; }
+  .epoca__logo { display: grid; place-items: center; min-height: 11rem; border-radius: .9rem; background: var(--color-lego-black); overflow: hidden; }
+  .epoca__logo .ph { width: 100%; height: 100%; min-height: 11rem; }
+  .epoca__img { width: auto; height: 8rem; max-width: 80%; object-fit: contain; border-radius: .5rem; }
+  .epoca--hoy .epoca__logo { background: var(--color-lego-black); }
   .epoca__texto { color: var(--color-lego-line); font-size: .95rem; line-height: 1.6; }
   .epoca--hoy { background: var(--color-lego-yellow); color: var(--color-lego-black); }
   .epoca--hoy .epoca__anio { color: var(--color-lego-black); }
@@ -206,13 +215,15 @@
     .historia__viewport { padding-left: 4rem; }
     .historia__pista { gap: 2rem; padding-right: 4rem; }
     .epoca { width: 35rem; padding: 2rem; }
-    .ph--oscuro { min-height: 9.5rem; }
+    .epoca__logo, .epoca__logo .ph { min-height: 14rem; }
+    .epoca__img { height: 10rem; }
   }
 
   /* ---------- 03 · cifras ---------- */
   .cifras { background: var(--color-lego-paper); padding-block: 4.5rem; }
-  .cifras__lista { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
-  .dato { border-top: 2px solid var(--color-lego-black); padding-top: 1.25rem; display: grid; gap: .5rem; }
+  .cifras__lista { display: grid; gap: 2rem; margin-top: 2.5rem; }
+  .dato-wrap { display: grid; }
+  .dato { display: grid; gap: .5rem; padding: 1.75rem 1.5rem; border-radius: 1rem; background: var(--color-lego-white); }
   .dato__num { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; color: var(--color-lego-black); font-variant-numeric: tabular-nums; }
   .dato__txt { color: var(--color-lego-gray); line-height: 1.6; }
   @media (min-width: 48rem) { .cifras { padding-block: 7rem; } .cifras__lista { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
@@ -224,14 +235,16 @@
   .tacos { display: flex; gap: .9rem; padding-left: 1.5rem; margin-bottom: -2px; position: relative; z-index: 1; }
   .tacos i { display: block; width: 1.9rem; height: .6rem; border-radius: 3px; background: var(--color-lego-black); }
   .tarjeta { display: block; overflow: hidden; background: var(--color-lego-white); border: 2px solid var(--color-lego-black); border-radius: 1rem; transition: transform .25s ease, box-shadow .25s ease; }
-  .tarjeta .ph { min-height: 12rem; }
+  .mosaico { position: relative; display: grid; height: 12rem; background: var(--color-lego-sand);
+             grid-template-columns: repeat(var(--cols, 8), 1fr); grid-template-rows: repeat(var(--rows, 3), 1fr); overflow: hidden; }
   .tarjeta__cuerpo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem; }
   .tarjeta__titulo { font-family: var(--font-title); font-weight: 600; font-size: 1.75rem; line-height: 1.15; margin-top: .4rem; color: var(--color-lego-black); }
   .tarjeta__txt { color: var(--color-lego-gray); margin-top: .35rem; }
   .tarjeta__flecha { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-lego-black); color: var(--color-lego-white); font-size: 1.25rem; transition: background-color .25s ease, color .25s ease; }
+  .tarjeta.is-boom, .tarjeta.is-boom .mosaico { overflow: visible; }
   .tarjeta:hover, .tarjeta:focus-visible { transform: translateY(-6px); box-shadow: 0 8px 0 var(--color-lego-black); }
   .tarjeta:hover .tarjeta__flecha, .tarjeta:focus-visible .tarjeta__flecha { background: var(--color-lego-yellow); color: var(--color-lego-black); }
-  @media (min-width: 48rem) { .explorar { padding-block: 7rem; } .explorar__lista { grid-template-columns: 1fr 1fr; gap: 2rem; } .tarjeta .ph { min-height: 17rem; } }
+  @media (min-width: 48rem) { .explorar { padding-block: 7rem; } .explorar__lista { grid-template-columns: 1fr 1fr; gap: 2rem; } .mosaico { height: 17rem; } }
 }
 
 @layer utilities {

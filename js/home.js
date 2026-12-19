@@ -5,7 +5,7 @@
    - 01 Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza, el muñeco gira
    - 02 Historia: sección fijada con scroll horizontal (pin + scrub)
    - 03 Cifras: contadores con toggleActions
-   - 04 Sigue explorando: entrada de tarjetas
+   - 04 Sigue explorando: tarjetas con fichas que caen y explotan, como el hover de la navbar
    Con "movimiento reducido" no se anima nada: la página se ve en su estado final.
    =========================================================================== */
 (() => {
@@ -49,8 +49,124 @@
   actualizar();
   setTimeout(cerrar, 15000); // seguridad: si algo falla, no dejamos al usuario bloqueado
 
+
+  /* ------------------------------------------------- restablecer la vista del muñeco */
+  // El zoom con la rueda solo se activa cuando el muñeco tiene el foco (tras hacer clic):
+  // así, al hacer scroll por la página, la rueda no se queda atrapada en el visor.
+  const libre = $('.mv--completo');
+  if (libre) {
+    libre.addEventListener('focusin', () => { libre.removeAttribute('disable-zoom'); libre.setAttribute('data-lenis-prevent-wheel', ''); });
+    libre.addEventListener('focusout', () => { libre.setAttribute('disable-zoom', ''); libre.removeAttribute('data-lenis-prevent-wheel'); });
+  }
+
+  const reset = $('#reset-vista');
+  if (reset) {
+    reset.addEventListener('click', () => {
+      const v = $('.mv--completo');
+      v.cameraTarget = '0m 0.2m 0m';
+      v.cameraOrbit = '0deg 80deg 1.05m';
+      v.fieldOfView = '30deg';
+    });
+  }
+
+  /* --------------------------- fichas tipo navbar en las tarjetas de "Sigue explorando" */
+  const FICHAS = ['red', 'blue', 'green', 'yellow', 'orange'];
+  const tarjetas = $$('.tarjeta').map((a) => ({ a, mosaico: $('.mosaico', a) })).filter((t) => t.mosaico);
+
+  function elegir(evitar) {
+    const op = FICHAS.filter((c) => !evitar.includes(c));
+    return op[Math.floor(Math.random() * op.length)];
+  }
+
+  function construirMosaico(cont) {
+    cont.textContent = '';
+    const unidad = window.innerWidth >= 768 ? 52 : 44;
+    const cols = Math.max(4, Math.round(cont.clientWidth / unidad));
+    const filas = Math.max(2, Math.round(cont.clientHeight / unidad));
+    cont.style.setProperty('--cols', cols);
+    cont.style.setProperty('--rows', filas);
+    let encima = [];
+    for (let r = 0; r < filas; r++) {
+      const actual = [];
+      let c = 0;
+      while (c < cols) {
+        const span = cols - c >= 2 && Math.random() < 0.5 ? 2 : 1;
+        const color = elegir([actual[c - 1], encima[c], encima[c + span - 1]].filter(Boolean));
+        const ficha = document.createElement('span');
+        ficha.className = `b c-${color}`;
+        ficha.style.gridColumn = `${c + 1} / span ${span}`;
+        ficha.style.gridRow = String(r + 1);
+        ficha.style.setProperty('--n', span);
+        ficha.style.setProperty('--d', `${(filas - 1 - r) * 90 + Math.random() * 140}ms`); // caen de abajo arriba, como en el menú
+        cont.appendChild(ficha);
+        for (let k = 0; k < span; k++) actual[c + k] = color;
+        c += span;
+      }
+      encima = actual;
+    }
+  }
+
+  function montarFichas(cont) {          // reinicia la animación de caída
+    cont.classList.remove('is-on', 'is-boom');
+    void cont.offsetWidth;
+    cont.classList.add('is-on');
+  }
+
+  function explotarFichas(t) {           // al hacer clic, las fichas salen disparadas (igual que en la navbar)
+    const cont = t.mosaico;
+    const lr = cont.getBoundingClientRect();
+    const lx = lr.left + lr.width / 2;
+    const ly = lr.top + lr.height / 2;
+    t.a.classList.add('is-boom');
+    cont.classList.remove('is-on');
+    cont.classList.add('is-boom');
+    cont.querySelectorAll('.b').forEach((b) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--dx', `${(r.left + r.width / 2 - lx) * 2.4 + (Math.random() - 0.5) * 70}px`);
+      b.style.setProperty('--dy', `${(r.top + r.height / 2 - ly) * 2.4 - 20 + (Math.random() - 0.5) * 70}px`);
+      b.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
+      b.style.setProperty('--bd', `${Math.random() * 60}ms`);
+    });
+  }
+
+  tarjetas.forEach((t) => {
+    construirMosaico(t.mosaico);
+    if (reduce.matches) {
+      t.mosaico.classList.add('is-on');  // sin movimiento: fichas ya colocadas
+      return;
+    }
+    // Solo se repite la animación de caída: NO se recrean las fichas, porque si el nodo bajo el
+    // puntero desaparece entre pulsar y soltar, el navegador pierde el clic.
+    const alEntrar = (e) => {
+      if (t.a.classList.contains('is-boom')) return;
+      if (e.type === 'focus' && !t.a.matches(':focus-visible')) return;   // clic con ratón: no repetir
+      montarFichas(t.mosaico);
+    };
+    t.a.addEventListener('pointerenter', alEntrar);
+    t.a.addEventListener('focus', alEntrar);
+    t.a.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      explotarFichas(t);
+      setTimeout(() => { window.location.href = t.a.href; }, 520);
+    });
+  });
+  // al volver con el botón "atrás" no queremos fichas a medio explotar
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    tarjetas.forEach((t) => { t.a.classList.remove('is-boom'); construirMosaico(t.mosaico); t.mosaico.classList.add('is-on'); });
+  });
+  let redim;
+  window.addEventListener('resize', () => {
+    clearTimeout(redim);
+    redim = setTimeout(() => tarjetas.forEach((t) => { const on = t.mosaico.classList.contains('is-on'); construirMosaico(t.mosaico); if (on) t.mosaico.classList.add('is-on'); }), 250);
+  });
+
   /* ------------------------------------------------------- librerías de scroll */
-  if (!window.gsap || !window.ScrollTrigger) return; // sin librerías: queda el estado final del CSS
+  if (!window.gsap || !window.ScrollTrigger) {      // sin librerías: queda el estado final del CSS
+    tarjetas.forEach((t) => t.mosaico.classList.add('is-on'));
+    return;
+  }
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
 
@@ -205,6 +321,14 @@
     gsap.from('.tarjeta-wrap', {
       y: 70, autoAlpha: 0, duration: 0.9, stagger: 0.2, ease: 'power3.out',
       scrollTrigger: { trigger: '.explorar__lista', start: 'top 85%', toggleActions: 'play none none reverse' },
+    });
+    tarjetas.forEach((t) => {
+      ScrollTrigger.create({
+        trigger: t.a,
+        start: 'top 82%',
+        onEnter: () => montarFichas(t.mosaico),
+        onLeaveBack: () => t.mosaico.classList.remove('is-on'),
+      });
     });
   }
 })();
