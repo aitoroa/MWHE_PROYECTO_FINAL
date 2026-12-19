@@ -89,7 +89,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .mosaic.is-on .b { opacity: 1; }
-  .cargador__logo .b.on { opacity: 1; }
 }
 
 /* =====================================================================
@@ -103,22 +102,33 @@
 }
 
 @layer components {
-  /* ---------- pantalla de carga: las fichas del menú construyen el logo de LEGO ---------- */
+  /* ---------- pantalla de carga: ladrillos que saltan y se ensamblan en el logo (≈ 2,7 s) ---------- */
   .cargador {
-    position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 1rem;
-    background: var(--color-lego-black); color: var(--color-lego-white);
+    position: fixed; inset: 0; z-index: 100; display: grid; place-content: center;
+    background: var(--color-lego-yellow); color: var(--color-lego-black);
     transition: opacity .5s ease, visibility .5s ease;
   }
   .cargador.is-hidden { opacity: 0; visibility: hidden; }
-  .cargador__logo {
-    display: grid; width: min(78vw, 24rem); aspect-ratio: 1;
-    grid-template-columns: repeat(var(--cols, 44), 1fr); grid-template-rows: repeat(var(--cols, 44), 1fr);
+  .cargador__escena { --tile: min(56vw, 17rem); --u: calc(var(--tile) / 6); position: relative; width: var(--tile); height: var(--tile); }
+  .cargador__suelo {
+    position: absolute; left: -22%; right: -22%; bottom: -1.2rem; height: 1.6rem; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(110, 80, 0, .45), transparent);
+    animation: lb-sombra 1.9s ease-out both;
   }
-  .b.c-white { --c: #ffffff; }
-  .b.c-black { --c: var(--color-lego-black); }
-  .cargador__logo .b.on { animation: brick-fall .5s both; }
-  .cargador__texto { margin-top: .5rem; font-family: var(--font-pixel); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-lego-yellow); }
-  .cargador__pct { font-family: var(--font-pixel); font-size: .75rem; color: var(--color-lego-gray); }
+  .lb {
+    position: absolute; left: calc(var(--c) * var(--u)); top: calc(var(--r) * var(--u));
+    width: calc(var(--w) * var(--u)); height: var(--u);
+    background: linear-gradient(180deg, #e4181c 0%, #cf1013 100%); border-radius: 2px;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .2), inset 0 -3px 0 rgba(0, 0, 0, .2), 0 2px 3px rgba(80, 0, 0, .25);
+    animation: lb-montar .95s var(--d) cubic-bezier(.3, .7, .25, 1) both, lb-fin .01s 2.4s both;   /* al acabar el logo, los ladrillos se retiran */
+  }
+  .lb::before {                       /* los "studs" de arriba; desaparecen al quedar el cuadrado liso */
+    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.13); height: calc(var(--u) * .16);
+    background: repeating-linear-gradient(90deg, transparent 0, transparent calc(var(--u) * .2), #d8171b calc(var(--u) * .2),
+                #d8171b calc(var(--u) * .8), transparent calc(var(--u) * .8), transparent var(--u));
+    border-radius: 3px 3px 0 0; animation: lb-tacos .2s 1.95s both;
+  }
+  .cargador__img { position: absolute; inset: 0; width: 100%; height: 100%; animation: lb-logo .4s 2s cubic-bezier(.3, 1.4, .5, 1) both; }
 
   /* ---------- tipografía y piezas sueltas ---------- */
   .etiqueta { font-family: var(--font-pixel); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-lego-gray); }
@@ -233,4 +243,17 @@
     0%, 100% { transform: translateY(0); opacity: 1; }
     50% { transform: translateY(6px); opacity: .55; }
   }
+}
+
+@layer utilities {
+  @keyframes lb-montar {
+    0%   { transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) rotate(var(--rot)) scale(.8); }
+    35%  { transform: translate(calc(var(--dx) * var(--u) * .45), calc((var(--dy) * .45 - 1.4) * var(--u))) rotate(calc(var(--rot) * .35)) scale(.95); }
+    80%  { transform: translate(0, calc(var(--u) * -.1)) rotate(0deg) scale(1); }
+    100% { transform: none; }
+  }
+  @keyframes lb-tacos { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes lb-fin { to { opacity: 0; visibility: hidden; } }
+  @keyframes lb-logo  { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+  @keyframes lb-sombra { from { opacity: .6; transform: scaleX(1.5); } to { opacity: .4; transform: none; } }
 }

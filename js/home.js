@@ -1,6 +1,6 @@
 /* ===========================================================================
    HOME · scroll storytelling
-   - Pantalla de carga: las fichas del menú construyen el logo de LEGO mientras se descargan los modelos
+   - Pantalla de carga: ladrillos que saltan y se ensamblan en el logo de LEGO (≈ 2,7 s)
    - Lenis (scroll suave) sincronizado con ScrollTrigger
    - Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza, el muñeco gira
    - Historia: sección fijada con scroll horizontal (pin + scrub) · evolución de los logos
@@ -15,85 +15,17 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   /* ------------------------------------------------------------------ carga */
-  // Las fichas del menú construyen el logo de LEGO (de abajo arriba) según avanza la descarga de
-  // los modelos. Se muestra un mínimo de 1,8 s para que se vea aunque los modelos ya estén en caché.
-  // Mapa del logo: r = rojo, w = blanco, y = amarillo, k = negro (una letra por ficha).
-  const LOGO = [
-    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrryyyyrryyyyyyrrryyyyyyrrrryyyyyrrrrk',
-    'krrrrrryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyrrk',
-    'krrrrryykkkkkyykkkkkkkykkkkkkkyyykkkkkkkyrrk',
-    'krrrryykkwwwkkkwwwwwwkkkwwwwwwkkkwwwwwwkyyrk',
-    'krrrryykwwwwkkwwwwwwwkkwwwwwwwkkwwwwwwwwkyrk',
-    'krrryykwwwwkkkwwwwwwwkwwwwwwwwkkwwwwwwwwkyyk',
-    'krrryykwwwwkkwwwwkkkkwwwwkkwwwkwwwwkkwwwkyrk',
-    'krrrykwwwwwkkwwwwkkkkwwwkkkwwkkwwwkkwwwwkyrk',
-    'krryykwwwwkkwwwwwwwkwwwwkkkkkkwwwwkkwwwwkyrk',
-    'krrykkwwwwkkwwwwwwwkwwwwkwwwwkwwwwkkwwwkyyrk',
-    'kryykwwwwkkkwwwwwwkkwwwkwwwwwkwwwkkwwwwkyyrk',
-    'kryykwwwwkkwwwwkkkkwwwwkkwwwwkwwwkkwwwwkyrrk',
-    'krykkwwwkkkwwwwkkkkwwwwkkwwwkwwwwkkwwwkyyrrk',
-    'krykwwwwwwkwwwwwwwkwwwwkwwwwkwwwwkwwwwkyyrrk',
-    'krykwwwwwwwwwwwwwwkwwwwwwwwkkwwwwwwwwkyyrrrk',
-    'krykwwwwwwkkwwwwwwkkwwwwwwkkkkwwwwwwkkyyrrrk',
-    'kryykwwwwkkkkwwwwkkkkwwwwkkyykkwwwwkkyyrrrrk',
-    'krryykkkkyyykkkkkyyykkkkkyyyyykkkkkyyyrrrrrk',
-    'krrryyyyyyyyyyyyyyryyyyyyyyrryyyyyyyyrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk',
-    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk'
-  ];
-  const COLOR_FICHA = { r: 'red', w: 'white', y: 'yellow', k: 'black' };
-
+  // La animación de los ladrillos es solo CSS (dura ≈ 2,7 s). Aquí solo decidimos cuándo cerrar la
+  // pantalla: cuando la animación ha terminado Y los modelos 3D ya se han descargado.
   const cargador = $('#cargador');
-  const pct = $('#cargador-pct');
-  const lienzo = $('#cargador-logo');
   const visores = $$('model-viewer');
   const progreso = new Map(visores.map((v) => [v, v.loaded ? 1 : 0]));
-  const MINIMO_MS = 1800;
+  const MINIMO_MS = reduce.matches ? 400 : 2700;
   const inicio = performance.now();
   let real = 0;
-  let mostrado = 0;
-  let colocadas = 0;
   let cerrado = false;
 
   document.documentElement.classList.add('cargando');
-
-  // se crean todas las fichas y se ordenan de abajo arriba (con un poco de azar dentro de cada fila)
-  const lado = LOGO.length;
-  lienzo.style.setProperty('--cols', lado);
-  const fichas = [];
-  LOGO.forEach((fila, r) => {
-    Array.from(fila).forEach((letra) => {
-      const f = document.createElement('span');
-      f.className = `b c-${COLOR_FICHA[letra]}`;
-      fichas.push({ f, orden: (lado - 1 - r) + Math.random() * 1.6 });
-    });
-  });
-  // el orden de aparición es el de "orden"; el DOM mantiene el orden de la cuadrícula
-  fichas.forEach((x) => lienzo.appendChild(x.f));
-  const secuencia = fichas.slice().sort((a, b) => a.orden - b.orden);
 
   function cerrar() {
     if (cerrado) return;
@@ -104,20 +36,10 @@
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
 
-  function pintarCarga() {
+  function esperar() {
     if (cerrado) return;
-    const objetivo = Math.min(real, (performance.now() - inicio) / MINIMO_MS);
-    mostrado += (objetivo - mostrado) * 0.2;
-    if (objetivo - mostrado < 0.003) mostrado = objetivo;
-    pct.textContent = `${Math.round(mostrado * 100)}%`;
-    const hasta = Math.floor(mostrado * secuencia.length);
-    for (; colocadas < hasta; colocadas++) secuencia[colocadas].f.classList.add('on');
-    if (mostrado >= 1) {
-      for (; colocadas < secuencia.length; colocadas++) secuencia[colocadas].f.classList.add('on');
-      setTimeout(cerrar, 900);   // pequeña pausa para ver el logo terminado
-      return;
-    }
-    requestAnimationFrame(pintarCarga);
+    if (real >= 1 && performance.now() - inicio >= MINIMO_MS) { cerrar(); return; }
+    requestAnimationFrame(esperar);
   }
 
   function actualizar() {
@@ -130,7 +52,7 @@
     v.addEventListener('error', () => { progreso.set(v, 1); actualizar(); });
   });
   actualizar();
-  requestAnimationFrame(pintarCarga);
+  requestAnimationFrame(esperar);
   setTimeout(cerrar, 15000); // seguridad: si algo falla, no dejamos al usuario bloqueado
 
   /* ------------------------------------------------- control libre del muñeco */
