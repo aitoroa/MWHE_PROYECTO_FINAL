@@ -22,5 +22,26 @@ if (reducirMovimiento) {
 }
 
 function animarPagina() {
-  /* ---------- 1 · ... ---------- */
+  // Las letras caen como ladrillos
+  const tlHero = gsap.timeline({ defaults: { ease: "bounce.out" } });
+
+  tlHero
+    .from(".hero-letra", {
+      y: -400,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.07,
+    })
+
+    .from(
+      ".hero-texto, .hero-boton",
+      {
+        y: 20,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: "power2.out",
+      },
+      "-=0.4",
+    );
 }
