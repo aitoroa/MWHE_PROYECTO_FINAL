@@ -133,6 +133,88 @@ document.querySelectorAll(".mundo-cerrar").forEach(function (cerrar) {
   });
 });
 
+/* ---------- MODAL DEL PRODUCTO ---------- */
+const modal = document.querySelector("#modal");
+let botonQueAbrio = null;
+
+function abrirModal(boton) {
+  const tarjeta = boton.closest(".tarjeta");
+  const imagen = tarjeta.querySelector(".tarjeta-imagen");
+  const modalImagen = modal.querySelector(".modal-imagen");
+
+  const estilo = getComputedStyle(imagen);
+  modalImagen.style.backgroundColor = estilo.backgroundColor;
+  modalImagen.style.color = estilo.color;
+  const icono = imagen.querySelector("i").classList[1];
+  modalImagen.innerHTML =
+    '<i class="fa-solid ' + icono + '" aria-hidden="true"></i>';
+
+  modal.querySelector(".modal-universo").textContent = tarjeta
+    .querySelector(".tarjeta-universo")
+    .textContent.trim();
+  modal.querySelector("#modal-titulo").textContent = tarjeta
+    .querySelector(".tarjeta-nombre")
+    .textContent.trim();
+  modal.querySelector(".modal-piezas").textContent =
+    tarjeta.querySelector(".tarjeta-piezas").textContent;
+  modal.querySelector(".modal-edad").textContent =
+    tarjeta.querySelector(".tarjeta-edad").textContent;
+  modal.querySelector(".modal-ref").textContent = tarjeta.dataset.ref;
+  modal.querySelector(".modal-desc").textContent = tarjeta.dataset.desc;
+  modal.querySelector(".modal-enlace").href =
+    "https://www.lego.com/es-es/search?q=" + tarjeta.dataset.ref;
+
+  botonQueAbrio = boton;
+  modal.setAttribute("aria-hidden", "false");
+  lenis.stop();
+  modal.querySelector(".modal-cerrar").focus();
+}
+
+function cerrarModal() {
+  modal.setAttribute("aria-hidden", "true");
+  lenis.start();
+  if (botonQueAbrio) {
+    botonQueAbrio.focus();
+  }
+}
+
+document.querySelector(".rejilla").addEventListener("click", function (evento) {
+  const boton = evento.target.closest(".abrir-modal");
+  if (boton) {
+    abrirModal(boton);
+  }
+});
+
+modal.addEventListener("click", function (evento) {
+  if (evento.target.closest("[data-cerrar]")) {
+    cerrarModal();
+  }
+});
+
+document.addEventListener("keydown", function (evento) {
+  if (modal.getAttribute("aria-hidden") === "true") {
+    return;
+  }
+
+  if (evento.key === "Escape") {
+    cerrarModal();
+  }
+
+  if (evento.key === "Tab") {
+    const enfocables = modal.querySelectorAll("a[href], button");
+    const primero = enfocables[0];
+    const ultimo = enfocables[enfocables.length - 1];
+
+    if (evento.shiftKey && document.activeElement === primero) {
+      evento.preventDefault();
+      ultimo.focus();
+    } else if (!evento.shiftKey && document.activeElement === ultimo) {
+      evento.preventDefault();
+      primero.focus();
+    }
+  }
+});
+
 function animarPagina() {
   // Las letras caen como ladrillos
   const tlHero = gsap.timeline({ defaults: { ease: "bounce.out" } });
