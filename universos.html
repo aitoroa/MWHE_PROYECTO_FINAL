@@ -6,6 +6,11 @@
     <title>LEGO | Universos</title>
     <link rel="icon" type="image/webp" href="media/fotos/favicon.webp" />
 
+    <!-- Si hay JavaScript, se activan las animaciones (sin JS, la página se ve normal) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,7 +44,13 @@
         --font-pixel: "Silkscreen", monospace;
       }
     </style>
+    <!-- CSS de Lenis -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
+    />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/universos.css" />
   </head>
   <body id="top">
     <header
@@ -322,6 +333,11 @@
       </div>
     </footer>
 
+    <!-- GSAP, su plugin ScrollTrigger y Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
     <script src="js/nav.js" defer></script>
+    <script src="js/universos.js" defer></script>
   </body>
 </html>

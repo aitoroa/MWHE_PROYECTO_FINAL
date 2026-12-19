@@ -1,0 +1,15 @@
+@layer theme, base, components, utilities;
+
+/* ---------- BASE ---------- */
+@layer base {
+}
+
+/* ---------- COMPONENTES ---------- */
+@layer components {
+}
+
+/* ---------- ANIMACIONES (fuera de capas) ---------- */
+
+/* ---------- MOVIMIENTO REDUCIDO ---------- */
+@media (prefers-reduced-motion: reduce) {
+}
