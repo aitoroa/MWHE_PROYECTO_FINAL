@@ -26,6 +26,21 @@
     box-shadow: 6px 6px 0 var(--color-lego-black);
   }
 
+  /* La sombra crece al pasar por encima */
+  .sombra-pieza-hover:hover,
+  .sombra-pieza-hover:focus-within {
+    box-shadow: 10px 10px 0 var(--color-lego-black);
+  }
+
+  .studs-claro {
+    background-image: radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.12) 22%,
+      transparent 24%
+    );
+    background-size: 28px 28px;
+  }
+
   /* Círculos de cada banner: tantos como su número, en columnas de 5 */
   .mundo-studs {
     display: grid;
