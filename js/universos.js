@@ -24,20 +24,83 @@ if (reducirMovimiento) {
 /* ---------- UNIVERSOS: abrir y cerrar cada banner ---------- */
 const botonesMundo = document.querySelectorAll(".mundo-boton");
 
-function abrirMundo(boton) {
+function piezasDe(boton) {
   const detalle = document.getElementById(boton.getAttribute("aria-controls"));
+  const piezas = detalle.querySelectorAll(".detalle-anim, .detalle-imagen");
+  gsap.killTweensOf(detalle);
+  gsap.killTweensOf(piezas);
+  gsap.set(piezas, { clearProps: "all" });
+  gsap.set(detalle, { clearProps: "height" });
+  return { detalle: detalle, piezas: piezas };
+}
+
+function abrirMundo(boton) {
+  const { detalle } = piezasDe(boton);
   boton.setAttribute("aria-expanded", "true");
   boton.querySelector(".mundo-accion").textContent = "Cerrar";
   detalle.hidden = false;
-  ScrollTrigger.refresh();
+
+  if (reducirMovimiento) {
+    ScrollTrigger.refresh();
+    return;
+  }
+
+  const tlAbrir = gsap.timeline({
+    onComplete: function () {
+      ScrollTrigger.refresh();
+    },
+  });
+
+  tlAbrir
+    .from(detalle, {
+      height: 0,
+      duration: 0.6,
+      ease: "power3.inOut",
+      clearProps: "height",
+    })
+    .from(
+      detalle.querySelectorAll(".detalle-anim"),
+      {
+        y: 30,
+        opacity: 0,
+        duration: 0.4,
+        stagger: 0.06,
+        ease: "power2.out",
+      },
+      "-=0.25",
+    )
+    .from(
+      detalle.querySelector(".detalle-imagen"),
+      {
+        scale: 1.15,
+        duration: 0.9,
+        ease: "power2.out",
+      },
+      0,
+    );
 }
 
-function cerrarMundo(boton) {
-  const detalle = document.getElementById(boton.getAttribute("aria-controls"));
+function cerrarMundo(boton, sinAnimacion) {
+  const { detalle } = piezasDe(boton);
   boton.setAttribute("aria-expanded", "false");
   boton.querySelector(".mundo-accion").textContent = "Ver más";
-  detalle.hidden = true;
-  ScrollTrigger.refresh();
+
+  if (reducirMovimiento || sinAnimacion) {
+    detalle.hidden = true;
+    ScrollTrigger.refresh();
+    return;
+  }
+
+  gsap.to(detalle, {
+    height: 0,
+    duration: 0.45,
+    ease: "power3.inOut",
+    onComplete: function () {
+      detalle.hidden = true;
+      gsap.set(detalle, { clearProps: "height" });
+      ScrollTrigger.refresh();
+    },
+  });
 }
 
 botonesMundo.forEach(function (boton) {
@@ -46,7 +109,7 @@ botonesMundo.forEach(function (boton) {
     const antes = boton.getBoundingClientRect().top;
     botonesMundo.forEach(function (otro) {
       if (otro !== boton && otro.getAttribute("aria-expanded") === "true") {
-        cerrarMundo(otro);
+        cerrarMundo(otro, true);
       }
     });
     const despues = boton.getBoundingClientRect().top;
@@ -116,5 +179,35 @@ function animarPagina() {
       scrub: true,
       markers: verMarcadores,
     },
+  });
+
+  // Los banners entran desde los lados y sus círculos aparecen uno a uno
+  gsap.utils.toArray(".mundo").forEach(function (mundo, i) {
+    const tlMundo = gsap.timeline({
+      scrollTrigger: {
+        trigger: mundo,
+        start: "top 85%",
+        toggleActions: "play none none reverse",
+        markers: verMarcadores,
+      },
+    });
+
+    tlMundo
+      .from(mundo, {
+        xPercent: i % 2 === 0 ? -30 : 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power3.out",
+      })
+      .from(
+        mundo.querySelectorAll(".mundo-stud"),
+        {
+          scale: 0,
+          duration: 0.35,
+          stagger: 0.1,
+          ease: "back.out(3)",
+        },
+        "-=0.2",
+      );
   });
 }
