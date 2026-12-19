@@ -21,6 +21,55 @@ if (reducirMovimiento) {
   animarPagina();
 }
 
+/* ---------- UNIVERSOS: abrir y cerrar cada banner ---------- */
+const botonesMundo = document.querySelectorAll(".mundo-boton");
+
+function abrirMundo(boton) {
+  const detalle = document.getElementById(boton.getAttribute("aria-controls"));
+  boton.setAttribute("aria-expanded", "true");
+  boton.querySelector(".mundo-accion").textContent = "Cerrar";
+  detalle.hidden = false;
+  ScrollTrigger.refresh();
+}
+
+function cerrarMundo(boton) {
+  const detalle = document.getElementById(boton.getAttribute("aria-controls"));
+  boton.setAttribute("aria-expanded", "false");
+  boton.querySelector(".mundo-accion").textContent = "Ver más";
+  detalle.hidden = true;
+  ScrollTrigger.refresh();
+}
+
+botonesMundo.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    const estabaAbierto = boton.getAttribute("aria-expanded") === "true";
+    const antes = boton.getBoundingClientRect().top;
+    botonesMundo.forEach(function (otro) {
+      if (otro !== boton && otro.getAttribute("aria-expanded") === "true") {
+        cerrarMundo(otro);
+      }
+    });
+    const despues = boton.getBoundingClientRect().top;
+    if (despues !== antes) {
+      lenis.scrollTo(lenis.scroll + despues - antes, { immediate: true });
+    }
+
+    if (estabaAbierto) {
+      cerrarMundo(boton);
+    } else {
+      abrirMundo(boton);
+    }
+  });
+});
+
+document.querySelectorAll(".mundo-cerrar").forEach(function (cerrar) {
+  cerrar.addEventListener("click", function () {
+    const boton = cerrar.closest(".mundo").querySelector(".mundo-boton");
+    cerrarMundo(boton);
+    boton.focus();
+  });
+});
+
 function animarPagina() {
   // Las letras caen como ladrillos
   const tlHero = gsap.timeline({ defaults: { ease: "bounce.out" } });
