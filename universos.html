@@ -185,6 +185,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#dd1015] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-star-wars"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -215,6 +217,91 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-star-wars"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Star Wars: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  01
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Star Wars
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Una galaxia muy, muy lejana
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Naves, droides y batallas épicas de la saga más grande del
+                  espacio. Construye tu propia flota y explora la galaxia sin
+                  límites.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-rocket text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Naves icónicas
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-jedi text-2xl" aria-hidden="true"></i>
+                    Héroes y villanos
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-earth-americas text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Planetas lejanos
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#dd1015]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-jedi"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Star Wars"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 02 · City -->
         <article class="mundo" data-mundo="city">
@@ -222,6 +309,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#5ec4ef] p-4 text-left text-lego-black md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-city"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -253,6 +342,93 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-city"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="City: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  02
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  City
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  La ciudad que nunca para
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Policías, bomberos, trenes y obras. Todo lo que pasa en una
+                  ciudad, listo para montar y jugar.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-building text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Edificios
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-truck-medical text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Vehículos de rescate
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-train text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Trenes
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#5ec4ef]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-black"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-city"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar City"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 03 · Technic -->
         <article class="mundo" data-mundo="technic">
@@ -260,6 +436,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#0176d0] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-technic"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -292,6 +470,94 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-technic"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Technic: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  03
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Technic
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Ingeniería que funciona de verdad
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Motores con pistones, cajas de cambios y suspensiones reales.
+                  Monta superdeportivos y máquinas que se mueven como las de
+                  verdad.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-gears text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Engranajes reales
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-car-side text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Superdeportivos
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-wrench text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Ingeniería pura
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#0176d0]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-gears"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Technic"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 04 · Harry Potter -->
         <article class="mundo" data-mundo="harry-potter">
@@ -299,6 +565,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#1d1d1d] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-harry-potter"
             >
               <span class="mundo-studs mundo-studs--claros" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -332,6 +600,93 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-harry-potter"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Harry Potter: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  04
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Harry Potter
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Magia ladrillo a ladrillo
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Castillos encantados, criaturas fantásticas y calles llenas de
+                  hechizos. Vuelve a Hogwarts sin necesidad de varita.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-hat-wizard text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Hechizos
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-dragon text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Criaturas
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-chess-rook text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Castillos
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#1d1d1d]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-hat-wizard"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Harry Potter"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 05 · Icons -->
         <article class="mundo" data-mundo="icons">
@@ -339,6 +694,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#b8955f] p-4 text-left text-lego-black md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-icons"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -373,6 +730,87 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-icons"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Icons: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  05
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Icons
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Grandes sets para adultos
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Coches clásicos, edificios modulares y piezas de exposición
+                  con miles de piezas. Montajes largos para disfrutar con calma.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-car text-2xl" aria-hidden="true"></i>
+                    Coches clásicos
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-city text-2xl" aria-hidden="true"></i>
+                    Edificios modulares
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-award text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Piezas de colección
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#b8955f]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-black"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-award"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Icons"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 06 · Friends -->
         <article class="mundo" data-mundo="friends">
@@ -380,6 +818,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#e4007c] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-friends"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -415,6 +855,90 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-friends"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Friends: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  06
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Friends
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Amistad en Heartlake City
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Casas, tiendas y aventuras con un grupo de amigos. Historias
+                  del día a día para crear y compartir.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-heart text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Amistad
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-house text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Casas y tiendas
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-paw text-2xl" aria-hidden="true"></i>
+                    Mascotas
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#e4007c]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-heart"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Friends"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 07 · NINJAGO -->
         <article class="mundo" data-mundo="ninjago">
@@ -422,6 +946,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#00852b] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-ninjago"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -458,6 +984,93 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-ninjago"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="NINJAGO: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  07
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  NINJAGO
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  El camino del ninja
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Ninjas, dragones y templos llenos de acción. Domina los
+                  elementos y defiende Ninjago.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-user-ninja text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Ninjas
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-dragon text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Dragones
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-torii-gate text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Templos
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#00852b]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-user-ninja"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar NINJAGO"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 08 · Marvel Super Heroes -->
         <article class="mundo" data-mundo="marvel">
@@ -465,6 +1078,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#6a2c91] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-marvel"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -502,6 +1117,87 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-marvel"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Marvel Super Heroes: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  08
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Marvel Super Heroes
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Reúne a tus héroes
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Los Vengadores, Spider-Man y compañía en batallas, bases
+                  secretas y armaduras para montar.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-mask text-2xl" aria-hidden="true"></i>
+                    Superhéroes
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-shield-halved text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Bases secretas
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-bolt text-2xl" aria-hidden="true"></i>
+                    Superpoderes
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#6a2c91]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-mask"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Marvel Super Heroes"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 09 · Speed Champions -->
         <article class="mundo" data-mundo="speed-champions">
@@ -509,6 +1205,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#a5ca18] p-4 text-left text-lego-black md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-speed-champions"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -547,6 +1245,90 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-speed-champions"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Speed Champions: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  09
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Speed Champions
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Coches de carreras a escala
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Réplicas de deportivos y coches de competición de grandes
+                  marcas, listas para la parrilla de salida.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-flag-checkered text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Carreras
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-car text-2xl" aria-hidden="true"></i>
+                    Marcas reales
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-gauge-high text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Velocidad
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#a5ca18]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-black"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-flag-checkered"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Speed Champions"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 10 · Architecture -->
         <article class="mundo" data-mundo="architecture">
@@ -554,6 +1336,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#fed504] p-4 text-left text-lego-black md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-architecture"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -593,6 +1377,93 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-architecture"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Architecture: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  10
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Architecture
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  El mundo a escala
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Torres, catedrales y monumentos icónicos convertidos en piezas
+                  de colección. Recorre el planeta sin salir de tu estantería.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-landmark text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Monumentos
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-earth-europe text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Ciudades del mundo
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-ruler-combined text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Escala precisa
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#fed504]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-black"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-landmark"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Architecture"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 11 · Ideas -->
         <article class="mundo" data-mundo="ideas">
@@ -600,6 +1471,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#fe8a18] p-4 text-left text-lego-black md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-ideas"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -640,6 +1513,93 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-ideas"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Ideas: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  11
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Ideas
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Creados por los fans
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Sets que nacen de propuestas de la comunidad y que los fans
+                  apoyan con sus votos hasta hacerlos realidad.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-lightbulb text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Ideas de fans
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-users text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Comunidad
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-check-to-slot text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Votados
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#fe8a18]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-black"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-lightbulb"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Ideas"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 12 · Minifigures -->
         <article class="mundo" data-mundo="minifigures">
@@ -647,6 +1607,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#008f9b] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-minifigures"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -688,6 +1650,87 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-minifigures"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Minifigures: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  12
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Minifigures
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Pequeñas, pero con mucha personalidad
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Sobres sorpresa con figuras coleccionables de todo tipo. ¿Cuál
+                  te tocará?
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-user text-2xl" aria-hidden="true"></i>
+                    Personajes
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-gift text-2xl" aria-hidden="true"></i>
+                    Sobres sorpresa
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-layer-group text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Colecciones
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#008f9b]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-user"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Minifigures"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 13 · Space -->
         <article class="mundo" data-mundo="space">
@@ -695,6 +1738,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#1b2a49] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-space"
             >
               <span class="mundo-studs mundo-studs--claros" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -737,6 +1782,91 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-space"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Space: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  13
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Space
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Rumbo a las estrellas
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Cohetes, bases lunares y astronautas listos para despegar. Uno
+                  de los clásicos más queridos de LEGO, que sigue inspirando
+                  nuevas misiones.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-user-astronaut text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Astronautas
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-shuttle-space text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Naves
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i class="fa-solid fa-moon text-2xl" aria-hidden="true"></i>
+                    Bases lunares
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#1b2a49]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-user-astronaut"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Space"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 14 · Castle -->
         <article class="mundo" data-mundo="castle">
@@ -744,6 +1874,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#6b6e70] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-castle"
             >
               <span class="mundo-studs" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -787,6 +1919,93 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-castle"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Castle: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  14
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Castle
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Caballeros y fortalezas
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Murallas, torres y caballeros. Uno de los temas clásicos de
+                  LEGO, con asedios y torneos medievales.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-chess-rook text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Fortalezas
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-shield text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Caballeros
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-crown text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Reinos
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#6b6e70]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-chess-rook"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Castle"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
         <!-- 15 · Pirates -->
         <article class="mundo" data-mundo="pirates">
@@ -794,6 +2013,8 @@
             <button
               type="button"
               class="mundo-boton group relative flex min-h-40 w-full items-center gap-4 overflow-hidden bg-[#6b3e1f] p-4 text-left text-lego-white md:min-h-48 md:gap-8 md:px-8"
+              aria-expanded="false"
+              aria-controls="detalle-pirates"
             >
               <span class="mundo-studs mundo-studs--claros" aria-hidden="true">
                 <span class="mundo-stud"></span>
@@ -838,6 +2059,93 @@
               ></span>
             </button>
           </h3>
+          <div
+            id="detalle-pirates"
+            class="mundo-detalle relative overflow-hidden bg-lego-white"
+            role="region"
+            aria-label="Pirates: más información"
+            hidden
+          >
+            <div class="grid md:grid-cols-[2fr_3fr]">
+              <div class="p-6 md:p-10">
+                <p
+                  class="detalle-anim inline-block rounded-full bg-lego-red px-3 py-1 font-title text-sm font-semibold text-lego-white"
+                >
+                  15
+                </p>
+                <p
+                  class="detalle-anim mt-4 font-title text-4xl font-semibold leading-tight md:text-6xl"
+                >
+                  Pirates
+                </p>
+                <p class="detalle-anim mt-2 font-title text-xl font-semibold">
+                  Aventuras en alta mar
+                </p>
+                <p class="detalle-anim mt-4 max-w-md text-lego-black/80">
+                  Barcos piratas, islas del tesoro y batallas a cañonazos. Otro
+                  clásico para izar las velas.
+                </p>
+                <ul
+                  class="detalle-anim mt-6 flex max-w-md divide-x divide-lego-black/15"
+                >
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-skull-crossbones text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Piratas
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-anchor text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Barcos
+                  </li>
+                  <li
+                    class="flex flex-1 flex-col items-center gap-2 px-2 text-center text-sm"
+                  >
+                    <i
+                      class="fa-solid fa-coins text-2xl"
+                      aria-hidden="true"
+                    ></i>
+                    Tesoros
+                  </li>
+                </ul>
+                <a
+                  href="#catalogo"
+                  class="detalle-anim mt-8 inline-flex items-center gap-2 rounded-full bg-lego-red px-7 py-3 font-title font-semibold text-lego-white transition-colors hover:bg-lego-black focus-visible:bg-lego-black"
+                >
+                  Ver productos
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative min-h-56 overflow-hidden bg-[#6b3e1f]">
+                <span
+                  class="detalle-imagen absolute inset-0 grid place-items-center text-[9rem] opacity-30 md:text-[13rem] text-lego-white"
+                  aria-hidden="true"
+                  ><i class="fa-solid fa-skull-crossbones"></i
+                ></span>
+                <div
+                  class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
+                ></div>
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,white_55%,transparent_57%)] bg-[length:44px_24px] bg-bottom bg-repeat-x"
+                ></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="mundo-cerrar absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-lego-black bg-lego-white text-lg transition-colors hover:bg-lego-black hover:text-lego-white focus-visible:bg-lego-black focus-visible:text-lego-white"
+              aria-label="Cerrar Pirates"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
         </article>
       </section>
     </main>
