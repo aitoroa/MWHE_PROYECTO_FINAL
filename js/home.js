@@ -86,15 +86,13 @@
   /* ----------------------- barra de años de la historia (se genera con las tarjetas) */
   const barraAnios = $('.historia__anios');
   if (barraAnios) {
-    // mientras haya años pendientes ("19??") la barra de años se oculta; al rellenarlos aparece sola
-    const hechos = $$('.epoca__anio').filter((el) => !el.textContent.includes('?'));
-    hechos.forEach((el, i) => {
+    // la barra muestra el año de inicio de cada época
+    $$('.epoca__anio').forEach((el, i) => {
       const li = document.createElement('li');
-      li.textContent = el.textContent;
+      li.textContent = el.dataset.anio || el.textContent;
       if (i === 0) li.className = 'is-activo';
       barraAnios.appendChild(li);
     });
-    if (hechos.length < $$('.epoca__anio').length) barraAnios.hidden = true;   // solo se ve si todas las tarjetas tienen año
   }
 
   /* ------------------------------------------------------- librerías de scroll */
