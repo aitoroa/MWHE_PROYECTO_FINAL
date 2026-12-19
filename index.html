@@ -70,19 +70,13 @@
     <!-- MONTAJE: sección fijada (pin + scrub) con el muñeco en 3 piezas -->
     <section id="montaje" class="montaje" aria-labelledby="titulo-inicio">
       <div class="montaje__escena">
-        <ol class="montaje__pasos" aria-label="Pasos del montaje">
-          <li class="paso is-activo"><span class="paso__marca" aria-hidden="true"></span><span class="paso__txt">Piernas</span></li>
-          <li class="paso"><span class="paso__marca" aria-hidden="true"></span><span class="paso__txt">Torso</span></li>
-          <li class="paso"><span class="paso__marca" aria-hidden="true"></span><span class="paso__txt">Cabeza y casco</span></li>
-        </ol>
-
         <div class="montaje__visor">
           <span class="montaje__aro" aria-hidden="true"></span>
           <span class="montaje__disco" aria-hidden="true"></span>
-          <model-viewer class="mv mv--completo" src="media/modelos/lego_completo.glb" alt="Emmet, minifigura de LEGO con casco rojo y chaleco naranja, ya montado. Haz clic y arrastra para girarlo, acércalo con la rueda o pellizcando." camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 0deg 0.25m" max-camera-orbit="auto 180deg 2.5m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager" camera-controls disable-zoom touch-action="pan-y" interaction-policy="allow-when-focused"></model-viewer>
-          <model-viewer class="mv mv--parte mv--piernas" src="media/modelos/lego_piernas.glb" alt="Piernas naranjas de la minifigura con cinturón y placa EMMET" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
-          <model-viewer class="mv mv--parte mv--torso" src="media/modelos/lego_torso.glb" alt="Torso de la minifigura con chaleco reflectante y brazos azules" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
-          <model-viewer class="mv mv--parte mv--cabeza" src="media/modelos/lego_cabeza.glb" alt="Cabeza sonriente de la minifigura con casco rojo de obra" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <model-viewer class="mv mv--completo" src="media/modelos/lego_completo.glb?v=3" alt="Emmet, minifigura de LEGO con casco rojo y chaleco naranja, ya montado. Haz clic y arrastra para girarlo, acércalo con la rueda o pellizcando." camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 0deg 0.85m" max-camera-orbit="auto 180deg 1.3m" min-field-of-view="30deg" max-field-of-view="30deg" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager" camera-controls disable-zoom touch-action="pan-y" interaction-policy="allow-when-focused"></model-viewer>
+          <model-viewer class="mv mv--parte mv--piernas" src="media/modelos/lego_piernas.glb?v=3" alt="Piernas naranjas de la minifigura con cinturón y placa EMMET" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <model-viewer class="mv mv--parte mv--torso" src="media/modelos/lego_torso.glb?v=3" alt="Torso de la minifigura con chaleco reflectante y brazos azules" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <model-viewer class="mv mv--parte mv--cabeza" src="media/modelos/lego_cabeza.glb?v=3" alt="Cabeza sonriente de la minifigura con casco rojo de obra" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
         </div>
 
         <div class="montaje__texto">
@@ -107,35 +101,69 @@
         </header>
         <div class="historia__progreso" aria-hidden="true">
           <div class="historia__barra"><span class="historia__avance"></span></div>
-          <ol class="historia__anios">
-            <li class="is-activo">1932</li><li>1949</li><li>1958</li><li>Hoy</li>
-          </ol>
+          <ol class="historia__anios"></ol>
         </div>
         <div class="historia__viewport">
           <ol class="historia__pista">
             <li class="epoca">
-              <p class="epoca__anio">1932</p>
-              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1932"><span class="etiqueta">Logo 1932</span></div></div>
-              <h3 class="epoca__titulo">Orígenes</h3>
-              <p class="epoca__texto">Texto breve de la época. Cuéntalo en dos o tres líneas.</p>
+              <p class="epoca__anio">1934</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1934"><span class="etiqueta">Logo 1934</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">1949</p>
-              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1949"><span class="etiqueta">Logo 1949</span></div></div>
-              <h3 class="epoca__titulo">De la madera al plástico</h3>
-              <p class="epoca__texto">Texto breve de la época. Cuéntalo en dos o tres líneas.</p>
+              <p class="epoca__anio">1936</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1936"><span class="etiqueta">Logo 1936</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">1958</p>
-              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1958"><span class="etiqueta">Logo 1958</span></div></div>
-              <h3 class="epoca__titulo">Nace el ladrillo</h3>
-              <p class="epoca__texto">Texto breve de la época. Cuéntalo en dos o tres líneas.</p>
+              <p class="epoca__anio">1946</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1946"><span class="etiqueta">Logo 1946</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1950</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1950"><span class="etiqueta">Logo 1950</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1953</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1953"><span class="etiqueta">Logo 1953</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1955</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1955"><span class="etiqueta">Logo 1955</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1964</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1964"><span class="etiqueta">Logo 1964</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1973</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1973"><span class="etiqueta">Logo 1973</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio">1998</p>
+              <div class="epoca__logo"><div class="ph ph--oscuro" role="img" aria-label="Marcador de posición: logotipo de 1998"><span class="etiqueta">Logo 1998</span></div></div>
+              <h3 class="epoca__titulo">Título del logotipo</h3>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
             </li>
             <li class="epoca epoca--hoy">
               <p class="epoca__anio">Hoy</p>
               <div class="epoca__logo"><img src="media/fotos/logo-lego.webp" alt="Logotipo actual de LEGO" width="160" height="160" class="epoca__img"></div>
               <h3 class="epoca__titulo">LEGO en la actualidad</h3>
-              <p class="epoca__texto">Texto breve de la época. Cuéntalo en dos o tres líneas.</p>
+              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
             </li>
           </ol>
         </div>
@@ -148,32 +176,28 @@
         <p class="etiqueta">LEGO en cifras</p>
         <h2 id="titulo-cifras" class="titulo">LEGO en cifras</h2>
         <ul class="cifras__lista">
-          <li class="dato-wrap">
-            <span class="tacos" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="dato"><p class="dato__num" data-contador="100">100</p><p class="etiqueta">Dato clave 1</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+          <li class="dato">
+            <div class="dato__in"><p class="dato__num" data-contador="100">100</p><p class="etiqueta">Dato clave 1</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
           </li>
-          <li class="dato-wrap">
-            <span class="tacos" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="dato"><p class="dato__num" data-contador="3000">3000</p><p class="etiqueta">Dato clave 2</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+          <li class="dato">
+            <div class="dato__in"><p class="dato__num" data-contador="3000">3000</p><p class="etiqueta">Dato clave 2</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
           </li>
-          <li class="dato-wrap">
-            <span class="tacos" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="dato"><p class="dato__num" data-contador="75">75</p><p class="etiqueta">Dato clave 3</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+          <li class="dato">
+            <div class="dato__in"><p class="dato__num" data-contador="75">75</p><p class="etiqueta">Dato clave 3</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- SIGUE EXPLORANDO: tarjetas con las fichas de la navbar -->
+    <!-- SIGUE EXPLORANDO: tarjetas sencillas (se maquetan después) -->
     <section id="explorar" class="explorar" aria-labelledby="titulo-explorar">
       <div class="contenedor">
         <p class="etiqueta etiqueta--negra">Explora la marca</p>
         <h2 id="titulo-explorar" class="titulo">Sigue explorando</h2>
         <ul class="explorar__lista">
           <li class="tarjeta-wrap">
-            <span class="tacos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
             <a class="tarjeta" href="universos.html">
-              <div class="mosaico mosaic" data-mosaico aria-hidden="true"></div>
+              <div class="ph" role="img" aria-label="Marcador de posición: imagen de Universos"><span class="etiqueta">Imagen de Universos</span></div>
               <div class="tarjeta__cuerpo">
                 <div><p class="etiqueta">Sets y catálogo</p><h3 class="tarjeta__titulo">Universos</h3><p class="tarjeta__txt">Elige un universo y descubre sus sets.</p></div>
                 <span class="tarjeta__flecha" aria-hidden="true">→</span>
@@ -181,9 +205,8 @@
             </a>
           </li>
           <li class="tarjeta-wrap">
-            <span class="tacos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
             <a class="tarjeta" href="fabrica.html">
-              <div class="mosaico mosaic" data-mosaico aria-hidden="true"></div>
+              <div class="ph" role="img" aria-label="Marcador de posición: imagen de La fábrica"><span class="etiqueta">Imagen de La fábrica</span></div>
               <div class="tarjeta__cuerpo">
                 <div><p class="etiqueta">Cómo se hace</p><h3 class="tarjeta__titulo">La fábrica</h3><p class="tarjeta__txt">Mira cómo nace cada pieza, paso a paso.</p></div>
                 <span class="tarjeta__flecha" aria-hidden="true">→</span>
