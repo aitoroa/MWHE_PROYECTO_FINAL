@@ -83,6 +83,23 @@
     });
   }
 
+  /* ------------- la línea del tiempo va del primer al último círculo rojo (no de borde a borde de la lista) */
+  const pistaTiempo = $('.historia__pista');
+  function ajustarLinea() {
+    const epocas = $$('.epoca', pistaTiempo);
+    if (!epocas.length) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const centro = (e) => e.offsetTop + 4 + 2.2 * rem;      // borde de 4 px + posición del círculo dentro del ladrillo
+    pistaTiempo.style.setProperty('--linea-top', centro(epocas[0]) + 'px');
+    pistaTiempo.style.setProperty('--linea-bottom', (pistaTiempo.offsetHeight - centro(epocas[epocas.length - 1])) + 'px');
+  }
+  if (pistaTiempo) {
+    ajustarLinea();
+    if ('ResizeObserver' in window) new ResizeObserver(ajustarLinea).observe(pistaTiempo);
+    window.addEventListener('resize', ajustarLinea);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarLinea);
+  }
+
   /* ------------------------------------------------------- librerías de scroll */
   if (!window.gsap || !window.ScrollTrigger) return; // sin librerías: queda el estado final del CSS
   const { gsap, ScrollTrigger } = window;
