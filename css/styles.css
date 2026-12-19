@@ -89,4 +89,180 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .mosaic.is-on .b { opacity: 1; }
+<<<<<<< Updated upstream
 }
+=======
+}
+
+/* =====================================================================
+   HOME · montaje del muñeco, historia horizontal, cifras y exploración
+   Estado por defecto = estado FINAL (muñeco montado, textos visibles):
+   así se ve bien sin JavaScript y con "movimiento reducido".
+   ===================================================================== */
+@layer base {
+  html.cargando { overflow: hidden; }
+  body { background: var(--color-lego-paper); }
+}
+
+@layer components {
+  /* ---------- pantalla de carga: ladrillos que saltan y se ensamblan en el logo (≈ 2,7 s) ---------- */
+  .cargador {
+    position: fixed; inset: 0; z-index: 100; display: grid; place-content: center;
+    background: var(--color-lego-yellow); color: var(--color-lego-black);
+    transition: opacity .5s ease, visibility .5s ease;
+  }
+  .cargador.is-hidden { opacity: 0; visibility: hidden; }
+  .cargador__escena { --tile: min(56vw, 17rem); --u: calc(var(--tile) / 6); position: relative; width: var(--tile); height: var(--tile); }
+  .cargador__suelo {
+    position: absolute; left: -22%; right: -22%; bottom: -1.2rem; height: 1.6rem; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(110, 80, 0, .45), transparent);
+    animation: lb-sombra 1.9s ease-out both;
+  }
+  .lb {
+    position: absolute; left: calc(var(--c) * var(--u)); top: calc(var(--r) * var(--u));
+    width: calc(var(--w) * var(--u)); height: var(--u);
+    background: linear-gradient(180deg, #e4181c 0%, #cf1013 100%); border-radius: 2px;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .2), inset 0 -3px 0 rgba(0, 0, 0, .2), 0 2px 3px rgba(80, 0, 0, .25);
+    animation: lb-vuelo .95s var(--d) cubic-bezier(.5, 0, .2, 1) both, lb-arco .95s var(--d) cubic-bezier(.37, 0, .63, 1) both, lb-fin .01s 2.4s both;
+    will-change: transform, translate;   /* al acabar el logo, los ladrillos se retiran */
+  }
+  .lb::before {                       /* los "studs" de arriba; desaparecen al quedar el cuadrado liso */
+    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.13); height: calc(var(--u) * .16);
+    background: repeating-linear-gradient(90deg, transparent 0, transparent calc(var(--u) * .2), #d8171b calc(var(--u) * .2),
+                #d8171b calc(var(--u) * .8), transparent calc(var(--u) * .8), transparent var(--u));
+    border-radius: 3px 3px 0 0; animation: lb-tacos .2s 1.95s both;
+  }
+  .cargador__img { position: absolute; inset: 0; width: 100%; height: 100%; animation: lb-logo .4s 2s cubic-bezier(.3, 1.4, .5, 1) both; }
+
+  /* ---------- tipografía y piezas sueltas ---------- */
+  .etiqueta { font-family: var(--font-pixel); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-lego-gray); }
+  .etiqueta--amarilla { color: var(--color-lego-yellow); }
+  .etiqueta--negra { color: var(--color-lego-black); }
+  .titulo { font-family: var(--font-title); font-weight: 700; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; color: var(--color-lego-black); margin-top: .75rem; }
+  .titulo--claro { color: var(--color-lego-white); }
+  .contenedor { max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 48rem) { .contenedor { padding-inline: 4rem; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.6rem; border-radius: 999px;
+    font-family: var(--font-title); font-weight: 500; font-size: 1rem; border: 2px solid var(--color-lego-black);
+    transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .btn--amarillo { background: var(--color-lego-yellow); color: var(--color-lego-black); }
+  .btn--fantasma { background: transparent; color: var(--color-lego-white); border-color: var(--color-lego-white); }
+  .btn--fantasma:hover, .btn--fantasma:focus-visible { background: var(--color-lego-white); color: var(--color-lego-black); box-shadow: 0 6px 0 var(--color-lego-yellow); }
+  .btn:hover, .btn:focus-visible { transform: translateY(-3px); box-shadow: 0 6px 0 var(--color-lego-black); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+
+  /* marcador de imagen (se sustituye por la foto real) */
+  .ph { display: grid; place-items: center; background: var(--color-lego-sand); min-height: 12rem; }
+  .ph--oscuro { background: var(--color-lego-black); border-radius: .75rem; min-height: 9rem; }
+
+  /* ---------- 01 · montaje ---------- */
+  .montaje { background: var(--color-lego-black); color: var(--color-lego-white); }
+  .montaje__escena { position: relative; height: calc(100svh - 4rem); min-height: 32rem; overflow: hidden; }
+  /* en móvil el muñeco ocupa la parte de arriba y el texto final va debajo, sin taparlo */
+  .montaje__visor { position: absolute; inset: 0 0 17rem 0; }
+  @media (min-width: 64rem) { .montaje__visor { inset: 0; } }
+  .mv { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
+  .mv--parte { opacity: 0; visibility: hidden; pointer-events: none; }
+  .mv--completo { cursor: grab; }
+  .mv--completo:active { cursor: grabbing; }
+
+
+  .montaje__texto { pointer-events: none; position: absolute; z-index: 2; left: 1.25rem; right: 1.25rem; bottom: 1.5rem; display: grid; gap: .75rem; justify-items: start; }
+  .montaje__h1 { font-family: var(--font-display); font-size: clamp(3.5rem, 18vw, 5.5rem); line-height: 1; color: var(--color-lego-white); }
+  .montaje__sub { font-family: var(--font-title); font-weight: 600; font-size: clamp(1.25rem, 4.5vw, 1.75rem); line-height: 1.15; max-width: 22rem; }
+  @media (min-width: 64rem) {
+    .montaje__texto { left: 4rem; right: auto; bottom: auto; top: 50%; translate: 0 -50%; max-width: 28rem; gap: 1.1rem; }
+    .montaje__h1 { font-size: clamp(5rem, 9vw, 8.5rem); }
+  }
+  .montaje__texto a, .montaje__texto button { pointer-events: auto; }
+  .montaje__acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .montaje__ayuda { max-width: 22rem; font-size: .85rem; line-height: 1.5; color: var(--color-lego-line); }
+  .montaje__aviso {
+    position: absolute; z-index: 2; left: 50%; bottom: 1.25rem; translate: -50% 0; font-family: var(--font-pixel); font-size: .75rem;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--color-lego-yellow); animation: aviso-flota 1.8s ease-in-out infinite;
+  }
+  html:not(.js-montaje) .montaje__aviso { display: none; }
+
+  /* ---------- 02 · historia ---------- */
+  .historia { background: var(--color-lego-black); color: var(--color-lego-white); }
+  .historia__marco { min-height: calc(100svh - 4rem); display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: 3rem 0; overflow: hidden; }
+  .historia__cab, .historia__progreso { padding-inline: 1.25rem; }
+  .historia__barra { height: 10px; border-radius: 999px; background: var(--color-lego-charcoal); overflow: hidden; }
+  .historia__avance { display: block; height: 100%; border-radius: 999px; background: var(--color-lego-yellow); transform: scaleX(.25); transform-origin: left; }
+  .historia__anios { display: flex; justify-content: space-between; margin-top: .75rem; font-family: var(--font-pixel); font-size: .6rem; letter-spacing: .04em; text-transform: uppercase; color: var(--color-lego-gray); }
+  .historia__anios .is-activo { color: var(--color-lego-yellow); }
+  /* sin animación: la fila se recorre con scroll horizontal normal; con GSAP se oculta el desbordamiento */
+  .historia__viewport { padding-left: 1.25rem; overflow-x: auto; scroll-snap-type: x proximity; }
+  .epoca { scroll-snap-align: start; }
+  html.js-montaje .historia__viewport { overflow: hidden; scroll-snap-type: none; }
+  .historia__pista { display: flex; gap: 1.25rem; width: max-content; padding-right: 1.25rem; }
+  .epoca { flex: none; width: min(74vw, 20rem); display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border-radius: 1.25rem; background: var(--color-lego-charcoal); }
+  .epoca__anio { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; color: var(--color-lego-yellow); }
+  .epoca__titulo { font-family: var(--font-title); font-weight: 600; font-size: 1.4rem; line-height: 1.2; }
+  .epoca__logo { display: grid; place-items: center; min-height: 12rem; border-radius: .9rem; background: var(--color-lego-black); overflow: hidden; }
+  .epoca__logo .ph { width: 100%; height: 100%; min-height: 12rem; }
+  .epoca__img { width: auto; height: 8rem; max-width: 80%; object-fit: contain; border-radius: .5rem; }
+  .epoca--hoy .epoca__logo { background: var(--color-lego-black); }
+  .epoca__texto { color: var(--color-lego-line); font-size: .95rem; line-height: 1.6; }
+  .epoca--hoy { background: var(--color-lego-yellow); color: var(--color-lego-black); }
+  .epoca--hoy .epoca__anio { color: var(--color-lego-black); }
+  .epoca--hoy .epoca__texto { color: var(--color-lego-black); }
+  @media (min-width: 48rem) {
+    .historia__marco { gap: 2.5rem; }
+    .historia__cab, .historia__progreso { padding-inline: 4rem; }
+    .historia__viewport { padding-left: 4rem; }
+    .historia__pista { gap: 2rem; padding-right: 4rem; }
+    .historia__anios { font-size: .75rem; letter-spacing: .08em; }
+    .epoca { width: 24rem; padding: 2rem; }
+    .epoca__logo, .epoca__logo .ph { min-height: 16rem; }
+    .epoca__img { height: 11rem; }
+  }
+
+  /* ---------- 03 · cifras (tarjetas sencillas, se maquetan después) ---------- */
+  .cifras { background: var(--color-lego-paper); padding-block: 4.5rem; }
+  .cifras__lista { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+  .dato { padding: 1.75rem 1.5rem; border-radius: 1rem; background: var(--color-lego-white); }
+  .dato__in { display: grid; gap: .5rem; }
+  .dato__num { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; color: var(--color-lego-black); font-variant-numeric: tabular-nums; }
+  .dato__txt { color: var(--color-lego-gray); line-height: 1.6; }
+  @media (min-width: 48rem) { .cifras { padding-block: 7rem; } .cifras__lista { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+
+  /* ---------- 04 · sigue explorando (tarjetas sencillas, se maquetan después) ---------- */
+  .explorar { background: var(--color-lego-yellow); padding-block: 4.5rem; }
+  .explorar__lista { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+  .tarjeta { display: block; overflow: hidden; background: var(--color-lego-white); border-radius: 1rem; }
+  .tarjeta .ph { min-height: 12rem; }
+  .tarjeta__cuerpo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem; }
+  .tarjeta__titulo { font-family: var(--font-title); font-weight: 600; font-size: 1.75rem; line-height: 1.15; margin-top: .4rem; color: var(--color-lego-black); }
+  .tarjeta__txt { color: var(--color-lego-gray); margin-top: .35rem; }
+  .tarjeta__flecha { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-lego-black); color: var(--color-lego-white); font-size: 1.25rem; }
+  @media (min-width: 48rem) { .explorar { padding-block: 7rem; } .explorar__lista { grid-template-columns: 1fr 1fr; gap: 1.5rem; } .tarjeta .ph { min-height: 17rem; } }
+}
+
+@layer utilities {
+  @keyframes aviso-flota {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(6px); opacity: .55; }
+  }
+}
+
+@layer utilities {
+  /* vuelo: de la posición suelta a su sitio (una sola curva continua) */
+  @keyframes lb-vuelo {
+    from { translate: calc(var(--dx) * var(--u)) calc(var(--dy) * var(--u)); rotate: var(--rot); scale: .8; }
+    to   { translate: 0 0; rotate: 0deg; scale: 1; }
+  }
+  /* arco: sube y baja durante el vuelo (velocidad 0 arriba y en los extremos) */
+  @keyframes lb-arco {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(calc(var(--u) * -1.6)); }
+  }
+  @keyframes lb-tacos { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes lb-fin { to { opacity: 0; visibility: hidden; } }
+  @keyframes lb-logo  { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+  @keyframes lb-sombra { from { opacity: .6; transform: scaleX(1.5); } to { opacity: .4; transform: none; } }
+}
+>>>>>>> Stashed changes
