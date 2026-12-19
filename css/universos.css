@@ -6,6 +6,25 @@
 
 /* ---------- COMPONENTES ---------- */
 @layer components {
+  /* Fondo de los puntitos de una placa LEGO */
+  .studs {
+    background-image: radial-gradient(
+      circle,
+      rgb(0 0 0 / 0.07) 22%,
+      transparent 24%
+    );
+    background-size: 28px 28px;
+  }
+
+  /* Sombra dura del título */
+  .titulo-sombra {
+    text-shadow: 0.05em 0.05em 0 rgb(0 0 0 / 0.2);
+  }
+
+  /* Sombra de la pieza */
+  .sombra-pieza {
+    box-shadow: 6px 6px 0 var(--color-lego-black);
+  }
 }
 
 /* ---------- ANIMACIONES (fuera de capas) ---------- */
