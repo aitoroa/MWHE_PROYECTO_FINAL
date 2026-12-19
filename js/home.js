@@ -1,8 +1,8 @@
 /* ===========================================================================
    HOME · scroll storytelling
-   - Pantalla de carga: ladrillos que saltan y se ensamblan en el logo de LEGO (≈ 2,7 s)
+   - Pantalla de carga: ladrillos en fila en el suelo que saltan y construyen el logo de LEGO (≈ 2,9 s)
    - Lenis (scroll suave) sincronizado con ScrollTrigger
-   - Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza, el muñeco gira
+   - Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza; luego el muñeco se gira arrastrando
    - Historia: sección fijada con scroll horizontal (pin + scrub) · evolución de los logos
    - Cifras: contadores con toggleActions
    Con "movimiento reducido" no se anima nada: la página se ve en su estado final.
@@ -10,17 +10,23 @@
 (() => {
   'use strict';
 
+  // Al recargar, el navegador intenta devolver el scroll donde estaba. Aquí queremos empezar siempre
+  // arriba del todo, con el muñeco al principio de su animación.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   /* ------------------------------------------------------------------ carga */
-  // La animación de los ladrillos es solo CSS (dura ≈ 2,7 s). Aquí solo decidimos cuándo cerrar la
+  // La animación de los ladrillos es solo CSS (dura ≈ 2,9 s). Aquí solo decidimos cuándo cerrar la
   // pantalla: cuando la animación ha terminado Y los modelos 3D ya se han descargado.
   const cargador = $('#cargador');
   const visores = $$('model-viewer');
   const progreso = new Map(visores.map((v) => [v, v.loaded ? 1 : 0]));
-  const MINIMO_MS = reduce.matches ? 400 : 2700;
+  const MINIMO_MS = reduce.matches ? 400 : 2900;
   const inicio = performance.now();
   let real = 0;
   let cerrado = false;
@@ -33,8 +39,18 @@
     document.documentElement.classList.remove('cargando');
     cargador.classList.add('is-hidden');
     cargador.setAttribute('aria-hidden', 'true');
+    volverArriba();
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
+
+  function volverArriba() {
+    window.scrollTo(0, 0);
+    if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true });
+  }
+
+  // si la página vuelve de la caché del navegador (botón "atrás"), se recarga entera: así la carga de
+  // ladrillos y el montaje del muñeco empiezan siempre desde cero
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { volverArriba(); location.reload(); } });
 
   function esperar() {
     if (cerrado) return;
@@ -56,33 +72,29 @@
   setTimeout(cerrar, 15000); // seguridad: si algo falla, no dejamos al usuario bloqueado
 
   /* ------------------------------------------------- control libre del muñeco */
-  // El zoom con la rueda solo se activa cuando el muñeco tiene el foco (tras hacer clic):
-  // así, al hacer scroll por la página, la rueda no se queda atrapada en el visor.
-  const libre = $('.mv--completo');
-  if (libre) {
-    libre.addEventListener('focusin', () => { libre.removeAttribute('disable-zoom'); libre.setAttribute('data-lenis-prevent-wheel', ''); });
-    libre.addEventListener('focusout', () => { libre.setAttribute('disable-zoom', ''); libre.removeAttribute('data-lenis-prevent-wheel'); });
-  }
-
+  // Una vez montado, el muñeco se arrastra para girarlo en cualquier dirección. Sin zoom ni desplazamiento
+  // (atributos disable-zoom / disable-pan y radio fijo), así que la rueda del ratón sigue haciendo scroll.
   const reset = $('#reset-vista');
   if (reset) {
     reset.addEventListener('click', () => {
       const v = $('.mv--completo');
       v.cameraTarget = '0m 0.2m 0m';
       v.cameraOrbit = '0deg 80deg 1.05m';
-      v.fieldOfView = '30deg';
     });
   }
 
   /* ----------------------- barra de años de la historia (se genera con las tarjetas) */
   const barraAnios = $('.historia__anios');
   if (barraAnios) {
-    $$('.epoca__anio').forEach((el, i) => {
+    // mientras haya años pendientes ("19??") la barra de años se oculta; al rellenarlos aparece sola
+    const hechos = $$('.epoca__anio').filter((el) => !el.textContent.includes('?'));
+    hechos.forEach((el, i) => {
       const li = document.createElement('li');
       li.textContent = el.textContent;
       if (i === 0) li.className = 'is-activo';
       barraAnios.appendChild(li);
     });
+    if (hechos.length < $$('.epoca__anio').length) barraAnios.hidden = true;   // solo se ve si todas las tarjetas tienen año
   }
 
   /* ------------------------------------------------------- librerías de scroll */
@@ -124,7 +136,6 @@
     const partes = [piernas, torso, cabeza];
     const texto = $('.montaje__texto');
     const aviso = $('.montaje__aviso');
-    const giro = { a: 0 };
 
     // estado inicial: las piezas arriba, fuera de pantalla; el muñeco completo oculto
     gsap.set(completo, { autoAlpha: 0 });
@@ -136,7 +147,7 @@
       scrollTrigger: {
         trigger: '#montaje',
         start: 'top top+=64',                       // justo bajo la cabecera fija (4rem)
-        end: () => `+=${Math.round(window.innerHeight * 4.4)}`,
+        end: () => `+=${Math.round(window.innerHeight * 3.8)}`,
         pin: true,
         scrub: 0.6,
         anticipatePin: 1,
@@ -153,18 +164,15 @@
     caida(piernas, 0.4);
     caida(torso, 3.2);
     caida(cabeza, 6.0);
-    tl.to(aviso, { autoAlpha: 0, duration: 0.5 }, 0.2);
+    tl.to(aviso, { autoAlpha: 0, duration: 0.3 }, 0.05);   // el aviso desaparece nada más empezar a bajar
 
-    // montado: cambiamos a un único modelo (misma geometría) que ya se puede girar con el ratón
+    // montado: cambiamos a un único modelo (misma geometría) que ya se puede girar arrastrando
     tl.to(completo, { autoAlpha: 1, duration: 0.01 }, 8.9)
       .to(partes, { autoAlpha: 0, duration: 0.01 }, 8.9)
       .set(completo, { pointerEvents: 'auto' }, 8.9);
 
-    // el muñeco gira una vuelta con el scroll
-    tl.to(giro, { a: 360, duration: 4, onUpdate: () => { completo.cameraOrbit = `${giro.a}deg 80deg 1.05m`; } }, 9.0);
-
     // aparece "LEGO · Pieza a pieza, una historia de juego"
-    tl.to(texto, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power2.out' }, 11.2)
+    tl.to(texto, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power2.out' }, 9.4)
       .to({}, { duration: 1.2 }); // pequeña pausa final antes de soltar la sección
   }
 
