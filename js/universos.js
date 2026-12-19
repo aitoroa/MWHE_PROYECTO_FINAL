@@ -168,6 +168,27 @@ function abrirModal(boton) {
   modal.setAttribute("aria-hidden", "false");
   lenis.stop();
   modal.querySelector(".modal-cerrar").focus();
+
+  if (!reducirMovimiento) {
+    animarModal();
+  }
+}
+
+// El fondo se oscurece y la caja salta hacia arriba, como una pieza al encajar
+function animarModal() {
+  const fondo = modal.querySelector("[data-cerrar]:not(button)");
+  const caja = modal.querySelector(".modal-caja");
+  gsap.killTweensOf([fondo, caja]);
+  gsap.set([fondo, caja], { clearProps: "all" });
+
+  gsap.from(fondo, { opacity: 0, duration: 0.3 });
+  gsap.from(caja, {
+    y: 80,
+    scale: 0.9,
+    opacity: 0,
+    duration: 0.5,
+    ease: "back.out(1.6)",
+  });
 }
 
 function cerrarModal() {
@@ -291,5 +312,20 @@ function animarPagina() {
         },
         "-=0.2",
       );
+  });
+
+  // Las tarjetas del catálogo suben por tandas, según van entrando en pantalla
+  ScrollTrigger.batch(".tarjeta", {
+    start: "top 85%",
+    markers: verMarcadores,
+    onEnter: function (lote) {
+      gsap.from(lote, {
+        y: 60,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "back.out(1.4)",
+      });
+    },
   });
 }
