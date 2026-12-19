@@ -10,12 +10,6 @@
 (() => {
   'use strict';
 
-  // Al recargar, el navegador intenta devolver el scroll donde estaba. Aquí queremos empezar siempre
-  // arriba del todo, con el muñeco al principio de su animación.
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  window.scrollTo(0, 0);
-
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
@@ -39,17 +33,8 @@
     document.documentElement.classList.remove('cargando');
     cargador.classList.add('is-hidden');
     cargador.setAttribute('aria-hidden', 'true');
-    volverArriba();
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
-
-  function volverArriba() {
-    window.scrollTo(0, 0);
-    if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true });
-  }
-
-  // si la página vuelve de la caché del navegador (botón "atrás"), también empieza arriba
-  window.addEventListener('pageshow', (e) => { if (e.persisted) volverArriba(); });
 
   function esperar() {
     if (cerrado) return;

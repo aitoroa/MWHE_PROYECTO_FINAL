@@ -120,8 +120,7 @@
     width: calc(var(--w) * var(--u)); height: var(--u);
     background: linear-gradient(180deg, #e4181c 0%, #cf1013 100%); border-radius: 2px;
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, .2), inset 0 -3px 0 rgba(0, 0, 0, .2), 0 2px 3px rgba(80, 0, 0, .25);
-    animation: lb-vuelo .95s var(--d) cubic-bezier(.5, 0, .2, 1) both, lb-arco .95s var(--d) cubic-bezier(.37, 0, .63, 1) both, lb-fin .01s 2.4s both;
-    will-change: transform, translate;   /* al acabar el logo, los ladrillos se retiran */
+    animation: lb-montar .95s var(--d) cubic-bezier(.3, .7, .25, 1) both, lb-fin .01s 2.4s both;   /* al acabar el logo, los ladrillos se retiran */
   }
   .lb::before {                       /* los "studs" de arriba; desaparecen al quedar el cuadrado liso */
     content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.13); height: calc(var(--u) * .16);
@@ -247,15 +246,11 @@
 }
 
 @layer utilities {
-  /* vuelo: de la posición suelta a su sitio (una sola curva continua) */
-  @keyframes lb-vuelo {
-    from { translate: calc(var(--dx) * var(--u)) calc(var(--dy) * var(--u)); rotate: var(--rot); scale: .8; }
-    to   { translate: 0 0; rotate: 0deg; scale: 1; }
-  }
-  /* arco: sube y baja durante el vuelo (velocidad 0 arriba y en los extremos) */
-  @keyframes lb-arco {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(calc(var(--u) * -1.6)); }
+  @keyframes lb-montar {
+    0%   { transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) rotate(var(--rot)) scale(.8); }
+    35%  { transform: translate(calc(var(--dx) * var(--u) * .45), calc((var(--dy) * .45 - 1.4) * var(--u))) rotate(calc(var(--rot) * .35)) scale(.95); }
+    80%  { transform: translate(0, calc(var(--u) * -.1)) rotate(0deg) scale(1); }
+    100% { transform: none; }
   }
   @keyframes lb-tacos { from { opacity: 1; } to { opacity: 0; } }
   @keyframes lb-fin { to { opacity: 0; visibility: hidden; } }
