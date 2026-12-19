@@ -3,7 +3,7 @@
    - Pantalla de carga: ladrillos en fila en el suelo que saltan y construyen el logo de LEGO (≈ 2,9 s)
    - Lenis (scroll suave) sincronizado con ScrollTrigger
    - Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza; luego el muñeco se gira arrastrando
-   - Historia: sección fijada con scroll horizontal (pin + scrub) · evolución de los logos
+   - Historia: sección fijada (pin + scrub) · el logotipo va cambiando con el scroll hasta el actual
    - Cifras: contadores con toggleActions
    Con "movimiento reducido" no se anima nada: la página se ve en su estado final.
    =========================================================================== */
@@ -114,19 +114,12 @@
   /* ---------------------------------------------------------- con animaciones */
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     document.documentElement.classList.add('js-montaje');
+    document.documentElement.classList.add('js-evolucion');
     montaje();
+    evolucion();
     cifras(true);
-    return () => document.documentElement.classList.remove('js-montaje');
+    return () => document.documentElement.classList.remove('js-montaje', 'js-evolucion');
   });
-
-  // La historia se mueve con el scroll solo en escritorio (ratón). En móvil/táctil se desliza libremente
-  // con el dedo, sin fijar la sección: así se puede mirar y deslizar a gusto en cuanto se ve.
-  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 48rem) and (hover: hover)', () => {
-    document.documentElement.classList.add('js-historia-pin');
-    historia();
-    return () => document.documentElement.classList.remove('js-historia-pin');
-  });
-  historiaLibre();
 
   /* ------------------------------------------------------- movimiento reducido */
   mm.add('(prefers-reduced-motion: reduce)', () => {
@@ -182,47 +175,57 @@
       .to({}, { duration: 1.2 }); // pequeña pausa final antes de soltar la sección
   }
 
-  /* ======================================================== historia (horizontal) */
-  function historia() {
-    const pista = $('.historia__pista');
-    const viewport = $('.historia__viewport');
+  /* ================================================ historia: el logotipo cambia con el scroll */
+  // Sección fijada (pin + scrub). Todas las épocas están apiladas en el mismo sitio; al hacer scroll,
+  // el logotipo de cada época se desvanece y se desenfoca mientras el siguiente "se enfoca" en su lugar,
+  // y cambian el año y el texto, hasta llegar al logotipo actual.
+  function evolucion() {
+    const epocas = $$('.epoca');
     const avance = $('.historia__avance');
     const anios = $$('.historia__anios li');
-    if (!pista || !viewport) return;
-    const recorrido = () => Math.max(0, pista.scrollWidth - viewport.clientWidth);
+    if (epocas.length < 2) return;
+    const n = epocas.length;
+    const logo = (e) => $('.epoca__logo', e);
+    const texto = (e) => [$('.epoca__anio', e), $('.epoca__titulo', e), $('.epoca__texto', e)];
 
-    gsap.to(pista, {
-      x: () => -recorrido(),
-      ease: 'none',
+    gsap.set(epocas, { autoAlpha: 0 });
+    gsap.set(epocas[0], { autoAlpha: 1 });
+    // la forma (logotipo) y el texto se cambian por separado: primero se va el texto, luego entra el nuevo
+    epocas.slice(1).forEach((e) => gsap.set([logo(e), ...texto(e)], { opacity: 0 }));
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: '#historia',
         start: 'top top+=64',
-        end: () => `+=${recorrido()}`,
+        end: () => `+=${Math.round(window.innerHeight * 0.5 * (n - 1))}`,
         pin: true,
-        scrub: 1,
+        scrub: 0.8,
+        anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           avance.style.transform = `scaleX(${Math.max(0.03, self.progress)})`;
-          const i = Math.min(anios.length - 1, Math.floor(self.progress * anios.length));
+          const i = Math.round(self.progress * (n - 1));
           anios.forEach((li, k) => li.classList.toggle('is-activo', k === i));
         },
       },
     });
-  }
 
-  // barra de progreso y años siguen el deslizamiento libre (cuando no hay pin)
-  function historiaLibre() {
-    const viewport = $('.historia__viewport');
-    const avance = $('.historia__avance');
-    const anios = $$('.historia__anios li');
-    if (!viewport || !avance) return;
-    viewport.addEventListener('scroll', () => {
-      const max = viewport.scrollWidth - viewport.clientWidth;
-      const prog = max > 0 ? viewport.scrollLeft / max : 0;
-      avance.style.transform = `scaleX(${Math.max(0.03, prog)})`;
-      const i = Math.min(anios.length - 1, Math.floor(prog * anios.length));
-      anios.forEach((li, k) => li.classList.toggle('is-activo', k === i));
-    }, { passive: true });
+    // cada paso dura 1 unidad: 0,45 de cambio de forma y el resto quieto para poder leerlo
+    for (let i = 0; i < n - 1; i++) {
+      const t = i + 0.5;
+      const sale = epocas[i];
+      const entra = epocas[i + 1];
+      tl.set(entra, { autoAlpha: 1 }, t + 0.05)
+        // el logotipo se desenfoca y se encoge mientras el siguiente se enfoca en su lugar (cambio de forma)
+        .to(logo(sale), { opacity: 0, scale: 0.82, filter: 'blur(10px)', duration: 0.45, ease: 'power1.in' }, t)
+        .fromTo(logo(entra), { opacity: 0, scale: 1.18, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.45, ease: 'power1.out' }, t + 0.15)
+        // el texto sale rápido y el nuevo entra después, para que nunca se pisen
+        .to(texto(sale), { opacity: 0, y: -14, duration: 0.2, ease: 'power1.in' }, t)
+        .fromTo(texto(entra), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power1.out' }, t + 0.3)
+        .set(sale, { autoAlpha: 0 }, t + 0.6);
+    }
+    tl.to({}, { duration: 0.5 }); // se queda un momento en el logotipo actual antes de soltar la sección
   }
 
   /* ====================================================== cifras (toggleActions) */
