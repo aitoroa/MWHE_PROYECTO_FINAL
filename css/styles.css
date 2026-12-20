@@ -102,15 +102,17 @@
 }
 
 @layer components {
-  /* ---------- pantalla de carga: ladrillos en fila en el suelo que saltan y construyen el logo (≈ 2,9 s) ----------
-     Cada ladrillo lleva su trozo del propio logo como fondo: al encajar todos, el logo YA está formado
-     (no hay ninguna imagen que aparezca de golpe). */
+  /* ---------- pantalla de carga: los ladrillos de la fila del suelo se montan de verdad, uno encima de otro (≈ 3 s) ----------
+     Cada ladrillo lleva su trozo del propio logo. Los de abajo van primero; cada uno viaja en alto, se coloca justo
+     encima de su hueco y cae encajando sobre los tacos del de abajo. Nada se desvanece ni se sustituye: el logo que
+     queda al final son los propios ladrillos apilados. Solo aparece al entrar a la web o al recargar. */
   .cargador {
     position: fixed; inset: 0; z-index: 100; display: grid; place-content: center;
     background: var(--color-lego-yellow); color: var(--color-lego-black);
     transition: opacity .5s ease, visibility .5s ease;
   }
   .cargador.is-hidden { opacity: 0; visibility: hidden; }
+  html.sin-carga .cargador { display: none; }
   .cargador__escena { --tile: min(42vw, 22rem); --u: calc(var(--tile) / 6); position: relative; width: var(--tile); height: var(--tile); }
   .cargador__suelo {
     position: absolute; left: -62%; right: -62%; bottom: -.9rem; height: 1.4rem; border-radius: 50%;
@@ -122,26 +124,26 @@
     background: #d8171b url("../media/fotos/logo-lego.webp") no-repeat;
     background-size: calc(var(--u) * 6) calc(var(--u) * 6);
     background-position: calc(var(--c) * var(--u) * -1) calc(var(--r) * var(--u) * -1.2);
-    animation: lb-vuelo .8s var(--d) cubic-bezier(.5, 0, .2, 1) both, lb-arco .8s var(--d) cubic-bezier(.37, 0, .63, 1) both, lb-fin .01s 2.42s both;
+    /* x: viaja de lado mientras crece · y: sube, se coloca encima de su hueco y cae · el aplastón final está dentro de lb-y */
+    animation: lb-x .5s var(--d) cubic-bezier(.45, 0, .25, 1) both, lb-escala .5s var(--d) cubic-bezier(.3, .7, .3, 1) both, lb-y 1.05s var(--d) linear both;
     will-change: transform, translate, scale;
   }
-  .lb::before {                       /* los "studs" de arriba; desaparecen al quedar el logo liso */
+  .lb::before {                       /* los tacos: se quedan siempre; el ladrillo de arriba cae justo sobre ellos y los cubre */
     content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.13); height: calc(var(--u) * .16);
     background: repeating-linear-gradient(90deg, transparent 0, transparent calc(var(--u) * .2), #d8171b calc(var(--u) * .2),
                 #d8171b calc(var(--u) * .8), transparent calc(var(--u) * .8), transparent var(--u));
-    border-radius: 3px 3px 0 0; animation: lb-tacos .3s 2.1s both;
+    border-radius: 3px 3px 0 0;
   }
-  .lb--cima::before { display: none; }   /* la fila de arriba no lleva dientes: no hay ninguna ficha encima que los use */
-  .lb::after {                        /* volumen del ladrillo (luz arriba, sombra abajo); se desvanece al encajar */
+  .lb--cima::before { display: none; }   /* la fila de arriba no lleva tacos: no hay ninguna ficha encima que los use */
+  .lb::after {                        /* volumen del ladrillo (luz arriba, sombra abajo); se queda */
     content: ""; position: absolute; inset: 0;
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, .22), inset 0 -3px 0 rgba(0, 0, 0, .22), 0 2px 3px rgba(80, 0, 0, .3);
-    animation: lb-tacos .3s 2.1s both;
   }
-  /* el logo nítido sustituye a los ladrillos cuando ya son idénticos a él: el cambio no se nota */
-  .cargador__img { position: absolute; inset: 0; width: 100%; height: 100%; animation: lb-logo .01s 2.4s both; }
+  /* el logo entero solo se usa si no hay animación (movimiento reducido) */
+  .cargador__img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   @media (prefers-reduced-motion: reduce) {
     .lb { display: none; }
-    .cargador__img { animation: none; opacity: 1; }
+    .cargador__img { opacity: 1; }
   }
 
   /* ---------- tipografía y piezas sueltas ---------- */
@@ -196,8 +198,6 @@
   .montaje__texto a, .montaje__texto button { pointer-events: auto; }
   .montaje__acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
   /* aviso central: "Baja para montarlo" grande, en medio de la pantalla; se va al empezar a bajar */
-  .montaje__credito { position: absolute; z-index: 3; right: 1rem; bottom: .4rem; font-size: .7rem; color: var(--color-lego-gray); text-align: right; }
-  .montaje__credito a { text-decoration: underline; }
   .montaje__aviso {
     position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: max-content; max-width: 90%;
     display: grid; justify-items: center; gap: .5rem; text-align: center; pointer-events: none;
@@ -291,6 +291,8 @@
   .tarjeta-wrap { display: flex; }
   .tarjeta { display: flex; flex-direction: column; width: 100%; overflow: hidden; }
   .tarjeta .ph { min-height: 12rem; }
+  .tarjeta__imagen { min-height: 12rem; background: var(--color-lego-sand); }
+  .tarjeta__imagen img { display: block; width: 100%; height: 100%; min-height: 12rem; object-fit: cover; }
   .tarjeta__cuerpo { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
   .tarjeta__titulo { font-family: var(--font-title); font-weight: 600; font-size: 1.5rem; line-height: 1.15; margin-top: .25rem; color: var(--color-lego-black); }
   .tarjeta__txt { color: var(--color-lego-gray); margin-top: .35rem; }
@@ -301,7 +303,7 @@
   .tarjeta__cuerpo > div { margin-bottom: 1rem; }
   /* el fondo de la sección ya es amarillo, así que aquí el hover no puede serlo: pasa a negro */
   .tarjeta:hover .tarjeta__boton, .tarjeta:focus-visible .tarjeta__boton { background: var(--color-lego-black); color: var(--color-lego-white); }
-  @media (min-width: 48rem) { .explorar { padding-block: 7rem; } .explorar__lista { grid-template-columns: 1fr 1fr; gap: 2rem; } .tarjeta .ph { min-height: 17rem; } }
+  @media (min-width: 48rem) { .explorar { padding-block: 7rem; } .explorar__lista { grid-template-columns: 1fr 1fr; gap: 2rem; } .tarjeta .ph, .tarjeta__imagen, .tarjeta__imagen img { min-height: 17rem; } }
 }
 
 @layer utilities {
@@ -312,19 +314,23 @@
 }
 
 @layer utilities {
-  /* vuelo: de la fila del suelo (pequeño) a su sitio en el logo (una sola curva continua) */
-  @keyframes lb-vuelo {
-    from { translate: calc(var(--dx) * var(--u)) calc(var(--dy) * var(--u)); scale: .38; }
-    to   { translate: 0 0; scale: 1; }
+  /* x: viaja hacia su columna mientras crece */
+  @keyframes lb-x {
+    from { translate: calc(var(--dx) * var(--u)) 0; }
+    to   { translate: 0 0; }
   }
-  /* arco: sube y baja durante el vuelo (velocidad 0 arriba y en los extremos) */
-  @keyframes lb-arco {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(calc(var(--u) * -1.8)); }
+  @keyframes lb-escala {
+    from { scale: .38; }
+    to   { scale: 1; }
   }
-  @keyframes lb-tacos { from { opacity: 1; } to { opacity: 0; } }
-  @keyframes lb-fin { to { opacity: 0; visibility: hidden; } }
-  @keyframes lb-logo  { from { opacity: 0; } to { opacity: 1; } }
+  /* y: sube, se coloca encima de su hueco, cae (acelerando) y se asienta con un pequeño aplastón */
+  @keyframes lb-y {
+    0%   { transform: translateY(calc(var(--dy) * var(--u) / .38)); animation-timing-function: cubic-bezier(.2, .65, .35, 1); }   /* /.38: compensa la escala inicial para que arranque justo en el suelo */
+    38%  { transform: translateY(calc(var(--u) * -2.4)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+    78%  { transform: translateY(0); animation-timing-function: ease-out; }
+    88%  { transform: translateY(0) scale(1.03, .94); animation-timing-function: ease-out; }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
 }
 
 /* ---------- menú móvil a pantalla completa ---------- */

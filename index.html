@@ -6,6 +6,18 @@
   <title>LEGO | Inicio</title>
   <link rel="icon" type="image/webp" href="media/fotos/favicon.webp">
 
+  <!-- La animación de carga solo sale al entrar a la web (o al recargar). Si vienes de otra página de la web
+       (por ejemplo, pulsando "Inicio") o con el botón de atrás, no se muestra. Va antes del CSS para que no parpadee. -->
+  <script>
+    (function () {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var tipo = nav ? nav.type : 'navigate';
+      var interna = false;
+      try { interna = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+      if (tipo === 'back_forward' || (tipo === 'navigate' && interna)) document.documentElement.classList.add('sin-carga');
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
@@ -67,15 +79,15 @@
       <span class="lb" style="--c:0;--r:4;--w:2;--dx:-4.090;--dy:0.00;--d:0.35s"></span>
       <span class="lb" style="--c:2;--r:4;--w:3;--dx:-5.500;--dy:0.00;--d:0.40s"></span>
       <span class="lb" style="--c:5;--r:4;--w:1;--dx:-6.600;--dy:0.00;--d:0.45s"></span>
-      <span class="lb" style="--c:0;--r:3;--w:4;--dx:-2.010;--dy:1.20;--d:0.57s"></span>
-      <span class="lb" style="--c:4;--r:3;--w:2;--dx:-3.730;--dy:1.20;--d:0.62s"></span>
-      <span class="lb" style="--c:0;--r:2;--w:1;--dx:1.480;--dy:2.40;--d:0.79s"></span>
-      <span class="lb" style="--c:1;--r:2;--w:2;--dx:0.690;--dy:2.40;--d:0.84s"></span>
-      <span class="lb" style="--c:3;--r:2;--w:3;--dx:-0.720;--dy:2.40;--d:0.89s"></span>
-      <span class="lb" style="--c:0;--r:1;--w:2;--dx:3.870;--dy:3.60;--d:1.01s"></span>
-      <span class="lb" style="--c:2;--r:1;--w:4;--dx:2.150;--dy:3.60;--d:1.06s"></span>
-      <span class="lb lb--cima" style="--c:0;--r:0;--w:3;--dx:6.120;--dy:4.80;--d:1.23s"></span>
-      <span class="lb lb--cima" style="--c:3;--r:0;--w:3;--dx:4.400;--dy:4.80;--d:1.28s"></span>
+      <span class="lb" style="--c:0;--r:3;--w:4;--dx:-2.010;--dy:1.20;--d:0.61s"></span>
+      <span class="lb" style="--c:4;--r:3;--w:2;--dx:-3.730;--dy:1.20;--d:0.66s"></span>
+      <span class="lb" style="--c:0;--r:2;--w:1;--dx:1.480;--dy:2.40;--d:0.87s"></span>
+      <span class="lb" style="--c:1;--r:2;--w:2;--dx:0.690;--dy:2.40;--d:0.92s"></span>
+      <span class="lb" style="--c:3;--r:2;--w:3;--dx:-0.720;--dy:2.40;--d:0.97s"></span>
+      <span class="lb" style="--c:0;--r:1;--w:2;--dx:3.870;--dy:3.60;--d:1.13s"></span>
+      <span class="lb" style="--c:2;--r:1;--w:4;--dx:2.150;--dy:3.60;--d:1.18s"></span>
+      <span class="lb lb--cima" style="--c:0;--r:0;--w:3;--dx:6.120;--dy:4.80;--d:1.39s"></span>
+      <span class="lb lb--cima" style="--c:3;--r:0;--w:3;--dx:4.400;--dy:4.80;--d:1.44s"></span>
       <img class="cargador__img" src="media/fotos/logo-lego.webp" alt="" width="512" height="512">
     </div>
   </div>
@@ -100,7 +112,6 @@
             <button type="button" id="reset-vista" class="btn btn--fantasma">Restablecer vista</button>
           </div>
         </div>
-        <p class="montaje__credito">Modelo 3D: piezas de la <a href="https://www.ldraw.org" target="_blank" rel="noopener">LDraw Parts Library</a> (CC BY 2.0) · <a href="media/modelos/CREDITOS_LDRAW.txt">autores</a></p>
         <p class="montaje__aviso" aria-hidden="true"><span class="montaje__aviso-t">Baja para montarlo</span><span class="montaje__flecha">↓</span></p>
       </div>
     </section>
@@ -222,13 +233,13 @@
         <h2 id="titulo-cifras" class="titulo">LEGO en cifras</h2>
         <ul class="cifras__lista">
           <li class="dato">
-            <div class="dato__in"><p class="dato__num" data-contador="100">100</p><p class="etiqueta">Dato clave 1</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+            <div class="dato__in"><p class="dato__num" data-contador="1932">1932</p><p class="etiqueta">Año de fundación</p><p class="dato__txt">Ole Kirk Kristiansen empieza a fabricar juguetes de madera en Billund, en Dinamarca. Dos años después, el taller pasará a llamarse LEGO.</p></div>
           </li>
           <li class="dato">
-            <div class="dato__in"><p class="dato__num" data-contador="3000">3000</p><p class="etiqueta">Dato clave 2</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+            <div class="dato__in"><p class="dato__num" data-contador="1958">1958</p><p class="etiqueta">Año de la patente</p><p class="dato__txt">Se patenta el sistema de tacos y tubos que da su agarre al ladrillo: las piezas de hace más de 60 años siguen encajando con las de hoy.</p></div>
           </li>
           <li class="dato">
-            <div class="dato__in"><p class="dato__num" data-contador="75">75</p><p class="etiqueta">Dato clave 3</p><p class="dato__txt">Texto de relleno que explica la cifra.</p></div>
+            <div class="dato__in"><p class="dato__num" data-contador="915">915</p><p class="etiqueta">Millones de combinaciones</p><p class="dato__txt">Con solo seis ladrillos de 2×4 se pueden montar 915.103.765 combinaciones distintas.</p></div>
           </li>
         </ul>
       </div>
@@ -242,7 +253,7 @@
         <ul class="explorar__lista">
           <li class="tarjeta-wrap">
             <a class="tarjeta" href="universos.html">
-              <div class="ph ph--rojo" role="img" aria-label="Marcador de posición: imagen de Universos"><span class="etiqueta">Imagen de Universos</span></div>
+              <div class="tarjeta__imagen"><img src="media/fotos/universos.webp" alt="Selección de personajes de LEGO: Harry Potter, Darth Vader, Kai de Ninjago, Iron Man, un policía de LEGO City y Jack Sparrow" width="880" height="440" loading="lazy"></div>
               <div class="tarjeta__cuerpo">
                 <div><p class="etiqueta">Sets y catálogo</p><h3 class="tarjeta__titulo">Universos</h3><p class="tarjeta__txt">Elige un universo y descubre sus sets.</p></div>
                 <span class="tarjeta__boton">Ver universos</span>
@@ -251,7 +262,7 @@
           </li>
           <li class="tarjeta-wrap">
             <a class="tarjeta" href="fabrica.html">
-              <div class="ph ph--azul" role="img" aria-label="Marcador de posición: imagen de La fábrica"><span class="etiqueta">Imagen de La fábrica</span></div>
+              <div class="tarjeta__imagen"><img src="media/fotos/fabrica.webp" alt="Fábrica de LEGO en Kladno (República Checa), con el logotipo rojo en la fachada y camiones de reparto" width="1100" height="550" loading="lazy"></div>
               <div class="tarjeta__cuerpo">
                 <div><p class="etiqueta">Cómo se hace</p><h3 class="tarjeta__titulo">La fábrica</h3><p class="tarjeta__txt">Mira cómo nace cada pieza, paso a paso.</p></div>
                 <span class="tarjeta__boton">Ver la fábrica</span>
