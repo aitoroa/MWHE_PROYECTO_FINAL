@@ -56,9 +56,10 @@
 
   <main class="pt-16">
     <!-- 01 · HERO: vídeo a pantalla completa + titular gigante ============ -->
-    <section id="hero">
-      <div>
-        <video src="#">
+    <section id="hero" class="fx-hero" aria-labelledby="hero-title">
+      <div class="media media--fill" data-label="hero-fabrica.mp4">
+        <video class="js-video" autoplay muted loop playsinline preload="metadata" poster="media/fabrica/hero-poster.webp">
+          <source src="media/fabrica/LEGO_fabrica_hero_solo_minifiguras.mp4" type="video/mp4">
         </video>
       </div>
       <div class="fx-hero__shade"></div>
