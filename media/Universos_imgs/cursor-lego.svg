@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 1200 1200">
+  <!-- Cabeza de minifigura LEGO: cursor normal -->
+  <g fill="#ffd500" stroke="#1b1b1b" stroke-width="64" stroke-linejoin="round">
+    <path d="M384 264 V120 Q384 96 408 96 H792 Q816 96 816 120 V264 Z"/>
+    <rect x="336" y="960" width="528" height="144"/>
+    <rect x="168" y="264" width="864" height="744" rx="144"/>
+  </g>
+  <circle cx="456" cy="576" r="56" fill="#1b1b1b"/>
+  <circle cx="744" cy="576" r="56" fill="#1b1b1b"/>
+  <path d="M464 768 Q600 880 736 768" fill="none" stroke="#1b1b1b" stroke-width="64" stroke-linecap="round"/>
+</svg>

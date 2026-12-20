@@ -336,3 +336,22 @@
   }
   .nav-menu .nav-link { font-size: clamp(2rem, 9vw, 2.75rem); padding: .6rem 1.4rem; text-align: center; }
 }
+
+/* ---------- CURSOR con forma de cabeza de minifigura (de Aitor), en toda la web ----------
+   Solo con ratón (en táctil no hay cursor). Va fuera de las capas para que gane al resto de estilos. */
+@media (pointer: fine) {
+  body {
+    cursor:
+      url("../media/Universos_imgs/cursor-lego.svg") 16 16,
+      auto;
+  }
+
+  a,
+  button,
+  summary,
+  [role="button"] {
+    cursor:
+      url("../media/Universos_imgs/cursor-lego-enlace.svg") 16 16,
+      pointer;
+  }
+}
