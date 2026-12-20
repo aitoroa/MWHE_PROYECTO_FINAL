@@ -248,17 +248,35 @@
   </section>
 
   <!-- 04 · SEPARADOR: texto gigante en movimiento + ladrillos flotando === -->
-  <section class="fx-marquee">
-      <div>
-        <i class="#"></i>
-        <i class="#"></i>
-        <i class="#"></i>
-        <i class="#"></i>
-        <i class="#"></i>
-        <i class="#"></i>
+  <section class="fx-marquee" aria-label="Pieza a pieza">
+      <div class="fx-marquee__bricks" aria-hidden="true">
+        <i class="fb fb--4 fb--red"    style="--x:6%;  --y:8%;  --r:-14deg" data-speed="-1.2"></i>
+        <i class="fb fb--2 fb--yellow" style="--x:30%; --y:70%; --r:10deg"  data-speed="1"></i>
+        <i class="fb fb--3 fb--blue"   style="--x:58%; --y:4%;  --r:18deg"  data-speed="-0.8"></i>
+        <i lass="fb fb--2 fb--green"  style="--x:80%; --y:66%; --r:-22deg" data-speed="1.4"></i>
+        <i class="fb fb--1 fb--yellow" style="--x:90%; --y:14%; --r:30deg"  data-speed="-1.6"></i>
+        <i lass="fb fb--1 fb--red"    style="--x:44%; --y:82%; --r:-8deg"  data-speed="0.6"></i>
       </div>
 
-      <p>Pieza a pieza. Del grándulo a tus manos. Pieza a pieza. Del grándulo a tus manos</p>
+      <p class="fx-marquee__line" aria-hidden="true">
+        <span>
+          <b>Pieza</b>
+          a pieza
+          <i class="fa-solid fa-arrow-down-long"></i>
+          <b>Del gránulo</b>
+          a tus manos
+          <i class="fa-solid fa-arrow-down-long"></i>
+        </span>
+        
+          <span>
+            <b>Pieza</b>
+            a pieza
+            <i class="fa-solid fa-arrow-down-long"></i>
+            <b>Del gránulo</b>
+            a tus manos
+            <i class="fa-solid fa-arrow-down-long"></i>
+          </span>
+      </p>
   </section>
 
   <!-- 05 · PRECISIÓN ================================================ -->
