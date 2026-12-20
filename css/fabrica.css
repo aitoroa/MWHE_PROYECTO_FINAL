@@ -1,0 +1,93 @@
+@layer base {
+
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  :root { --header-h: 4rem; --ink: #1b1b1b; }
+  #intro, #proceso, #precision, #cierre { scroll-margin-top: var(--header-h); }
+}
+
+@layer components {
+  .fw-light { font-weight: 300; }
+
+  .media {
+    position: relative; overflow: hidden; isolation: isolate;
+    background-color: var(--ph, #2b2b2b);
+    background-image: radial-gradient(circle at center,
+      rgba(255,255,255,.2) 0 26%, rgba(0,0,0,.2) 28% 36%, transparent 38%);
+    background-size: 40px 40px;
+  }
+  .media--soft { background-image: radial-gradient(circle at center,
+      rgba(255,255,255,.6) 0 26%, rgba(0,0,0,.07) 28% 36%, transparent 38%); }
+  .media::after {
+    content: attr(data-label);
+    position: absolute; left: .6rem; bottom: .6rem; z-index: 0; max-width: calc(100% - 1.2rem);
+    padding: .25rem .45rem; border-radius: 3px;
+    font-family: var(--font-pixel); font-size: .6rem; color: #fff; background: rgba(0,0,0,.6);
+  }
+  .media > img, .media > video {
+    position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover;
+  }
+  .media--fill { position: absolute; inset: 0; z-index: -2; }
+
+  .sc .media, .fx-slide .media, .fx-precision__brick, .fx-end__img .media {
+    border: 4px solid var(--color-lego-black); box-shadow: 6px 6px 0 var(--sombra, var(--color-lego-black));
+  }
+  .fx-intro, .fx-process { --sombra: var(--color-lego-yellow); }
+
+  /* Botones */
+  .fx-pill {
+    display: inline-flex; align-items: center; gap: .7rem;
+    padding: .75rem 1.5rem; border: 4px solid var(--color-lego-black); border-radius: .5rem;
+    background: var(--color-lego-yellow); color: var(--color-lego-black);
+    font-family: var(--font-title); font-weight: 600; font-size: 1.125rem;
+    box-shadow: 6px 6px 0 var(--color-lego-black);
+    transition: translate .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .fx-pill i { font-size: .85em; transition: transform .25s; }
+  .fx-pill:hover, .fx-pill:focus-visible { translate: 0 -.25rem; box-shadow: 10px 10px 0 var(--color-lego-black); }
+  .fx-pill:active { translate: 0 0; box-shadow: 2px 2px 0 var(--color-lego-black); }
+  .fx-pill:hover i { transform: translateX(4px); }
+  .fx-pill--dark { background: var(--color-lego-red); color: #fff; padding: .9rem 1.8rem; }
+  .fx-pill--dark:hover, .fx-pill--dark:focus-visible { background: var(--color-lego-black); }
+
+  /* Hero */
+  .fx-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    height: calc(100svh - var(--header-h)); min-height: 34rem;
+    display: flex; align-items: center; color: #fff;
+  }
+  .fx-hero__shade {
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(27,27,27,.35) 0%, rgba(27,27,27,.15) 45%, rgba(27,27,27,.75) 100%);
+  }
+  .fx-hero__inner { width: 100%; padding: 0 clamp(1.25rem, 7vw, 7rem); }
+  .fx-hero__title {
+    font-family: var(--font-title); font-size: clamp(3.8rem, 12.5vw, 13rem);
+    line-height: .85; letter-spacing: -.035em;
+  }
+  .fx-hero__title b { display: inline-block; margin-top: .22em; font-family: var(--font-display); font-weight: 400; letter-spacing: 0; color: var(--color-lego-yellow); text-shadow: .05em .05em 0 var(--color-lego-black); }
+  .fx-hero__title .dot { font-family: var(--font-display); color: var(--color-lego-red); text-shadow: .05em .05em 0 var(--color-lego-black); }
+  .fx-lead {
+    font-family: var(--font-title); font-weight: 300; line-height: 1.3;
+    font-size: clamp(1.15rem, 2vw, 1.9rem);
+  }
+  .fx-lead b { font-weight: 600; color: var(--color-cream); }
+  .fx-hero__lead { max-width: 52rem; margin: clamp(1.5rem, 5vh, 3.5rem) 0 1.75rem; }
+
+  .fx-scroll {
+    position: absolute; right: clamp(1.25rem, 3vw, 2.5rem); bottom: 1.75rem;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    font-family: var(--font-pixel); font-size: .75rem; line-height: 1.3; text-transform: uppercase; text-align: center; color: var(--color-cream);
+  }
+  .stud {
+    width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--color-lego-yellow);
+    border: 3px solid var(--color-lego-black); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25);
+    animation: stud-bob 1.8s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  @keyframes stud-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+}
