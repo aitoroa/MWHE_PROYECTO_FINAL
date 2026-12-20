@@ -71,12 +71,12 @@
           <span class="dot">.</span>
         </h1>
         <p class="fx-lead fx-hero__lead">
-          <b>Descubre el viaje que hay detrás de cada pieza LEGO,</b>desde un pequeño gránulo de plástico hasta convertirse en parte de tus construcciones.
+          <b>Descubre el viaje que hay detrás de cada pieza LEGO,</b> desde un pequeño gránulo de plástico hasta convertirse en parte de tus construcciones.
         </p>
         <a href="#proceso" class="fx-pill">Descubre el proceso <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
       </div>
 
-      <a href="#intro" class="fx-scroll" aria-label="Bajar a la introducción"><span class="stud" aria-hidden="true"></span>>Scroll down</a>
+      <a href="#intro" class="fx-scroll" aria-label="Bajar a la introducción"><span class="stud" aria-hidden="true"></span>Scroll <br>down</a>
   </section>
 
   <!-- 02 · INTRO: texto central rodeado de fotos que se abren hacia los lados -->
@@ -88,43 +88,43 @@
         </div>
       </figure>
 
-      <figure>
+      <figure class="sc sc--2 sc--l">
         <div class="media" data-label="intro-2.webp" style="--ph:var(--color-lego-red)">
           <img src="media/fabrica/02-almacen-perspectiva.webp" alt="Pasillo del almacén automático con estanterías de cajas de colores" loading="lazy">
         </div>
       </figure>
 
-      <figure>
+      <figure class="sc sc--3 sc--l">
         <div class="media" data-label="intro-3.webp" style="--ph:var(--color-lego-blue)">
           <img src="media/fabrica/02-molde-rojo.webp" alt="Molde de inyección con ladrillos rojos" loading="lazy">
         </div>
       </figure>
 
-      <figure>
+      <figure class="sc sc--4 sc--l">
         <div class="media" data-label="intro-4.webp" style="--ph:#3a3a3a">
           <img src="media/fabrica/03-fabrica-luminosa.webp" alt="Operario revisando la maquinaria en una nave luminosa" loading="lazy">
         </div>
       </figure>
 
-      <figure>
+      <figure class="sc sc--5 sc--r">
         <div class="media" data-label="intro-5.webp" style="--ph:var(--color-lego-yellow)">
           <img src="media/fabrica/02-cinta-verde.webp" alt="Piezas verdes recién fabricadas sobre una cinta" loading="lazy">
         </div>
       </figure>
 
-      <figure>
+      <figure class="sc sc--6 sc--r">
         <div class="media" data-label="intro-6.webp" style="--ph:#3a3a3a">
           <img src="media/fabrica/07-cascada-piezas.webp" alt="Cascada de piezas amarillas cayendo en una caja azul" loading="lazy">
         </div>
       </figure>
 
-      <figure>
+      <figure class="sc sc--7 sc--r">
         <div class="media" data-label="intro-7.webp" style="--ph:var(--color-brick-green)">
           <img src="media/fabrica/04-piezas-en-canaletas.webp" alt="Piezas clasificadas en canaletas antes de empaquetarse" loading="lazy">
         </div>
       </figure>
 
-      <figure>
+      <figure class="sc sc--8 sc--r">
         <div class="media" data-label="intro-8.webp" style="--ph:var(--color-lego-red)">
           <img src="media/fabrica/04-envasado-cajas.webp" alt="Operaria en la línea de empaquetado" loading="lazy">
         </div>
@@ -224,8 +224,8 @@
         <figure class="fx-slide">
           <div class="media" data-label="proceso-moldeado.mp4" style="--ph:var(--color-lego-red)">
             <video class="js-video" autoplay muted loop playsinline preload="metadata" poster="media/fabrica/moldeado-poster.webp">
-              <source src="media/fabrica/moldeado.mp4" type="video/mp4"
-            ></video>
+              <source src="media/fabrica/moldeado.mp4" type="video/mp4">
+            </video>
           </div>
           <figcaption class="fx-chip">02 · Moldeado</figcaption>
         </figure>
@@ -297,20 +297,24 @@
           <img class="fx-precision__img" src="media/fabrica/precision-ladrillo-info.webp" width="1774" height="887" loading="lazy"
           alt="Ladrillo LEGO rojo de 2×4 con tres detalles señalados: conexión perfecta en los tetones, diseño icónico y tubos interiores en una vista ampliada de la parte de abajo.">
         </figure>
+        </div>
       </div>
   </section>
 
   <!-- 06 · CIERRE ====================================================== -->
-  <section id="cierre">
-    <figure>
-      <div><img src="#" alt=""></div>
+  <section id="cierre"  class="fx-end" aria-labelledby="cierre-title">
+    <figure class="fx-end__img" data-aos="fade-right">
+      <div class="media media--soft" data-label="cierre-ladrillos.webp" style="--ph:#e6e2d8">
+        <img src="media/fabrica/06-caja-city.webp" alt="Caja de un set LEGO City terminada en la línea de empaquetado" loading="lazy">
+      </div>
     </figure>
 
-    <div>
-      <h2>>Nuestra parte termina aquí. La tuya acaba de empezar.</h2>
-      <p>Ahora que ya sabes cómo se fabrica cada pieza, es tu turno de darles vida y construir nuevas historias.</p>
-      <a href="#">Explorar los universos LEGO</a>
+    <div class="fx-end__text">
+      <h2 id="cierre-title" class="fx-end__title" data-aos="fade-up">Nuestra parte termina aquí. <b>La tuya acaba de empezar.</b></h2>
+      <p data-aos="fade-up" data-aos-delay="100">Ahora que ya sabes cómo se fabrica cada pieza, es tu turno de darles vida y construir nuevas historias.</p>
+      <a href="universos.html" class="fx-pill fx-pill--dark" data-aos="fade-up" data-aos-delay="180">Explorar los universos LEGO <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
+    <div class="fx-end__ghost" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </section>
   </main>
 
