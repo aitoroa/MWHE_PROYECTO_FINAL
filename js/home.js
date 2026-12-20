@@ -3,7 +3,7 @@
    - Pantalla de carga: ladrillos en fila en el suelo que saltan y construyen el logo de LEGO (≈ 2,9 s)
    - Lenis (scroll suave) sincronizado con ScrollTrigger
    - Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza; luego el muñeco se gira arrastrando
-   - Historia: sección fijada con scroll horizontal (pin + scrub) · evolución de los logos
+   - Historia: línea de tiempo vertical · cada época es un ladrillo que cae al llegar a pantalla
    - Cifras: contadores con toggleActions
    Con "movimiento reducido" no se anima nada: la página se ve en su estado final.
    =========================================================================== */
@@ -83,18 +83,21 @@
     });
   }
 
-  /* ----------------------- barra de años de la historia (se genera con las tarjetas) */
-  const barraAnios = $('.historia__anios');
-  if (barraAnios) {
-    // mientras haya años pendientes ("19??") la barra de años se oculta; al rellenarlos aparece sola
-    const hechos = $$('.epoca__anio').filter((el) => !el.textContent.includes('?'));
-    hechos.forEach((el, i) => {
-      const li = document.createElement('li');
-      li.textContent = el.textContent;
-      if (i === 0) li.className = 'is-activo';
-      barraAnios.appendChild(li);
-    });
-    if (hechos.length < $$('.epoca__anio').length) barraAnios.hidden = true;   // solo se ve si todas las tarjetas tienen año
+  /* ------------- la línea del tiempo va del primer al último círculo rojo (no de borde a borde de la lista) */
+  const pistaTiempo = $('.historia__pista');
+  function ajustarLinea() {
+    const epocas = $$('.epoca', pistaTiempo);
+    if (!epocas.length) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const centro = (e) => e.offsetTop + 4 + 2.2 * rem;      // borde de 4 px + posición del círculo dentro del ladrillo
+    pistaTiempo.style.setProperty('--linea-top', centro(epocas[0]) + 'px');
+    pistaTiempo.style.setProperty('--linea-bottom', (pistaTiempo.offsetHeight - centro(epocas[epocas.length - 1])) + 'px');
+  }
+  if (pistaTiempo) {
+    ajustarLinea();
+    if ('ResizeObserver' in window) new ResizeObserver(ajustarLinea).observe(pistaTiempo);
+    window.addEventListener('resize', ajustarLinea);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarLinea);
   }
 
   /* ------------------------------------------------------- librerías de scroll */
@@ -117,18 +120,11 @@
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     document.documentElement.classList.add('js-montaje');
     montaje();
+    historia();
     cifras(true);
+    tarjetas();
     return () => document.documentElement.classList.remove('js-montaje');
   });
-
-  // La historia se mueve con el scroll solo en escritorio (ratón). En móvil/táctil se desliza libremente
-  // con el dedo, sin fijar la sección: así se puede mirar y deslizar a gusto en cuanto se ve.
-  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 48rem) and (hover: hover)', () => {
-    document.documentElement.classList.add('js-historia-pin');
-    historia();
-    return () => document.documentElement.classList.remove('js-historia-pin');
-  });
-  historiaLibre();
 
   /* ------------------------------------------------------- movimiento reducido */
   mm.add('(prefers-reduced-motion: reduce)', () => {
@@ -144,6 +140,16 @@
     const partes = [piernas, torso, cabeza];
     const texto = $('.montaje__texto');
     const aviso = $('.montaje__aviso');
+    // cada letra de "LEGO" cae como un ladrillo y rebota (como en el título de Universos)
+    const h1 = $('.montaje__h1');
+    const palabra = h1.textContent.trim();
+    h1.setAttribute('aria-label', palabra);
+    h1.replaceChildren(...Array.from(palabra).map((ch) => {
+      const s = document.createElement('span');
+      s.className = 'letra'; s.textContent = ch; s.setAttribute('aria-hidden', 'true');
+      return s;
+    }));
+    const letras = $$('.letra', h1);
 
     // estado inicial: las piezas arriba, fuera de pantalla; el muñeco completo oculto
     gsap.set(completo, { autoAlpha: 0 });
@@ -180,51 +186,49 @@
       .set(completo, { pointerEvents: 'auto' }, 8.9);
 
     // aparece "LEGO · Pieza a pieza, una historia de juego"
-    tl.to(texto, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power2.out' }, 9.4)
+    tl.to(texto, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 9.4)
+      .from(letras, { y: -320, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'bounce.out' }, 9.4)
       .to({}, { duration: 1.2 }); // pequeña pausa final antes de soltar la sección
   }
 
-  /* ======================================================== historia (horizontal) */
+  /* ======================================== historia: ladrillos que caen en la línea del tiempo */
   function historia() {
     const pista = $('.historia__pista');
-    const viewport = $('.historia__viewport');
-    const avance = $('.historia__avance');
-    const anios = $$('.historia__anios li');
-    if (!pista || !viewport) return;
-    const recorrido = () => Math.max(0, pista.scrollWidth - viewport.clientWidth);
+    const epocas = $$('.epoca');
+    if (!pista || !epocas.length) return;
 
-    gsap.to(pista, {
-      x: () => -recorrido(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#historia',
-        start: 'top top+=64',
-        end: () => `+=${recorrido()}`,
-        pin: true,
-        scrub: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          avance.style.transform = `scaleX(${Math.max(0.03, self.progress)})`;
-          const i = Math.min(anios.length - 1, Math.floor(self.progress * anios.length));
-          anios.forEach((li, k) => li.classList.toggle('is-activo', k === i));
-        },
-      },
+    // la línea del tiempo se va dibujando según se baja
+    gsap.fromTo(pista, { '--linea': 0 }, {
+      '--linea': 1, ease: 'none',
+      scrollTrigger: { trigger: pista, start: 'top 75%', end: 'bottom 75%', scrub: 0.4 },
+    });
+
+    // cada época cae como un ladrillo y rebota al encajar; si subes, se va hacia arriba
+    epocas.forEach((el, i) => {
+      gsap.from(el, {
+        y: -140, rotate: i % 2 === 0 ? -2.5 : 2.5, opacity: 0, duration: 0.9, ease: 'bounce.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
+      });
     });
   }
 
-  // barra de progreso y años siguen el deslizamiento libre (cuando no hay pin)
-  function historiaLibre() {
-    const viewport = $('.historia__viewport');
-    const avance = $('.historia__avance');
-    const anios = $$('.historia__anios li');
-    if (!viewport || !avance) return;
-    viewport.addEventListener('scroll', () => {
-      const max = viewport.scrollWidth - viewport.clientWidth;
-      const prog = max > 0 ? viewport.scrollLeft / max : 0;
-      avance.style.transform = `scaleX(${Math.max(0.03, prog)})`;
-      const i = Math.min(anios.length - 1, Math.floor(prog * anios.length));
-      anios.forEach((li, k) => li.classList.toggle('is-activo', k === i));
-    }, { passive: true });
+  /* ============================== tarjetas: entran al hacer scroll (como en Universos) */
+  function tarjetas() {
+    // las cifras suben por tandas, con un pequeño rebote
+    const datos = $$('.dato');
+    gsap.set(datos, { y: 60, opacity: 0 });
+    ScrollTrigger.batch(datos, {
+      start: 'top 88%',
+      once: true,
+      onEnter: (lote) => gsap.to(lote, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'back.out(1.4)' }),
+    });
+    // las tarjetas de "Sigue explorando" entran desde los lados, una por cada lado
+    $$('.tarjeta-wrap').forEach((el, i) => {
+      gsap.from(el, {
+        xPercent: i % 2 === 0 ? -30 : 30, opacity: 0, duration: 0.7, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
+      });
+    });
   }
 
   /* ====================================================== cifras (toggleActions) */

@@ -96,111 +96,119 @@
           <h1 id="titulo-inicio" class="montaje__h1">LEGO</h1>
           <p class="montaje__sub">Pieza a pieza, una historia de juego</p>
           <div class="montaje__acciones">
-            <a href="#historia" class="btn btn--amarillo">Empieza el viaje <span aria-hidden="true">↓</span></a>
+            <a href="#historia" class="btn btn--fantasma">Empieza el viaje</a>
             <button type="button" id="reset-vista" class="btn btn--fantasma">Restablecer vista</button>
           </div>
-          <p class="montaje__ayuda">Arrastra el muñeco para girarlo en cualquier dirección.</p>
         </div>
+        <p class="montaje__credito">Modelo 3D: piezas de la <a href="https://www.ldraw.org" target="_blank" rel="noopener">LDraw Parts Library</a> (CC BY 2.0) · <a href="media/modelos/CREDITOS_LDRAW.txt">autores</a></p>
         <p class="montaje__aviso" aria-hidden="true"><span class="montaje__aviso-t">Baja para montarlo</span><span class="montaje__flecha">↓</span></p>
       </div>
     </section>
 
-    <!-- HISTORIA: sección fijada con scroll horizontal (pin + scrub) y los logos de LEGO a lo largo del tiempo -->
+    <!-- HISTORIA: línea de tiempo vertical; cada época es un ladrillo que cae al llegar a pantalla -->
     <section id="historia" class="historia" aria-labelledby="titulo-historia">
       <div class="historia__marco">
         <header class="historia__cab">
           <p class="etiqueta etiqueta--amarilla">Historia</p>
           <h2 id="titulo-historia" class="titulo titulo--claro">Una historia pieza a pieza</h2>
         </header>
-        <div class="historia__progreso" aria-hidden="true">
-          <div class="historia__barra"><span class="historia__avance"></span></div>
-          <ol class="historia__anios"></ol>
-        </div>
         <div class="historia__viewport">
           <ol class="historia__pista">
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-01-tipografico.webp" alt="Logotipo de letras finas y elegantes con el nombre LEGO entre dos líneas" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Letras finas con «Billund»</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1934">1934 – 1936</p>
+              <div class="epoca__logo"><img style="--w:38.0" src="media/fotos/logos/logo-01-1934.webp" alt="Logotipo con letras negras de trazo grueso y adornos" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">Nace LEGO</h3>
+              <p class="epoca__texto">Ole Kirk Kristiansen, carpintero de Billund (Dinamarca), bautiza su taller de juguetes de madera como LEGO, de «leg godt», que en danés significa «juega bien».</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-02-klodser.webp" alt="Logotipo en letra de imprenta naranja con la palabra Klodser escrita a mano" loading="lazy" decoding="async" class="epoca__img"></div>
+              <p class="epoca__anio" data-anio="1936">1936 – 1946</p>
+              <div class="epoca__logo"><img style="--w:44.2" src="media/fotos/logos/logo-02-1936.webp" alt="Logotipo tipográfico fino con la leyenda «Fabriken LEGO Billund»" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">Juguetes de madera</h3>
+              <p class="epoca__texto">El taller fabrica patos, camiones y yoyós de madera. En 1942 un incendio destruye la fábrica, y Ole Kirk la reconstruye más grande.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio" data-anio="1946">1946 – 1948</p>
+              <div class="epoca__logo"><img style="--w:23.9" src="media/fotos/logos/logo-03-1946-klodser.webp" alt="Logotipo con letras naranjas y la palabra Klodser escrita a mano en azul" loading="lazy" decoding="async" class="epoca__img"></div>
               <h3 class="epoca__titulo">LEGO Klodser</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__texto">«Klodser» significa «bloques». La empresa compra la primera máquina de inyección de plástico de Dinamarca y los juguetes de plástico empiezan a convivir con los de madera.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-03-bloque.webp" alt="Logotipo con letras amarillas en relieve y la leyenda Billund Denmark" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Letras en bloque 3D</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1946">1946 – 1950</p>
+              <div class="epoca__logo"><img style="--w:29.7" src="media/fotos/logos/logo-04-1946-bloque.webp" alt="Logotipo con letras amarillas en relieve y la leyenda Billund Denmark" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">Billund, Dinamarca</h3>
+              <p class="epoca__texto">Letras en relieve con el lugar de origen bien visible: Billund, Dinamarca. Es la etiqueta de una marca pequeña que empieza a mirar a otros países.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-04-redondo.webp" alt="Sello redondo negro con las letras LEGO en rojo y la leyenda Billund Danmark" loading="lazy" decoding="async" class="epoca__img"></div>
+              <p class="epoca__anio" data-anio="1948">1948 – 1950</p>
+              <div class="epoca__logo"><img style="--w:24.6" src="media/fotos/logos/logo-05-1948-ovalo-negro.webp" alt="Óvalo negro con las letras LEGO en amarillo inclinadas" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">El primer óvalo</h3>
+              <p class="epoca__texto">Aparece la forma ovalada y las letras inclinadas que acabarán siendo la seña de identidad de LEGO. En 1949 llegan los primeros ladrillos que encajan entre sí.</p>
+            </li>
+            <li class="epoca">
+              <p class="epoca__anio" data-anio="1950">1950 – 1953</p>
+              <div class="epoca__logo"><img style="--w:19.0" src="media/fotos/logos/logo-06-1950-redondo.webp" alt="Sello redondo negro y blanco con las letras LEGO en rojo y las palabras Billund y Danmark" loading="lazy" decoding="async" class="epoca__img"></div>
               <h3 class="epoca__titulo">Sello redondo</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__texto">Godtfred Kirk Christiansen, hijo del fundador, asume más responsabilidad en la empresa y empieza a pensar en un sistema de juego completo.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-05-rojo.webp" alt="Logotipo con las letras LEGO en rojo sobre fondo blanco" loading="lazy" decoding="async" class="epoca__img"></div>
+              <p class="epoca__anio" data-anio="1952">1952 – 1953</p>
+              <div class="epoca__logo"><img style="--w:30.4" src="media/fotos/logos/logo-07-1952-rojo.webp" alt="Logotipo con las letras LEGO en rojo sobre fondo blanco" loading="lazy" decoding="async" class="epoca__img"></div>
               <h3 class="epoca__titulo">Letras rojas</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__texto">Un logotipo sencillo, solo con letras rojas. Los ladrillos se venden todavía como «Automatic Binding Bricks», nombre que pronto cambiará.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-06-amarillo.webp" alt="Logotipo con letras rojas sobre un rectángulo amarillo" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Rectángulo amarillo</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1953">1953 – 1955</p>
+              <div class="epoca__logo"><img style="--w:25.2" src="media/fotos/logos/logo-08-1953-amarillo.webp" alt="Letras rojas sobre un rectángulo amarillo" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">LEGO Mursten</h3>
+              <p class="epoca__texto">Los ladrillos pasan a llamarse «LEGO Mursten», es decir, ladrillos LEGO. El rojo y el amarillo, los colores de la marca, ya conviven en el logotipo.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-07-ovalo-puntos.webp" alt="Óvalo rojo con las letras LEGO en blanco y dos puntos a los lados" loading="lazy" decoding="async" class="epoca__img"></div>
+              <p class="epoca__anio" data-anio="1953">1953 – 1954</p>
+              <div class="epoca__logo"><img style="--w:24.4" src="media/fotos/logos/logo-09-1953-ovalo-puntos.webp" alt="Óvalo rojo con las letras LEGO en blanco y un punto blanco a cada lado" loading="lazy" decoding="async" class="epoca__img"></div>
               <h3 class="epoca__titulo">Óvalo con puntos</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__texto">Vuelve el óvalo, ahora rojo, con las letras blancas redondeadas y un punto a cada lado.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-08-ovalo.webp" alt="Óvalo rojo con las letras LEGO en blanco y contorno negro" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Óvalo rojo</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1954">1954 – 1955</p>
+              <div class="epoca__logo"><img style="--w:28.1" src="media/fotos/logos/logo-10-1954-ovalo.webp" alt="Óvalo rojo anaranjado con las letras LEGO en blanco y contorno negro" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">Óvalo con contorno</h3>
+              <p class="epoca__texto">Las letras se perfilan en negro, y los puntos laterales también. Es el último paso antes del gran salto de 1955.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-09-ovalo-system.webp" alt="Óvalo rojo con las letras LEGO y la palabra System debajo" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Óvalo LEGO System</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1955">1955 – 1959</p>
+              <div class="epoca__logo"><img style="--w:25.3" src="media/fotos/logos/logo-11-1955-ovalo.webp" alt="Óvalo rojo con las letras LEGO en blanco con contorno negro" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">El sistema de juego</h3>
+              <p class="epoca__texto">En 1955 nace el «Sistema de juego LEGO»: sets que se pueden combinar entre sí. En 1958 se patenta el sistema de tacos y tubos que da a los ladrillos su agarre actual.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-10-naranja.webp" alt="Rectángulo naranja con las letras LEGO y la palabra System en cursiva" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Rectángulo naranja</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1959">1959 – 1960</p>
+              <div class="epoca__logo"><img style="--w:24.3" src="media/fotos/logos/logo-12-1959-system.webp" alt="Óvalo rojo con las letras LEGO y la palabra System debajo" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">LEGO System</h3>
+              <p class="epoca__texto">El óvalo estrena la palabra «System», con la que la marca presume de piezas compatibles entre sí.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-11-franjas.webp" alt="Rectángulo rojo con las letras LEGO y cuatro franjas de colores" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Franjas de colores</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1960">1960 – 1964</p>
+              <div class="epoca__logo"><img style="--w:26.9" src="media/fotos/logos/logo-13-1960-naranja.webp" alt="Rectángulo naranja con las letras LEGO y la palabra System en cursiva amarilla" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">Todo plástico</h3>
+              <p class="epoca__texto">En 1960 un incendio destruye el almacén de juguetes de madera y la empresa decide dedicarse solo al plástico. En 1963 adopta el plástico ABS, el que se sigue usando.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-12-cuadrado-pequeno.webp" alt="Cuadrado rojo con las letras LEGO en blanco con contorno amarillo" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Cuadrado pequeño</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1964">1964 – 1972</p>
+              <div class="epoca__logo"><img style="--w:26.4" src="media/fotos/logos/logo-14-1964-franjas.webp" alt="Rectángulo rojo con las letras LEGO y franjas de colores amarilla, roja, azul, blanca y negra" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">Trenes y LEGOLAND</h3>
+              <p class="epoca__texto">Años de expansión: llegan los trenes de LEGO en 1966, abre LEGOLAND Billund en 1968 y nace DUPLO en 1969, para los más pequeños.</p>
             </li>
             <li class="epoca">
-              <p class="epoca__anio">19??</p>
-              <div class="epoca__logo epoca__logo--foto"><img src="media/fotos/logos/logo-13-cuadrado.webp" alt="Cuadrado rojo con las letras LEGO en blanco con contorno amarillo y negro" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Cuadrado rojo</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1972">1972 – 1998</p>
+              <div class="epoca__logo"><img style="--w:18.9" src="media/fotos/logos/logo-15-1972-cuadrado.webp" alt="Cuadrado rojo con las letras LEGO en blanco con contorno amarillo y negro" loading="lazy" decoding="async" class="epoca__img"></div>
+              <h3 class="epoca__titulo">El cuadrado rojo</h3>
+              <p class="epoca__texto">Nace el cuadrado rojo con letras redondeadas y contorno amarillo, muy parecido al actual. En 1978 llega la minifigura, de la que Emmet es un buen ejemplo.</p>
             </li>
             <li class="epoca epoca--hoy">
-              <p class="epoca__anio">Hoy</p>
-              <div class="epoca__logo"><img src="media/fotos/logo-lego.webp" alt="Logotipo actual de LEGO" width="160" height="160" class="epoca__img"></div>
-              <h3 class="epoca__titulo">LEGO en la actualidad</h3>
-              <p class="epoca__texto">Texto breve sobre este logotipo.</p>
+              <p class="epoca__anio" data-anio="1998">1998 – hoy</p>
+              <div class="epoca__logo"><img style="--w:19" src="media/fotos/logo-lego.webp" alt="Logotipo actual de LEGO: cuadrado rojo con las letras blancas y contorno amarillo" width="160" height="160" class="epoca__img"></div>
+              <h3 class="epoca__titulo">LEGO hoy</h3>
+              <p class="epoca__texto">El logotipo se simplifica y se queda como hoy lo conocemos. En 1998 llega LEGO Mindstorms y en 2014 Emmet protagoniza La LEGO película.</p>
             </li>
           </ol>
         </div>
@@ -226,7 +234,7 @@
       </div>
     </section>
 
-    <!-- SIGUE EXPLORANDO: tarjetas sencillas (se maquetan después) -->
+    <!-- SIGUE EXPLORANDO: tarjetas con el mismo estilo que las de Universos -->
     <section id="explorar" class="explorar" aria-labelledby="titulo-explorar">
       <div class="contenedor">
         <p class="etiqueta etiqueta--negra">Explora la marca</p>
@@ -234,19 +242,19 @@
         <ul class="explorar__lista">
           <li class="tarjeta-wrap">
             <a class="tarjeta" href="universos.html">
-              <div class="ph" role="img" aria-label="Marcador de posición: imagen de Universos"><span class="etiqueta">Imagen de Universos</span></div>
+              <div class="ph ph--rojo" role="img" aria-label="Marcador de posición: imagen de Universos"><span class="etiqueta">Imagen de Universos</span></div>
               <div class="tarjeta__cuerpo">
                 <div><p class="etiqueta">Sets y catálogo</p><h3 class="tarjeta__titulo">Universos</h3><p class="tarjeta__txt">Elige un universo y descubre sus sets.</p></div>
-                <span class="tarjeta__flecha" aria-hidden="true">→</span>
+                <span class="tarjeta__boton">Ver universos</span>
               </div>
             </a>
           </li>
           <li class="tarjeta-wrap">
             <a class="tarjeta" href="fabrica.html">
-              <div class="ph" role="img" aria-label="Marcador de posición: imagen de La fábrica"><span class="etiqueta">Imagen de La fábrica</span></div>
+              <div class="ph ph--azul" role="img" aria-label="Marcador de posición: imagen de La fábrica"><span class="etiqueta">Imagen de La fábrica</span></div>
               <div class="tarjeta__cuerpo">
                 <div><p class="etiqueta">Cómo se hace</p><h3 class="tarjeta__titulo">La fábrica</h3><p class="tarjeta__txt">Mira cómo nace cada pieza, paso a paso.</p></div>
-                <span class="tarjeta__flecha" aria-hidden="true">→</span>
+                <span class="tarjeta__boton">Ver la fábrica</span>
               </div>
             </a>
           </li>
@@ -256,7 +264,7 @@
 
   </main>
 
-  <footer class="footer bg-lego-black pb-6 pt-12 font-body text-lego-white">
+  <footer class="footer bg-lego-red pb-6 pt-12 font-body text-lego-white">
     <div class="mx-auto max-w-7xl px-4 md:px-8">
 
       <div class="grid gap-8 md:grid-cols-[1fr_3fr]">
@@ -320,7 +328,6 @@
           <div>
             <p><span class="font-semibold text-lego-yellow">Integrantes:</span> Alena Robles, Jaime Amaya, Martina García y Aitor Ochoa</p>
             <p class="mt-1">Proyecto académico UDIT 2026/27  MWHE</p>
-            <p class="mt-1 max-w-3xl">Modelo 3D de Emmet: piezas de la <a class="foot-link underline" href="https://www.ldraw.org" target="_blank" rel="noopener">LDraw Parts Library</a> (CC BY 2.0), <a class="foot-link underline" href="media/modelos/CREDITOS_LDRAW.txt">autores de las piezas</a>. LEGO® es una marca de The LEGO Group; este proyecto académico no está afiliado a ella.</p>
           </div>
           <a class="foot-link font-pixel" href="#top">Volver arriba ↑</a>
         </div>
