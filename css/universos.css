@@ -2,6 +2,23 @@
 
 /* ---------- BASE ---------- */
 @layer base {
+  /* Cursor con forma de cabeza de minifigura */
+  @media (pointer: fine) {
+    body {
+      cursor:
+        url("../media/Universos_imgs/cursor-lego.svg") 16 16,
+        auto;
+    }
+
+    a,
+    button,
+    summary,
+    [role="button"] {
+      cursor:
+        url("../media/Universos_imgs/cursor-lego-enlace.svg") 16 16,
+        pointer;
+    }
+  }
 }
 
 /* ---------- COMPONENTES ---------- */
