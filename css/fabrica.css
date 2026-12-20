@@ -1,4 +1,5 @@
 @layer base {
+
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
@@ -8,7 +9,8 @@
 }
 
 @layer components {
-  .fw-light { font-weight: 300; } 
+  .fw-light { font-weight: 300; }
+
   .media {
     position: relative; overflow: hidden; isolation: isolate;
     background-color: var(--ph, #2b2b2b);
@@ -28,8 +30,26 @@
     position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover;
   }
   .media--fill { position: absolute; inset: 0; z-index: -2; }
+
   .sc .media, .fx-slide .media, .fx-precision__brick, .fx-end__img .media {
     border: 4px solid var(--color-lego-black); box-shadow: 6px 6px 0 var(--sombra, var(--color-lego-black));
   }
   .fx-intro, .fx-process { --sombra: var(--color-lego-yellow); }
+
+  /* Botones */
+  .fx-pill {
+    display: inline-flex; align-items: center; gap: .7rem;
+    padding: .75rem 1.5rem; border: 4px solid var(--color-lego-black); border-radius: .5rem;
+    background: var(--color-lego-yellow); color: var(--color-lego-black);
+    font-family: var(--font-title); font-weight: 600; font-size: 1.125rem;
+    box-shadow: 6px 6px 0 var(--color-lego-black);
+    transition: translate .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .fx-pill i { font-size: .85em; transition: transform .25s; }
+  .fx-pill:hover, .fx-pill:focus-visible { translate: 0 -.25rem; box-shadow: 10px 10px 0 var(--color-lego-black); }
+  .fx-pill:active { translate: 0 0; box-shadow: 2px 2px 0 var(--color-lego-black); }
+  .fx-pill:hover i { transform: translateX(4px); }
+  .fx-pill--dark { background: var(--color-lego-red); color: #fff; padding: .9rem 1.8rem; }
+  .fx-pill--dark:hover, .fx-pill--dark:focus-visible { background: var(--color-lego-black); }
+
 }
