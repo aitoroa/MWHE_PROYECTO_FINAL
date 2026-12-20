@@ -1,6 +1,7 @@
 /* ===========================================================================
    HOME · scroll storytelling
-   - Pantalla de carga: ladrillos en fila en el suelo que saltan y construyen el logo de LEGO (≈ 2,9 s)
+   - Pantalla de carga: ladrillos en fila en el suelo que se montan uno encima de otro formando el logo (≈ 3 s);
+     solo sale al entrar a la web o al recargar, no al pulsar "Inicio"
    - Lenis (scroll suave) sincronizado con ScrollTrigger
    - Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza; luego el muñeco se gira arrastrando
    - Historia: línea de tiempo vertical · cada época es un ladrillo que cae al llegar a pantalla
@@ -21,17 +22,20 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   /* ------------------------------------------------------------------ carga */
-  // La animación de los ladrillos es solo CSS (dura ≈ 2,9 s). Aquí solo decidimos cuándo cerrar la
+  // La animación de los ladrillos es solo CSS (dura ≈ 3 s). Aquí solo decidimos cuándo cerrar la
   // pantalla: cuando la animación ha terminado Y los modelos 3D ya se han descargado.
   const cargador = $('#cargador');
   const visores = $$('model-viewer');
   const progreso = new Map(visores.map((v) => [v, v.loaded ? 1 : 0]));
-  const MINIMO_MS = reduce.matches ? 400 : 2900;
+  const MINIMO_MS = reduce.matches ? 400 : 3100;
   const inicio = performance.now();
   let real = 0;
-  let cerrado = false;
+  // sin pantalla de carga si vienes de otra página de la web o con el botón de atrás (lo decide el script del <head>)
+  const sinCarga = document.documentElement.classList.contains('sin-carga');
+  let cerrado = sinCarga;
 
-  document.documentElement.classList.add('cargando');
+  if (sinCarga) cargador.setAttribute('aria-hidden', 'true');
+  else document.documentElement.classList.add('cargando');
 
   function cerrar() {
     if (cerrado) return;
@@ -48,9 +52,9 @@
     if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true });
   }
 
-  // si la página vuelve de la caché del navegador (botón "atrás"), se recarga entera: así la carga de
-  // ladrillos y el montaje del muñeco empiezan siempre desde cero
-  window.addEventListener('pageshow', (e) => { if (e.persisted) { volverArriba(); location.reload(); } });
+  // si la página vuelve de la caché del navegador (botón "atrás"), empieza arriba del todo
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { volverArriba(); if (window.ScrollTrigger) window.ScrollTrigger.refresh(); } });
+  if (sinCarga) window.addEventListener('load', () => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); });
 
   function esperar() {
     if (cerrado) return;
