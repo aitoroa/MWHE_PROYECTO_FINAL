@@ -64,6 +64,21 @@
 
     });
 
+    /* Introducción */
+    const intro = (final, distancia) => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.fx-intro', start: `top top+=${HEADER}`, end: final,
+          pin: true, scrub: true, invalidateOnRefresh: true
+        }
+      });
+      tl.fromTo('.fx-intro__text', { opacity: .3, scale: .96 }, { opacity: 1, scale: 1, duration: .35, ease: 'none' }, 0)
+        .to('.sc--l', { x: () => -window.innerWidth * distancia, opacity: 0, rotate: -4, stagger: .04, duration: 1, ease: 'power1.in' }, .15)
+        .to('.sc--r', { x: () =>  window.innerWidth * distancia, opacity: 0, rotate:  4, stagger: .04, duration: 1, ease: 'power1.in' }, .15);
+    };
+    mm.add('(min-width: 48rem) and (prefers-reduced-motion: no-preference)', () => intro('+=130%', .62));
+    mm.add('(max-width: 47.99rem) and (prefers-reduced-motion: no-preference)', () => intro('+=70%', .75));
+
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 })();
