@@ -16,8 +16,7 @@
   <meta name="twitter:description" content="Monta a Emmet pieza a pieza con el scroll, recorre la historia de los logotipos de LEGO desde 1934 y descubre sus universos y su fábrica. Proyecto académico de la UDIT.">
   <link rel="icon" type="image/webp" href="media/fotos/favicon.webp">
 
-  <!-- La animación de carga solo sale al entrar a la web (o al recargar). Si vienes de otra página de la web
-       (por ejemplo, pulsando "Inicio") o con el botón de atrás, no se muestra. Va antes del CSS para que no parpadee. -->
+  <!-- Pantalla de carga: solo se muestra al entrar o recargar -->
   <script>
     (function () {
       var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
@@ -105,7 +104,7 @@
 
   <main id="contenido" class="pt-16" tabindex="-1">
 
-    <!-- MONTAJE: sección fijada (pin + scrub) con el muñeco en 3 piezas -->
+    <!-- Montaje del muñeco -->
     <section id="montaje" class="montaje" aria-labelledby="titulo-inicio">
       <div class="montaje__escena">
         <div class="montaje__visor">
@@ -127,7 +126,7 @@
       </div>
     </section>
 
-    <!-- HISTORIA: línea de tiempo vertical; cada época es un ladrillo que cae al llegar a pantalla -->
+    <!-- Historia -->
     <section id="historia" class="historia" aria-labelledby="titulo-historia">
       <div class="historia__marco">
         <header class="historia__cab">
@@ -237,7 +236,7 @@
       </div>
     </section>
 
-    <!-- CIFRAS: contadores con toggleActions -->
+    <!-- Cifras -->
     <section id="cifras" class="cifras" aria-labelledby="titulo-cifras">
       <div class="contenedor">
         <p class="etiqueta">LEGO en cifras</p>
@@ -256,7 +255,7 @@
       </div>
     </section>
 
-    <!-- SIGUE EXPLORANDO: tarjetas con el mismo estilo que las de Universos -->
+    <!-- Sigue explorando -->
     <section id="explorar" class="explorar" aria-labelledby="titulo-explorar">
       <div class="contenedor">
         <p class="etiqueta etiqueta--negra">Explora la marca</p>

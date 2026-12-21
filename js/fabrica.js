@@ -1,3 +1,4 @@
+// La fábrica: Lenis, AOS, hero, introducción, proceso (carrusel) y separador con GSAP + ScrollTrigger.
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';

@@ -1,18 +1,8 @@
-/* ===========================================================================
-   HOME · scroll storytelling
-   - Pantalla de carga: ladrillos en fila en el suelo que se montan uno encima de otro formando el logo (≈ 3 s);
-     solo sale al entrar a la web o al recargar, no al pulsar "Inicio"
-   - Lenis (scroll suave) sincronizado con ScrollTrigger
-   - Montaje: sección fijada (pin + scrub) · caen piernas, torso y cabeza; luego el muñeco se gira arrastrando
-   - Historia: línea de tiempo vertical · cada época es un ladrillo que cae al llegar a pantalla
-   - Cifras: contadores con toggleActions
-   Con "movimiento reducido" no se anima nada: la página se ve en su estado final.
-   =========================================================================== */
+/* Home: pantalla de carga, montaje 3D del muñeco, historia, cifras y tarjetas (GSAP + ScrollTrigger + Lenis). Con movimiento reducido no se anima nada. */
 (() => {
   'use strict';
 
-  // Al recargar, el navegador intenta devolver el scroll donde estaba. Aquí queremos empezar siempre
-  // arriba del todo, con el muñeco al principio de su animación.
+  // Scroll: empezar siempre arriba
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   window.scrollTo(0, 0);
@@ -21,28 +11,23 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  /* ------------------------------------------------------------------ carga */
-  // La animación de los ladrillos es solo CSS (dura ≈ 3 s). Aquí solo decidimos cuándo cerrar la
-  // pantalla: cuando la animación ha terminado Y los modelos 3D ya se han descargado.
+  /* Pantalla de carga */
   const cargador = $('#cargador');
   const visores = $$('model-viewer');
   const progreso = new Map(visores.map((v) => [v, v.loaded ? 1 : 0]));
   const MINIMO_MS = reduce.matches ? 400 : 3900;
   const inicio = performance.now();
   let real = 0;
-  // sin pantalla de carga si vienes de otra página de la web o con el botón de atrás (lo decide el script del <head>)
   const sinCarga = document.documentElement.classList.contains('sin-carga');
   let cerrado = sinCarga;
 
   if (sinCarga) cargador.setAttribute('aria-hidden', 'true');
   else document.documentElement.classList.add('cargando');
 
-  // El logo se compone de ladrillos: con un tamaño múltiplo de 30 píxeles de pantalla, todas las juntas caen en píxeles enteros
-  // y no se ve ninguna línea fina entre los trozos. Al acabar, se quitan las animaciones y queda el logo unido.
   const escena = $('.cargador__escena');
   if (escena) {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    const dpr = window.devicePixelRatio || 1;   // en pantallas con zoom o escalado (125 %, 150 %...) también tiene que caer en píxeles enteros
+    const dpr = window.devicePixelRatio || 1;
     const px = Math.max(150, Math.floor(Math.min(window.innerWidth * 0.42, 22 * rem) * dpr / 30) * 30) / dpr;
     escena.style.setProperty('--tile', px + 'px');
   }
@@ -63,7 +48,6 @@
     if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true });
   }
 
-  // si la página vuelve de la caché del navegador (botón "atrás"), empieza arriba del todo
   window.addEventListener('pageshow', (e) => { if (e.persisted) { volverArriba(); if (window.ScrollTrigger) window.ScrollTrigger.refresh(); } });
   if (sinCarga) window.addEventListener('load', () => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); });
 
@@ -84,11 +68,9 @@
   });
   actualizar();
   requestAnimationFrame(esperar);
-  setTimeout(cerrar, 15000); // seguridad: si algo falla, no dejamos al usuario bloqueado
+  setTimeout(cerrar, 15000);
 
-  /* ------------------------------------------------- control libre del muñeco */
-  // Una vez montado, el muñeco se arrastra para girarlo en cualquier dirección. Sin zoom ni desplazamiento
-  // (atributos disable-zoom / disable-pan y radio fijo), así que la rueda del ratón sigue haciendo scroll.
+  /* Control libre del muñeco (arrastrar para girarlo) */
   const reset = $('#reset-vista');
   if (reset) {
     reset.addEventListener('click', () => {
@@ -98,13 +80,13 @@
     });
   }
 
-  /* ------------- la línea del tiempo va del primer al último círculo rojo (no de borde a borde de la lista) */
+  /* Línea de tiempo: posición de la línea */
   const pistaTiempo = $('.historia__pista');
   function ajustarLinea() {
     const epocas = $$('.epoca', pistaTiempo);
     if (!epocas.length) return;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    const centro = (e) => e.offsetTop + 4 + 2.2 * rem;      // borde de 4 px + posición del círculo dentro del ladrillo
+    const centro = (e) => e.offsetTop + 4 + 2.2 * rem;
     pistaTiempo.style.setProperty('--linea-top', centro(epocas[0]) + 'px');
     pistaTiempo.style.setProperty('--linea-bottom', (pistaTiempo.offsetHeight - centro(epocas[epocas.length - 1])) + 'px');
   }
@@ -115,15 +97,14 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarLinea);
   }
 
-  /* ------------------------------------------------------- librerías de scroll */
-  if (!window.gsap || !window.ScrollTrigger) return; // sin librerías: queda el estado final del CSS
+  /* Librerías de scroll: Lenis + ScrollTrigger */
+  if (!window.gsap || !window.ScrollTrigger) return;
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
 
-  // Lenis sincronizado con ScrollTrigger (solo si no se pide movimiento reducido)
   if (!reduce.matches && window.Lenis) {
     const lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
-    window.lenis = lenis; // nav.js lo usa para los enlaces internos
+    window.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -131,7 +112,7 @@
 
   const mm = gsap.matchMedia();
 
-  /* ---------------------------------------------------------- con animaciones */
+  /* Animaciones */
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     document.documentElement.classList.add('js-montaje');
     montaje();
@@ -141,12 +122,12 @@
     return () => document.documentElement.classList.remove('js-montaje');
   });
 
-  /* ------------------------------------------------------- movimiento reducido */
+  /* Movimiento reducido */
   mm.add('(prefers-reduced-motion: reduce)', () => {
     cifras(false);
   });
 
-  /* ================================================================== montaje */
+  /* Montaje del muñeco (pin + scrub) */
   function montaje() {
     const completo = $('.mv--completo');
     const piernas = $('.mv--piernas');
@@ -155,7 +136,6 @@
     const partes = [piernas, torso, cabeza];
     const texto = $('.montaje__texto');
     const aviso = $('.montaje__aviso');
-    // cada letra de "LEGO" cae como un ladrillo y rebota (como en el título de Universos)
     const h1 = $('.montaje__h1');
     const palabra = h1.textContent.trim();
     h1.setAttribute('aria-label', palabra);
@@ -166,7 +146,6 @@
     }));
     const letras = $$('.letra', h1);
 
-    // estado inicial: las piezas arriba, fuera de pantalla; el muñeco completo oculto
     gsap.set(completo, { autoAlpha: 0 });
     gsap.set(partes, { autoAlpha: 1, yPercent: -118 });
     gsap.set(texto, { autoAlpha: 0, y: 40 });
@@ -175,7 +154,7 @@
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: '#montaje',
-        start: 'top top+=64',                       // justo bajo la cabecera fija (4rem)
+        start: 'top top+=64',
         end: () => `+=${Math.round(window.innerHeight * 3.8)}`,
         pin: true,
         scrub: 0.3,
@@ -184,7 +163,6 @@
       },
     });
 
-    // cada pieza cae, rebota un poco al chocar y se aplasta un instante
     const caida = (el, t) => {
       tl.to(el, { yPercent: 0, duration: 2, ease: 'power2.in' }, t)
         .to(el, { scaleY: 0.965, transformOrigin: '50% 100%', duration: 0.14, ease: 'power1.out' }, t + 2)
@@ -193,32 +171,28 @@
     caida(piernas, 0.4);
     caida(torso, 3.2);
     caida(cabeza, 6.0);
-    tl.to(aviso, { autoAlpha: 0, duration: 0.3 }, 0.05);   // el aviso desaparece nada más empezar a bajar
+    tl.to(aviso, { autoAlpha: 0, duration: 0.3 }, 0.05);
 
-    // montado: cambiamos a un único modelo (misma geometría) que ya se puede girar arrastrando
     tl.to(completo, { autoAlpha: 1, duration: 0.01 }, 8.9)
       .to(partes, { autoAlpha: 0, duration: 0.01 }, 8.9)
       .set(completo, { pointerEvents: 'auto' }, 8.9);
 
-    // aparece "LEGO · Pieza a pieza, una historia de juego"
     tl.to(texto, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 9.4)
       .from(letras, { y: -320, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'bounce.out' }, 9.4)
-      .to({}, { duration: 1.2 }); // pequeña pausa final antes de soltar la sección
+      .to({}, { duration: 1.2 });
   }
 
-  /* ======================================== historia: ladrillos que caen en la línea del tiempo */
+  /* Historia: ladrillos de la línea del tiempo */
   function historia() {
     const pista = $('.historia__pista');
     const epocas = $$('.epoca');
     if (!pista || !epocas.length) return;
 
-    // la línea del tiempo se va dibujando según se baja
     gsap.fromTo(pista, { '--linea': 0 }, {
       '--linea': 1, ease: 'none',
       scrollTrigger: { trigger: pista, start: 'top 75%', end: 'bottom 75%', scrub: 0.25 },
     });
 
-    // cada época cae como un ladrillo y rebota al encajar; si subes, se va hacia arriba
     epocas.forEach((el, i) => {
       gsap.from(el, {
         y: -140, rotate: i % 2 === 0 ? -2.5 : 2.5, opacity: 0, duration: 0.9, ease: 'bounce.out',
@@ -227,9 +201,8 @@
     });
   }
 
-  /* ============================== tarjetas: entran al hacer scroll (como en Universos) */
+  /* Tarjetas al hacer scroll */
   function tarjetas() {
-    // las cifras suben por tandas, con un pequeño rebote
     const datos = $$('.dato');
     gsap.set(datos, { y: 60, opacity: 0 });
     ScrollTrigger.batch(datos, {
@@ -237,7 +210,6 @@
       once: true,
       onEnter: (lote) => gsap.to(lote, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'back.out(1.4)' }),
     });
-    // las tarjetas de "Sigue explorando" entran desde los lados, una por cada lado
     $$('.tarjeta-wrap').forEach((el, i) => {
       gsap.from(el, {
         xPercent: i % 2 === 0 ? -30 : 30, opacity: 0, duration: 0.7, ease: 'power3.out',
@@ -246,7 +218,7 @@
     });
   }
 
-  /* ====================================================== cifras (toggleActions) */
+  /* Cifras: contadores */
   function cifras(animar) {
     $$('[data-contador]').forEach((el) => {
       const fin = Number(el.dataset.contador);

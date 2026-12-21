@@ -371,7 +371,6 @@
   .is-pinned .fx-stats dd { font-size: .9rem; }
   .is-pinned .fx-nav { position: relative; z-index: 2; padding-top: .5rem; }
 
-
   @media (max-height: 52rem) {
     .is-pinned .fx-process__title { font-size: clamp(3rem, 5vw, 4.8rem); }
     .is-pinned .fx-step__title { font-size: clamp(1.8rem, 2.6vw, 2.7rem); }
@@ -394,7 +393,6 @@
   }
 }
 
-
 @layer components {
   .fx-intro__small, .fx-step__text, .fx-stats dd, .fx-precision__lead, .fx-end__text p {
     font-family: var(--font-title); font-weight: 400;
@@ -405,7 +403,7 @@
   display: inline-flex; align-items: center; justify-content: center;
   width: 1.9rem; height: 1.9rem; line-height: 1; box-sizing: border-box;
 }
-/* el glifo del tick de Font Awesome queda ~1 px más alto de lo que toca: se compensa para que quede centrado */
+/* Tick centrado en su círculo */
 .fx-checks i.fa-solid::before { display: block; line-height: 1; transform: translate(0, .08em); }
 
 /* Movimiento reducido */

@@ -1,28 +1,26 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LEGO | Universos</title>
-    <link rel="icon" type="image/webp" href="media/fotos/favicon.webp" />
+    <link rel="icon" type="image/webp" href="media/fotos/favicon.webp">
 
-    <!-- Si hay JavaScript, se activan las animaciones (sin JS, la página se ve normal) -->
+    <!-- Animaciones solo si hay JavaScript -->
     <script>
       document.documentElement.classList.add("js");
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap"
-      rel="stylesheet"
-    />
+      rel="stylesheet">
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
       crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+      referrerpolicy="no-referrer">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme static {
@@ -49,10 +47,9 @@
     <!-- CSS de Lenis -->
     <link
       rel="stylesheet"
-      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
-    />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/universos.css" />
+      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/universos.css">
   </head>
   <body id="top">
     <header
@@ -68,8 +65,7 @@
             alt=""
             width="40"
             height="40"
-            class="h-10 w-10 rounded-sm"
-          />
+            class="h-10 w-10 rounded-sm">
         </a>
 
         <button
@@ -100,7 +96,7 @@
     </header>
 
     <main class="bg-lego-white pt-16 font-body text-lego-black">
-      <!-- ========== 1 · HERO ========== -->
+      <!-- Hero -->
       <section
         class="hero studs relative overflow-hidden"
         aria-labelledby="hero-titulo"
@@ -142,7 +138,7 @@
           <div>
             <p class="hero-texto text-lg">
               Galaxias lejanas, superdeportivos, monumentos y castillos de
-              magia.<br />
+              magia.<br>
               Todos empiezan igual: con un ladrillo.
             </p>
             <a
@@ -175,7 +171,7 @@
               exposure="1.1"
               shadow-intensity="0"
             >
-              <!-- Pantalla de carga propia -->
+              <!-- Pantalla de carga -->
               <div
                 class="carga absolute inset-0 grid place-content-center justify-items-center gap-3"
                 slot="progress-bar"
@@ -198,7 +194,7 @@
         </p>
       </section>
 
-      <!-- ========== 2 · FRASE ========== -->
+      <!-- Frase -->
       <section
         class="frase flex min-h-svh items-center bg-lego-black px-4 pb-8 pt-24 text-lego-white md:px-8"
         aria-label="Introducción"
@@ -211,14 +207,14 @@
         </p>
       </section>
 
-      <!-- ========== 3 · UNIVERSOS ========== -->
+      <!-- Universos -->
       <section
         id="universos"
         class="universos overflow-x-clip"
         aria-labelledby="universos-titulo"
       >
         <h2 id="universos-titulo" class="sr-only">Los universos</h2>
-        <!-- 01 · Star Wars -->
+        <!-- Star Wars -->
         <article class="mundo" data-mundo="star-wars">
           <h3>
             <button
@@ -259,8 +255,7 @@
                   width="599"
                   height="640"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -345,8 +340,7 @@
                   alt="Set de LEGO Star Wars"
                   width="1600"
                   height="1000"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -361,7 +355,7 @@
             </button>
           </div>
         </article>
-        <!-- 02 · City -->
+        <!-- City -->
         <article class="mundo" data-mundo="city">
           <h3>
             <button
@@ -403,8 +397,7 @@
                   width="248"
                   height="269"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -490,8 +483,7 @@
                   alt="Set de LEGO City"
                   width="1600"
                   height="1000"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -506,7 +498,7 @@
             </button>
           </div>
         </article>
-        <!-- 03 · Technic -->
+        <!-- Technic -->
         <article class="mundo" data-mundo="technic">
           <h3>
             <button
@@ -549,8 +541,7 @@
                   width="447"
                   height="456"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -637,8 +628,7 @@
                   alt="Set de LEGO Technic"
                   width="1600"
                   height="1000"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -653,7 +643,7 @@
             </button>
           </div>
         </article>
-        <!-- 04 · Harry Potter -->
+        <!-- Harry Potter -->
         <article class="mundo" data-mundo="harry-potter">
           <h3>
             <button
@@ -697,8 +687,7 @@
                   width="616"
                   height="640"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -785,8 +774,7 @@
                   alt="Set de LEGO Harry Potter"
                   width="700"
                   height="438"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -801,7 +789,7 @@
             </button>
           </div>
         </article>
-        <!-- 05 · Icons -->
+        <!-- Icons -->
         <article class="mundo" data-mundo="icons">
           <h3>
             <button
@@ -846,8 +834,7 @@
                   width="459"
                   height="485"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -927,8 +914,7 @@
                   alt="Set de LEGO Icons"
                   width="1600"
                   height="1000"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -943,7 +929,7 @@
             </button>
           </div>
         </article>
-        <!-- 06 · NINJAGO -->
+        <!-- NINJAGO -->
         <article class="mundo" data-mundo="ninjago">
           <h3>
             <button
@@ -989,8 +975,7 @@
                   width="673"
                   height="634"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -1076,8 +1061,7 @@
                   alt="Set de LEGO NINJAGO"
                   width="1600"
                   height="1000"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1092,7 +1076,7 @@
             </button>
           </div>
         </article>
-        <!-- 07 · Marvel Super Heroes -->
+        <!-- Marvel Super Heroes -->
         <article class="mundo" data-mundo="marvel">
           <h3>
             <button
@@ -1139,8 +1123,7 @@
                   width="412"
                   height="480"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -1221,8 +1204,7 @@
                   alt="Set de LEGO Marvel Super Heroes"
                   width="1440"
                   height="900"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1237,7 +1219,7 @@
             </button>
           </div>
         </article>
-        <!-- 08 · Speed Champions -->
+        <!-- Speed Champions -->
         <article class="mundo" data-mundo="speed-champions">
           <h3>
             <button
@@ -1285,8 +1267,7 @@
                   width="347"
                   height="376"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -1370,8 +1351,7 @@
                   alt="Set de LEGO Speed Champions"
                   width="800"
                   height="500"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1386,7 +1366,7 @@
             </button>
           </div>
         </article>
-        <!-- 09 · Architecture -->
+        <!-- Architecture -->
         <article class="mundo" data-mundo="architecture">
           <h3>
             <button
@@ -1435,8 +1415,7 @@
                   width="613"
                   height="640"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -1523,8 +1502,7 @@
                   alt="Set de LEGO Architecture"
                   width="700"
                   height="438"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1539,7 +1517,7 @@
             </button>
           </div>
         </article>
-        <!-- 10 · Ideas -->
+        <!-- Ideas -->
         <article class="mundo" data-mundo="ideas">
           <h3>
             <button
@@ -1589,8 +1567,7 @@
                   width="221"
                   height="238"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -1676,8 +1653,7 @@
                   alt="Set de LEGO Ideas"
                   width="1600"
                   height="1000"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1692,7 +1668,7 @@
             </button>
           </div>
         </article>
-        <!-- 11 · Art -->
+        <!-- Art -->
         <article class="mundo" data-mundo="art">
           <h3>
             <button
@@ -1743,8 +1719,7 @@
                   width="344"
                   height="380"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -1830,8 +1805,7 @@
                   alt="Set de LEGO Art"
                   width="1024"
                   height="640"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1846,7 +1820,7 @@
             </button>
           </div>
         </article>
-        <!-- 12 · Minifigures -->
+        <!-- Minifigures -->
         <article class="mundo" data-mundo="minifigures">
           <h3>
             <button
@@ -1898,8 +1872,7 @@
                   width="463"
                   height="485"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -1980,8 +1953,7 @@
                   alt="Set de LEGO Minifigures"
                   width="1500"
                   height="938"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1996,7 +1968,7 @@
             </button>
           </div>
         </article>
-        <!-- 13 · Space -->
+        <!-- Space -->
         <article class="mundo" data-mundo="space">
           <h3>
             <button
@@ -2049,8 +2021,7 @@
                   width="351"
                   height="389"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -2134,8 +2105,7 @@
                   alt="Set de LEGO Space"
                   width="1120"
                   height="700"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -2150,7 +2120,7 @@
             </button>
           </div>
         </article>
-        <!-- 14 · Castle -->
+        <!-- Castle -->
         <article class="mundo" data-mundo="castle">
           <h3>
             <button
@@ -2204,8 +2174,7 @@
                   width="410"
                   height="482"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -2291,8 +2260,7 @@
                   alt="Set de LEGO Castle"
                   width="1600"
                   height="1000"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -2307,7 +2275,7 @@
             </button>
           </div>
         </article>
-        <!-- 15 · Pirates -->
+        <!-- Pirates -->
         <article class="mundo" data-mundo="pirates">
           <h3>
             <button
@@ -2362,8 +2330,7 @@
                   width="391"
                   height="491"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
-                />
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
               </span>
             </button>
           </h3>
@@ -2449,8 +2416,7 @@
                   alt="Set de LEGO Pirates"
                   width="800"
                   height="500"
-                  loading="lazy"
-                />
+                  loading="lazy">
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -2467,7 +2433,7 @@
         </article>
       </section>
 
-      <!-- ========== 4 · CATÁLOGO ========== -->
+      <!-- Catálogo -->
       <section
         id="catalogo"
         class="studs px-4 py-24 md:px-8"
@@ -2479,7 +2445,7 @@
           </h2>
 
           <div class="rejilla mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <!-- Star Wars · Halcón Milenario -->
+            <!-- Halcón Milenario (Star Wars) -->
             <article
               class="tarjeta group sombra-pieza sombra-pieza-hover overflow-hidden rounded-2xl border-4 border-lego-black bg-lego-white transition-[translate,box-shadow] hover:-translate-y-1 focus-within:-translate-y-1 flex flex-col"
               data-ref="75192"
@@ -2495,8 +2461,7 @@
                   width="1800"
                   height="1518"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
-                />
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2520,7 +2485,7 @@
                 </button>
               </div>
             </article>
-            <!-- Star Wars · Estrella de la Muerte -->
+            <!-- Estrella de la Muerte (Star Wars) -->
             <article
               class="tarjeta group sombra-pieza sombra-pieza-hover overflow-hidden rounded-2xl border-4 border-lego-black bg-lego-white transition-[translate,box-shadow] hover:-translate-y-1 focus-within:-translate-y-1 flex flex-col"
               data-ref="75419"
@@ -2536,8 +2501,7 @@
                   width="1789"
                   height="1800"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
-                />
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2561,7 +2525,7 @@
                 </button>
               </div>
             </article>
-            <!-- Technic · Ferrari Daytona SP3 -->
+            <!-- Ferrari Daytona SP3 (Technic) -->
             <article
               class="tarjeta group sombra-pieza sombra-pieza-hover overflow-hidden rounded-2xl border-4 border-lego-black bg-lego-white transition-[translate,box-shadow] hover:-translate-y-1 focus-within:-translate-y-1 flex flex-col"
               data-ref="42143"
@@ -2577,8 +2541,7 @@
                   width="1800"
                   height="661"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
-                />
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2602,7 +2565,7 @@
                 </button>
               </div>
             </article>
-            <!-- Technic · Megacar Koenigsegg Sadair's Spear -->
+            <!-- Megacar Koenigsegg Sadair's Spear (Technic) -->
             <article
               class="tarjeta group sombra-pieza sombra-pieza-hover overflow-hidden rounded-2xl border-4 border-lego-black bg-lego-white transition-[translate,box-shadow] hover:-translate-y-1 focus-within:-translate-y-1 flex flex-col"
               data-ref="42232"
@@ -2618,8 +2581,7 @@
                   width="1800"
                   height="1248"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
-                />
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2643,7 +2605,7 @@
                 </button>
               </div>
             </article>
-            <!-- Architecture · Sagrada Familia -->
+            <!-- Sagrada Familia (Architecture) -->
             <article
               class="tarjeta group sombra-pieza sombra-pieza-hover overflow-hidden rounded-2xl border-4 border-lego-black bg-lego-white transition-[translate,box-shadow] hover:-translate-y-1 focus-within:-translate-y-1 flex flex-col"
               data-ref="21065"
@@ -2659,8 +2621,7 @@
                   width="1583"
                   height="1800"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
-                />
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2684,7 +2645,7 @@
                 </button>
               </div>
             </article>
-            <!-- Art · LOVE -->
+            <!-- LOVE (Art) -->
             <article
               class="tarjeta group sombra-pieza sombra-pieza-hover overflow-hidden rounded-2xl border-4 border-lego-black bg-lego-white transition-[translate,box-shadow] hover:-translate-y-1 focus-within:-translate-y-1 flex flex-col"
               data-ref="31214"
@@ -2700,8 +2661,7 @@
                   width="1680"
                   height="1800"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
-                />
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2725,7 +2685,7 @@
                 </button>
               </div>
             </article>
-            <!-- Harry Potter · Castillo de Hogwarts -->
+            <!-- Castillo de Hogwarts (Harry Potter) -->
             <article
               class="tarjeta group sombra-pieza sombra-pieza-hover overflow-hidden rounded-2xl border-4 border-lego-black bg-lego-white transition-[translate,box-shadow] hover:-translate-y-1 focus-within:-translate-y-1 flex flex-col"
               data-ref="71043"
@@ -2741,8 +2701,7 @@
                   width="1800"
                   height="1350"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
-                />
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2766,7 +2725,7 @@
                 </button>
               </div>
             </article>
-            <!-- Marvel · Torre de los Vengadores -->
+            <!-- Torre de los Vengadores (Marvel) -->
             <article
               class="tarjeta group sombra-pieza sombra-pieza-hover overflow-hidden rounded-2xl border-4 border-lego-black bg-lego-white transition-[translate,box-shadow] hover:-translate-y-1 focus-within:-translate-y-1 flex flex-col"
               data-ref="76269"
@@ -2782,8 +2741,7 @@
                   width="1224"
                   height="1800"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
-                />
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2812,7 +2770,7 @@
       </section>
     </main>
 
-    <!-- ========== 5 · MODAL DEL PRODUCTO ========== -->
+    <!-- Modal del producto -->
     <div
       id="modal"
       class="fixed inset-0 z-[60] flex items-center justify-center p-4 font-body text-lego-black aria-hidden:hidden"
@@ -2881,8 +2839,7 @@
                 alt=""
                 width="56"
                 height="56"
-                class="h-14 w-14 rounded-sm"
-              />
+                class="h-14 w-14 rounded-sm">
             </a>
             <p class="mt-2 text-sm">Descubre la marca pieza a pieza.</p>
             <ul class="mt-4 flex flex-wrap gap-2" aria-label="Redes sociales">
@@ -3103,7 +3060,7 @@
       </div>
     </footer>
 
-    <!-- GSAP, su plugin ScrollTrigger y Lenis -->
+    <!-- Librerías: GSAP, ScrollTrigger y Lenis -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>

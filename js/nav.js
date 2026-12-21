@@ -1,5 +1,6 @@
+// Navbar: menú móvil, enlaces internos y mosaico de fichas de los enlaces.
 (() => {
-  /* ---------- Menú móvil ---------- */
+  /* Menú móvil (hamburguesa) */
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('nav-menu');
   const desktop = window.matchMedia('(min-width: 48rem)');
@@ -16,7 +17,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
   desktop.addEventListener('change', () => setOpen(false));
 
-  /* ---------- Enlaces internos (#) con Lenis ---------- */
+  /* Enlaces internos con scroll suave (Lenis) */
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
@@ -25,13 +26,12 @@
     e.preventDefault();
     if (window.lenis) window.lenis.scrollTo(target, { offset: -64 });
     else (target === 0 ? window.scrollTo(0, 0) : target.scrollIntoView());
-    // el foco del teclado sigue al destino (así "Saltar al contenido" deja el foco en el contenido)
     if (target !== 0) target.focus({ preventScroll: true });
   });
 
-  /* ---------- Mosaico de fichas tipo Tetris ---------- */
+  /* Mosaico de fichas de los enlaces */
   const COLORS = ['red', 'blue', 'green', 'yellow', 'orange'];
-  const UNIT = 20; // tamaño aproximado de cada pieza en px
+  const UNIT = 20;
 
   function pick(avoid) {
     const options = COLORS.filter((c) => !avoid.includes(c));
@@ -61,7 +61,6 @@
         brick.style.gridColumn = `${c + 1} / span ${span}`;
         brick.style.gridRow = String(r + 1);
         brick.style.setProperty('--n', span);
-        // las filas de abajo caen primero
         brick.style.setProperty('--d', `${(rows - 1 - r) * 90 + Math.random() * 140}ms`);
         mosaic.appendChild(brick);
         for (let k = 0; k < span; k++) current[c + k] = color;
@@ -73,7 +72,6 @@
     return mosaic;
   }
 
-  /* Al hacer clic: las fichas explotan hacia fuera */
   function explode(link) {
     const mosaic = link.querySelector('.mosaic') || buildMosaic(link);
     const lr = link.getBoundingClientRect();
@@ -102,16 +100,16 @@
 
   document.querySelectorAll('.nav-link').forEach((link) => {
     const on = () => {
-      if (link.dataset.boom) return;                       // ya explotó: no reaparece hasta salir y volver
+      if (link.dataset.boom) return;
       const existing = link.querySelector('.mosaic.is-on');
-      if (existing) return;                                // ya está montado: no lo reconstruyas
+      if (existing) return;
       clearTimeout(link._t);
       link.classList.add('is-lit');
       buildMosaic(link).classList.add('is-on');
     };
 
     const off = () => {
-      if (link.dataset.boom) {                             // salimos tras la explosión: reinicia el estado
+      if (link.dataset.boom) {
         delete link.dataset.boom;
         return;
       }
@@ -134,7 +132,7 @@
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const isCurrent = link.getAttribute('aria-current') === 'page';
 
-      if (reduceMotion.matches) {                          // sin movimiento: comportamiento normal
+      if (reduceMotion.matches) {
         if (isCurrent) { e.preventDefault(); setOpen(false); }
         return;
       }

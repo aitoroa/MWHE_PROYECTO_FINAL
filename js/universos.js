@@ -1,3 +1,4 @@
+// Universos: pantalla de carga del ladrillo 3D, banners, modal del producto y animaciones de scroll.
 const verMarcadores = window.location.search.includes("marcadores");
 
 const reducirMovimiento = window.matchMedia(
@@ -21,11 +22,10 @@ if (reducirMovimiento) {
   animarPagina();
 }
 
-/* ---------- Pantalla de carga del ladrillo 3D ---------- */
+/* Pantalla de carga del ladrillo 3D */
 const modelo = document.querySelector(".modelo");
 const carga = document.querySelector(".carga");
 
-// model-viewer avisa de cuánto lleva cargado (de 0 a 1)
 modelo.addEventListener("progress", function (evento) {
   const porcentaje = Math.round(evento.detail.totalProgress * 100);
   carga.querySelector(".carga-relleno").style.width = porcentaje + "%";
@@ -55,7 +55,7 @@ modelo.addEventListener("error", function () {
     "No se ha podido cargar el modelo";
 });
 
-/* ---------- UNIVERSOS: abrir y cerrar cada banner ---------- */
+/* Universos: abrir y cerrar cada banner */
 const botonesMundo = document.querySelectorAll(".mundo-boton");
 
 function piezasDe(boton) {
@@ -167,7 +167,7 @@ document.querySelectorAll(".mundo-cerrar").forEach(function (cerrar) {
   });
 });
 
-/* ---------- MODAL DEL PRODUCTO ---------- */
+/* Modal del producto */
 const modal = document.querySelector("#modal");
 let botonQueAbrio = null;
 
@@ -176,7 +176,6 @@ function abrirModal(boton) {
   const imagen = tarjeta.querySelector(".tarjeta-imagen");
   const modalImagen = modal.querySelector(".modal-imagen");
 
-  // La cabecera del modal copia el color y la foto del set de la tarjeta
   modalImagen.style.backgroundColor = getComputedStyle(imagen).backgroundColor;
   const foto = imagen.querySelector("img").cloneNode();
   foto.className = "max-h-80 w-full object-contain drop-shadow-xl";
@@ -207,7 +206,6 @@ function abrirModal(boton) {
   }
 }
 
-// El fondo se oscurece y la caja salta hacia arriba, como una pieza al encajar
 function animarModal() {
   const fondo = modal.querySelector("[data-cerrar]:not(button)");
   const caja = modal.querySelector(".modal-caja");
@@ -270,7 +268,7 @@ document.addEventListener("keydown", function (evento) {
 });
 
 function animarPagina() {
-  // Las letras caen como ladrillos
+  // Título: las letras caen como ladrillos
   const tlHero = gsap.timeline({ defaults: { ease: "bounce.out" } });
 
   tlHero
@@ -323,7 +321,7 @@ function animarPagina() {
     },
   );
 
-  // La frase se queda fija y se ilumina palabra a palabra (pin + scrub)
+  // Frase fija que se ilumina palabra a palabra
   const frase = document.querySelector(".frase-texto");
   frase.innerHTML = frase.textContent
     .trim()
@@ -347,7 +345,7 @@ function animarPagina() {
     },
   });
 
-  // Los banners entran desde los lados y sus círculos aparecen uno a uno
+  // Banners y círculos al hacer scroll
   gsap.utils.toArray(".mundo").forEach(function (mundo, i) {
     const tlMundo = gsap.timeline({
       scrollTrigger: {
@@ -377,7 +375,7 @@ function animarPagina() {
       );
   });
 
-  // Animación de las tarjetas del catálogo siguiendo el scroll.
+  // Tarjetas del catálogo al hacer scroll
   gsap.utils.toArray(".tarjeta").forEach(function (tarjeta, i) {
     gsap.fromTo(
       tarjeta,
