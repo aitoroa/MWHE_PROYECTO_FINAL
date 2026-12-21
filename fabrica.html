@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LEGO | La fábrica</title>
+  <meta name="description" content="El viaje de una pieza LEGO: materiales, moldeado, acabados y empaquetado.">
   <link rel="icon" type="image/webp" href="media/fotos/favicon.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme static {
@@ -18,12 +20,21 @@
       --color-lego-blue: #006cb7;
       --color-lego-black: #1b1b1b;
       --color-lego-white: #ffffff;
+      --color-lego-paper: #f6f1e6;
+      --color-lego-sand: #e9e1cd;
+      --color-lego-line: #d9d1bc;
+      --color-lego-gray: #6f6a60;
+      --color-lego-charcoal: #2a2a2a;
 
       --color-brick-red: #ee1c25;
       --color-brick-blue: #0a84e8;
       --color-brick-green: #4fc423;
       --color-brick-yellow: #ffd60a;
       --color-brick-orange: #ff6d00;
+
+      /* Solo en La fábrica */
+      --color-paper: #f4f1ea;
+      --color-cream: #f6ead0;
 
       --font-display: "Bungee", sans-serif;
       --font-title: "Fredoka", sans-serif;
@@ -32,6 +43,7 @@
     }
   </style>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/fabrica.css">
 </head>
 <body id="top">
 
@@ -59,7 +71,7 @@
     <section id="hero" class="fx-hero" aria-labelledby="hero-title">
       <div class="media media--fill" data-label="hero-fabrica.mp4">
         <video class="js-video" autoplay muted loop playsinline preload="metadata" poster="media/fabrica/hero-poster.webp">
-          <source src="media/fabrica/LEGO_fabrica_hero_solo_minifiguras.mp4" type="video/mp4">
+          <source src="media/fabrica/Hero_LEGO_fabrica_minifiguras.mp4" type="video/mp4">
         </video>
       </div>
       <div class="fx-hero__shade"></div>
@@ -67,8 +79,7 @@
       <div class="fx-hero__inner">
         <h1 id="hero-title" class="fx-hero__title">
           <span class="fw-light">Dentro de</span>
-          <br><b>la fábrica</b>
-          <span class="dot">.</span>
+          <br><b>la fábrica</b><span class="dot">.</span>
         </h1>
         <p class="fx-lead fx-hero__lead">
           <b>Descubre el viaje que hay detrás de cada pieza LEGO,</b> desde un pequeño gránulo de plástico hasta convertirse en parte de tus construcciones.
@@ -297,7 +308,6 @@
           <img class="fx-precision__img" src="media/fabrica/precision-ladrillo-info.webp" width="1774" height="887" loading="lazy"
           alt="Ladrillo LEGO rojo de 2×4 con tres detalles señalados: conexión perfecta en los tetones, diseño icónico y tubos interiores en una vista ampliada de la parte de abajo.">
         </figure>
-        </div>
       </div>
   </section>
 
@@ -391,6 +401,11 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="js/nav.js" defer></script>
+  <script src="js/fabrica.js" defer></script>
 </body>
 </html>
