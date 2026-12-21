@@ -3,7 +3,6 @@
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const HEADER = 64;
 
-  /* Imágenes y vídeos */
   document.querySelectorAll('.media img').forEach((img) => {
     const drop = () => img.remove();
     if (img.complete && img.naturalWidth === 0) drop();
@@ -33,7 +32,6 @@
   const scrollToY = (y) => (window.lenis ? window.lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' }));
 
   /* Enlaces del hero */
-
   const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   document.addEventListener('click', (e) => {
     const enlace = e.target.closest('.fx-hero a[href^="#"]');
@@ -45,5 +43,10 @@
     if (window.lenis) window.lenis.scrollTo(destino, { offset: -HEADER, duration: 2.4, easing: suave });
     else window.scrollTo({ top: destino.getBoundingClientRect().top + window.scrollY - HEADER, behavior: 'smooth' });
   }, true);
+
+  /* AOS */
+  if (typeof window.AOS !== 'undefined') {
+    AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic', offset: 80, disable: reduceMotion });
+  }
 
 })();
