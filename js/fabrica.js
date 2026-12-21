@@ -49,4 +49,21 @@
     AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic', offset: 80, disable: reduceMotion });
   }
 
+  /* GSAP */
+  if (hasGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+
+    /* Hero */
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+
+      gsap.to('.fx-hero__inner', {
+        yPercent: -18, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: '.fx-hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+
+    });
+
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+  }
 })();
