@@ -3,7 +3,6 @@
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const HEADER = 64;
 
-  /* Imágenes y vídeos */
   document.querySelectorAll('.media img').forEach((img) => {
     const drop = () => img.remove();
     if (img.complete && img.naturalWidth === 0) drop();
@@ -33,7 +32,6 @@
   const scrollToY = (y) => (window.lenis ? window.lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' }));
 
   /* Enlaces del hero */
-
   const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   document.addEventListener('click', (e) => {
     const enlace = e.target.closest('.fx-hero a[href^="#"]');
@@ -76,7 +74,6 @@
     });
 
     /* Introducción */
-
     const intro = (final, distancia) => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -128,6 +125,22 @@
         steps.forEach((s) => s.classList.add('is-active'));
       };
     });
+
+    /* Separador */
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo('.fx-marquee__line', { xPercent: 0 }, {
+        xPercent: -50, ease: 'none',
+        scrollTrigger: { trigger: '.fx-marquee', start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+      gsap.utils.toArray('.fb').forEach((b) => {
+        const speed = Number(b.dataset.speed) || 1;
+        gsap.fromTo(b, { y: 120 * speed, rotate: `-=${20 * speed}` }, {
+          y: -120 * speed, rotate: `+=${40 * speed}`, ease: 'none',
+          scrollTrigger: { trigger: '.fx-marquee', start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      });
+    });
+
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 })();
