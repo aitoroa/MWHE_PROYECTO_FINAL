@@ -297,6 +297,11 @@
 
   /* ---------- 03 · cifras (mismo estilo de tarjeta que Universos) ---------- */
   .cifras { background: var(--color-lego-white); padding-block: 4.5rem; }
+  /* Los fondos blancos llevan los puntitos de una placa LEGO, igual que Universos y La fábrica */
+  .montaje, .historia, .cifras {
+    background-image: radial-gradient(circle, rgb(0 0 0 / .045) 22%, transparent 24%);
+    background-size: 28px 28px;
+  }
   .cifras__lista { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
   .dato { padding: 1.5rem; }
   .dato__in { display: grid; gap: .5rem; }
