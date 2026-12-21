@@ -188,6 +188,10 @@
   @media (min-width: 64rem) { .montaje__visor { inset: 0; } }
   .mv { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
   .mv--parte { opacity: 0; visibility: hidden; pointer-events: none; }
+  /* model-viewer abre el campo de visi�n para que quepa el modelo a lo ancho: en pantallas estrechas el torso
+     (el m�s ancho) se ve�a m�s peque�o que piernas y cabeza. Con el visor m�s ancho que la pantalla (recortado
+     por .montaje__escena) las tres piezas se encuadran igual y salen a la misma escala. */
+  @media (max-width: 63.99rem) { .mv--parte { inset: 0 -50%; width: 200%; } }
   .mv--completo { cursor: grab; }
   .mv--completo:active { cursor: grabbing; }
 
@@ -371,3 +375,9 @@
       pointer;
   }
 }
+
+/* ---------- Sin desborde lateral ----------
+   Algunas tarjetas entran desde los lados con una animación y, antes de entrar, quedan fuera de pantalla a la derecha.
+   Eso ensanchaba la página y el móvil hacía zoom out (el menú fijo se veía más ancho que el contenido).
+   "clip" recorta ese desborde sin crear un contenedor de scroll, así que no afecta a las secciones fijadas. */
+#contenido { overflow-x: clip; }

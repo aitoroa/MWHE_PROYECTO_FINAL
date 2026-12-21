@@ -178,7 +178,7 @@
         start: 'top top+=64',                       // justo bajo la cabecera fija (4rem)
         end: () => `+=${Math.round(window.innerHeight * 3.8)}`,
         pin: true,
-        scrub: 0.6,
+        scrub: 0.3,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },
@@ -215,7 +215,7 @@
     // la línea del tiempo se va dibujando según se baja
     gsap.fromTo(pista, { '--linea': 0 }, {
       '--linea': 1, ease: 'none',
-      scrollTrigger: { trigger: pista, start: 'top 75%', end: 'bottom 75%', scrub: 0.4 },
+      scrollTrigger: { trigger: pista, start: 'top 75%', end: 'bottom 75%', scrub: 0.25 },
     });
 
     // cada época cae como un ladrillo y rebota al encajar; si subes, se va hacia arriba
