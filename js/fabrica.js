@@ -16,10 +16,10 @@
     document.querySelectorAll('.js-video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
   }
 
-  /* Lenis */
+  /*  Lenis */
   if (!reduceMotion && typeof window.Lenis !== 'undefined') {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    window.lenis = lenis;
+    window.lenis = lenis; 
     if (hasGSAP) {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -31,8 +31,8 @@
   }
   const scrollToY = (y) => (window.lenis ? window.lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' }));
 
-  /* Enlaces del hero */
-  const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  /* Botones Scroll down */
+  const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); 
   document.addEventListener('click', (e) => {
     const enlace = e.target.closest('.fx-hero a[href^="#"]');
     if (!enlace || reduceMotion) return;
@@ -49,7 +49,7 @@
     AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic', offset: 80, disable: reduceMotion });
   }
 
-  /* Estado del proceso */
+  /* Proceso scroll */
   const process = document.querySelector('.fx-process');
   const steps = [...document.querySelectorAll('.fx-step')];
   const current = document.querySelector('.js-current');
@@ -87,8 +87,6 @@
     };
     mm.add('(min-width: 48rem) and (prefers-reduced-motion: no-preference)', () => intro('+=130%', .62));
     mm.add('(max-width: 47.99rem) and (prefers-reduced-motion: no-preference)', () => intro('+=70%', .75));
-
-    /* Carrusel de escritorio */
     mm.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
       const track = document.querySelector('.fx-track');
       const slides = [...document.querySelectorAll('.fx-slide')];
@@ -144,7 +142,7 @@
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 
-  /* Carrusel móvil */
+  /* Carrusel */
   const viewport = document.querySelector('.fx-process__viewport');
   if (viewport) {
     const fotos = [...viewport.querySelectorAll('.fx-slide')];
@@ -178,7 +176,6 @@
     pintar();
   }
 
-  /* Pieza de lego */
   const callouts = document.querySelector('.js-callouts');
   if (callouts) {
     if (reduceMotion) callouts.classList.add('is-in');
