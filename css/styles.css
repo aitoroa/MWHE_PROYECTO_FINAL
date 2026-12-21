@@ -120,8 +120,8 @@
   }
   .lb {
     position: absolute; left: calc(var(--c) * var(--u)); top: calc(var(--r) * var(--u) * 1.2);
-    width: calc(var(--w) * var(--u)); height: calc(var(--u) * 1.2); transform-origin: 50% 100%;
-    background: #d8171b url("../media/fotos/logo-lego.webp") no-repeat;
+    width: calc(var(--w) * var(--u) + 1px); height: calc(var(--u) * 1.2 + 1px); transform-origin: 50% 100%;   /* +1 px: se solapan y no queda ninguna rendija */
+    background: url("../media/fotos/logo-lego.webp") no-repeat;
     background-size: calc(var(--u) * 6) calc(var(--u) * 6);
     background-position: calc(var(--c) * var(--u) * -1) calc(var(--r) * var(--u) * -1.2);
     /* x: viaja de lado mientras crece · y: sube, se coloca encima de su hueco y cae · el aplastón final está dentro de lb-y */
@@ -130,16 +130,20 @@
   }
   .lb--base { --pisa: 0; }              /* la fila del suelo no encaja sobre nada: baja hasta el suelo */
   .lb::before {                       /* los tacos: se quedan siempre; el ladrillo de arriba los pisa, se hunde y los cubre */
-    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.2); height: calc(var(--u) * .22);
+    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.2); height: calc(var(--u) * .2);
     background: repeating-linear-gradient(90deg, transparent 0, transparent calc(var(--u) * .2), #d8171b calc(var(--u) * .2),
                 #d8171b calc(var(--u) * .8), transparent calc(var(--u) * .8), transparent var(--u));
     border-radius: 3px 3px 0 0;
   }
   .lb--cima::before { display: none; }   /* la fila de arriba no lleva tacos: no hay ninguna ficha encima que los use */
-  .lb::after {                        /* volumen del ladrillo (luz arriba, sombra abajo); se queda */
+  .lb::after {                        /* volumen del ladrillo (luz arriba, sombra abajo): marca las juntas mientras se monta... */
     content: ""; position: absolute; inset: 0;
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, .22), inset 0 -3px 0 rgba(0, 0, 0, .22), 0 2px 3px rgba(80, 0, 0, .3);
+    animation: lb-fusion .5s 2.8s ease-in-out both;   /* ...y cuando ya han encajado todos, las juntas se funden: el logo queda unido del todo */
   }
+  /* al terminar de fundirse las juntas, se quitan las animaciones: queda el logo estático, con los trozos en píxeles enteros */
+  .cargador.unido .lb { animation: none; will-change: auto; }
+  .cargador.unido .lb::before, .cargador.unido .lb::after { display: none; }
   /* el logo entero solo se usa si no hay animación (movimiento reducido) */
   .cargador__img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   @media (prefers-reduced-motion: reduce) {
@@ -315,6 +319,7 @@
 }
 
 @layer utilities {
+  @keyframes lb-fusion { to { opacity: 0; } }
   /* x: viaja hacia su columna mientras crece */
   @keyframes lb-x {
     from { translate: calc(var(--dx) * var(--u)) 0; }
