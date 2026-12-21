@@ -65,7 +65,6 @@
 
     /* Hero */
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-
       gsap.to('.fx-hero__inner', {
         yPercent: -18, opacity: 0, ease: 'none',
         scrollTrigger: { trigger: '.fx-hero', start: 'top top', end: 'bottom top', scrub: true }
