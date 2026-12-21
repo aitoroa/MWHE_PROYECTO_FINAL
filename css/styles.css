@@ -7,6 +7,16 @@
 @layer components {
   .brand { display: inline-flex; align-items: center; }
 
+  /* Enlace "Saltar al contenido": invisible hasta que se enfoca con el teclado (Tab) */
+  .salto {
+    position: fixed; left: 1rem; top: -5rem; z-index: 100; padding: .7rem 1.1rem;
+    background: var(--color-lego-yellow); color: var(--color-lego-black); font-weight: 700;
+    border: 3px solid var(--color-lego-black); border-radius: .4rem; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .salto:focus { top: .75rem; }
+  #contenido:focus { outline: none; }
+
   /* Enlaces del menú */
   .nav-link {
     position: relative; isolation: isolate; display: block; padding: .55rem .9rem;
@@ -261,8 +271,8 @@
      Cada uno define su fondo, el color de su texto y el de sus tacos. */
   .epoca:nth-child(5n+1) { --ladrillo: var(--color-lego-red); --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23d01012' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
   .epoca:nth-child(5n+2) { --ladrillo: var(--color-lego-blue); --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23006cb7' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
-  .epoca:nth-child(5n+3) { --ladrillo: #1f8f3a; --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%231f8f3a' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
-  .epoca:nth-child(5n+4) { --ladrillo: var(--color-brick-orange); --tinta: var(--color-lego-black); --anio: #fff; --suave: var(--color-lego-black); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23ff6d00' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
+  .epoca:nth-child(5n+3) { --ladrillo: #17782f; --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%2317782f' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
+  .epoca:nth-child(5n+4) { --ladrillo: var(--color-brick-orange); --tinta: var(--color-lego-black); --anio: var(--color-lego-black); --suave: var(--color-lego-black); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23ff6d00' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
   .epoca:nth-child(5n+5) { --ladrillo: #6b2d8f; --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%236b2d8f' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
   /* el último ladrillo, el de hoy, va en amarillo */
   .epoca.epoca--hoy { --ladrillo: var(--color-lego-yellow); --tinta: var(--color-lego-black); --anio: var(--color-lego-black); --suave: var(--color-lego-black); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23ffd500' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
