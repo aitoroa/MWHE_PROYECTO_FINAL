@@ -1,4 +1,4 @@
-# Proyecto final: web con *scroll storytelling*
+# Proyecto final: web con _scroll storytelling_
 
 **Asignatura:** Maquetación Web con Hojas de Estilo\
 **Grupo:** 4.1

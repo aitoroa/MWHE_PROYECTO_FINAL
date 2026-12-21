@@ -1,368 +1,1131 @@
 @layer base {
-  html { scroll-behavior: auto; }
-  body { font-family: var(--font-body); }
-  :focus-visible { outline: 3px solid var(--color-lego-yellow); outline-offset: 3px; }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    font-family: var(--font-body);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lego-yellow);
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
-  .brand { display: inline-flex; align-items: center; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+  }
 
   /* Enlace "Saltar al contenido" (accesibilidad) */
   .salto {
-    position: fixed; left: 1rem; top: -5rem; z-index: 100; padding: .7rem 1.1rem;
-    background: var(--color-lego-yellow); color: var(--color-lego-black); font-weight: 700;
-    border: 3px solid var(--color-lego-black); border-radius: .4rem; text-decoration: none;
-    transition: top .15s ease;
+    position: fixed;
+    left: 1rem;
+    top: -5rem;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--color-lego-yellow);
+    color: var(--color-lego-black);
+    font-weight: 700;
+    border: 3px solid var(--color-lego-black);
+    border-radius: 0.4rem;
+    text-decoration: none;
+    transition: top 0.15s ease;
   }
-  .salto:focus { top: .75rem; }
-  #contenido:focus { outline: none; }
+  .salto:focus {
+    top: 0.75rem;
+  }
+  #contenido:focus {
+    outline: none;
+  }
 
   /* Enlaces del menú */
   .nav-link {
-    position: relative; isolation: isolate; display: block; padding: .55rem .9rem;
-    font-family: var(--font-title); font-weight: 500; color: var(--color-lego-white);
+    position: relative;
+    isolation: isolate;
+    display: block;
+    padding: 0.55rem 0.9rem;
+    font-family: var(--font-title);
+    font-weight: 500;
+    color: var(--color-lego-white);
   }
 
   /* Menú: mosaico de fichas al pasar el ratón (lo genera nav.js) */
   .nav-link .mosaic {
-    position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: .4rem; pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: 0.4rem;
+    pointer-events: none;
     display: grid;
     grid-template-columns: repeat(var(--cols), 1fr);
     grid-template-rows: repeat(var(--rows), 1fr);
   }
-  .nav-link .mosaic.is-boom { overflow: visible; }
+  .nav-link .mosaic.is-boom {
+    overflow: visible;
+  }
 
   .mosaic .b {
-    --n: 1; opacity: 0;
+    --n: 1;
+    opacity: 0;
     background-color: var(--c);
-    background-image: radial-gradient(circle closest-side, rgba(255,255,255,.3) 0 55%, rgba(0,0,0,.25) 58% 78%, transparent 80%);
+    background-image: radial-gradient(
+      circle closest-side,
+      rgba(255, 255, 255, 0.3) 0 55%,
+      rgba(0, 0, 0, 0.25) 58% 78%,
+      transparent 80%
+    );
     background-size: calc(100% / var(--n)) 100%;
     background-repeat: repeat-x;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), inset 0 -3px 0 rgba(0,0,0,.16), inset 0 2px 0 rgba(255,255,255,.2);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.12),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.16),
+      inset 0 2px 0 rgba(255, 255, 255, 0.2);
   }
-  .b.c-red    { --c: var(--color-brick-red); }
-  .b.c-blue   { --c: var(--color-brick-blue); }
-  .b.c-green  { --c: var(--color-brick-green); }
-  .b.c-yellow { --c: var(--color-brick-yellow); }
-  .b.c-orange { --c: var(--color-brick-orange); }
+  .b.c-red {
+    --c: var(--color-brick-red);
+  }
+  .b.c-blue {
+    --c: var(--color-brick-blue);
+  }
+  .b.c-green {
+    --c: var(--color-brick-green);
+  }
+  .b.c-yellow {
+    --c: var(--color-brick-yellow);
+  }
+  .b.c-orange {
+    --c: var(--color-brick-orange);
+  }
 
-  .mosaic.is-on .b   { animation: brick-fall .45s var(--d, 0ms) both; }
-  .mosaic.is-off .b  { animation: brick-out .25s both; }
-  .mosaic.is-boom .b { animation: brick-explode .65s var(--bd, 0ms) cubic-bezier(.2, .6, .4, 1) both; }
+  .mosaic.is-on .b {
+    animation: brick-fall 0.45s var(--d, 0ms) both;
+  }
+  .mosaic.is-off .b {
+    animation: brick-out 0.25s both;
+  }
+  .mosaic.is-boom .b {
+    animation: brick-explode 0.65s var(--bd, 0ms) cubic-bezier(0.2, 0.6, 0.4, 1)
+      both;
+  }
 
-  .nav-link.is-lit { -webkit-text-stroke: 4px var(--color-lego-black); paint-order: stroke fill; }
+  .nav-link.is-lit {
+    -webkit-text-stroke: 4px var(--color-lego-black);
+    paint-order: stroke fill;
+  }
 
-  .nav-btn { display: grid; gap: 5px; padding: .6rem; border-radius: .5rem; }
-  .nav-btn:hover { background: var(--color-lego-red); }
-  .nav-btn .bar { display: block; width: 24px; height: 3px; background: currentColor; border-radius: 2px;
-                  transition: transform .3s, opacity .3s; }
-  .nav-btn[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-  .nav-btn[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
-  .nav-btn[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .nav-btn {
+    display: grid;
+    gap: 5px;
+    padding: 0.6rem;
+    border-radius: 0.5rem;
+  }
+  .nav-btn:hover {
+    background: var(--color-lego-red);
+  }
+  .nav-btn .bar {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px;
+    transition:
+      transform 0.3s,
+      opacity 0.3s;
+  }
+  .nav-btn[aria-expanded="true"] .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .nav-btn[aria-expanded="true"] .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-btn[aria-expanded="true"] .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
 
-  .nav-menu { visibility: hidden; opacity: 0; transform: translateY(-.5rem);
-              transition: opacity .25s, transform .25s, visibility .25s; }
-  .nav-menu[data-open="true"] { visibility: visible; opacity: 1; transform: none; }
+  .nav-menu {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity 0.25s,
+      transform 0.25s,
+      visibility 0.25s;
+  }
+  .nav-menu[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
   @media (min-width: 48rem) {
-    .nav-menu { visibility: visible; opacity: 1; transform: none; }
+    .nav-menu {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
   }
 
-  .foot-link { text-decoration: none; transition: color .2s; }
-  .foot-link:hover, .foot-link:focus-visible { color: var(--color-lego-yellow); }
+  .foot-link {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .foot-link:hover,
+  .foot-link:focus-visible {
+    color: var(--color-lego-yellow);
+  }
 
-  .social { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem;
-            border-radius: 9999px; background: var(--color-lego-white); color: var(--color-lego-red);
-            font-size: 1.1rem; transition: background-color .2s, color .2s, transform .2s; }
-  .social:hover, .social:focus-visible { background: var(--color-lego-yellow); color: var(--color-lego-black); transform: translateY(-3px); }
+  .social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background: var(--color-lego-white);
+    color: var(--color-lego-red);
+    font-size: 1.1rem;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
+  .social:hover,
+  .social:focus-visible {
+    background: var(--color-lego-yellow);
+    color: var(--color-lego-black);
+    transform: translateY(-3px);
+  }
 }
 
 @layer utilities {
   @keyframes brick-fall {
-    0%   { opacity: 0; transform: translateY(-48px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-    15%  { opacity: 1; }
-    72%  { opacity: 1; transform: translateY(0); animation-timing-function: ease-out; }
-    84%  { transform: scale(1.05, .88); }
-    100% { opacity: 1; transform: none; }
+    0% {
+      opacity: 0;
+      transform: translateY(-48px);
+      animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6);
+    }
+    15% {
+      opacity: 1;
+    }
+    72% {
+      opacity: 1;
+      transform: translateY(0);
+      animation-timing-function: ease-out;
+    }
+    84% {
+      transform: scale(1.05, 0.88);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
   }
   @keyframes brick-out {
-    from { opacity: 1; transform: none; }
-    to   { opacity: 0; transform: translateY(8px); }
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
   @keyframes brick-explode {
-    0%   { opacity: 1; transform: none; }
-    40%  { opacity: 1; transform: translate(calc(var(--dx) * .6), calc(var(--dy) * .6 - 24px)) rotate(calc(var(--rot) * .5)); }
-    100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(var(--rot)) scale(.5); }
+    0% {
+      opacity: 1;
+      transform: none;
+    }
+    40% {
+      opacity: 1;
+      transform: translate(calc(var(--dx) * 0.6), calc(var(--dy) * 0.6 - 24px))
+        rotate(calc(var(--rot) * 0.5));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(var(--rot))
+        scale(0.5);
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .mosaic.is-on .b { opacity: 1; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mosaic.is-on .b {
+    opacity: 1;
+  }
 }
 
 /* HOME: montaje del muñeco, historia, cifras y exploración (sin JavaScript o con movimiento reducido se ve el estado final) */
 @layer base {
-  html.cargando { overflow: hidden; }
-  body { background: var(--color-lego-white); color: var(--color-lego-black); }
+  html.cargando {
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-lego-white);
+    color: var(--color-lego-black);
+  }
 }
 
 @layer components {
   /* Pantalla de carga: el logo se monta con ladrillos */
   .cargador {
-    position: fixed; inset: 0; z-index: 100; display: grid; place-content: center;
-    background: var(--color-lego-yellow); color: var(--color-lego-black);
-    transition: opacity .5s ease, visibility .5s ease;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-content: center;
+    background: var(--color-lego-yellow);
+    color: var(--color-lego-black);
+    transition:
+      opacity 0.5s ease,
+      visibility 0.5s ease;
   }
-  .cargador.is-hidden { opacity: 0; visibility: hidden; }
-  html.sin-carga .cargador { display: none; }
-  .cargador__escena { --tile: min(42vw, 22rem); --u: calc(var(--tile) / 6); position: relative; width: var(--tile); height: var(--tile); }
+  .cargador.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+  html.sin-carga .cargador {
+    display: none;
+  }
+  .cargador__escena {
+    --tile: min(42vw, 22rem);
+    --u: calc(var(--tile) / 6);
+    position: relative;
+    width: var(--tile);
+    height: var(--tile);
+  }
   .cargador__suelo {
-    position: absolute; left: -62%; right: -62%; bottom: -.9rem; height: 1.4rem; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(110, 80, 0, .4), transparent);
+    position: absolute;
+    left: -62%;
+    right: -62%;
+    bottom: -0.9rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(110, 80, 0, 0.4),
+      transparent
+    );
   }
   .lb {
-    position: absolute; left: calc(var(--c) * var(--u)); top: calc(var(--r) * var(--u) * 1.2);
-    width: calc(var(--w) * var(--u) + 1px); height: calc(var(--u) * 1.2 + 1px); transform-origin: 50% 100%;
-    background: url("../media/fotos/logo-lego.webp") no-repeat;
+    position: absolute;
+    left: calc(var(--c) * var(--u));
+    top: calc(var(--r) * var(--u) * 1.2);
+    width: calc(var(--w) * var(--u) + 1px);
+    height: calc(var(--u) * 1.2 + 1px);
+    transform-origin: 50% 100%;
+    background: url("../media/home/logo-lego.webp") no-repeat;
     background-size: calc(var(--u) * 6) calc(var(--u) * 6);
-    background-position: calc(var(--c) * var(--u) * -1) calc(var(--r) * var(--u) * -1.2);
-    animation: lb-x .5s var(--d) cubic-bezier(.45, 0, .25, 1) both, lb-escala .5s var(--d) cubic-bezier(.3, .7, .3, 1) both, lb-y 1.4s var(--d) linear both;
+    background-position: calc(var(--c) * var(--u) * -1)
+      calc(var(--r) * var(--u) * -1.2);
+    animation:
+      lb-x 0.5s var(--d) cubic-bezier(0.45, 0, 0.25, 1) both,
+      lb-escala 0.5s var(--d) cubic-bezier(0.3, 0.7, 0.3, 1) both,
+      lb-y 1.4s var(--d) linear both;
     will-change: transform, translate, scale;
   }
-  .lb--base { --pisa: 0; }
+  .lb--base {
+    --pisa: 0;
+  }
   .lb::before {
-    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.2); height: calc(var(--u) * .2);
-    background: repeating-linear-gradient(90deg, transparent 0, transparent calc(var(--u) * .2), #d8171b calc(var(--u) * .2),
-                #d8171b calc(var(--u) * .8), transparent calc(var(--u) * .8), transparent var(--u));
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--u) * -0.2);
+    height: calc(var(--u) * 0.2);
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(var(--u) * 0.2),
+      #d8171b calc(var(--u) * 0.2),
+      #d8171b calc(var(--u) * 0.8),
+      transparent calc(var(--u) * 0.8),
+      transparent var(--u)
+    );
     border-radius: 3px 3px 0 0;
   }
-  .lb--cima::before { display: none; }
-  .lb::after {
-    content: ""; position: absolute; inset: 0;
-    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .22), inset 0 -3px 0 rgba(0, 0, 0, .22), 0 2px 3px rgba(80, 0, 0, .3);
-    animation: lb-fusion .5s 2.8s ease-in-out both;
+  .lb--cima::before {
+    display: none;
   }
-  .cargador.unido .lb { animation: none; will-change: auto; }
-  .cargador.unido .lb::before, .cargador.unido .lb::after { display: none; }
-  .cargador__img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .lb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.22),
+      0 2px 3px rgba(80, 0, 0, 0.3);
+    animation: lb-fusion 0.5s 2.8s ease-in-out both;
+  }
+  .cargador.unido .lb {
+    animation: none;
+    will-change: auto;
+  }
+  .cargador.unido .lb::before,
+  .cargador.unido .lb::after {
+    display: none;
+  }
+  .cargador__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .lb { display: none; }
-    .cargador__img { opacity: 1; }
+    .lb {
+      display: none;
+    }
+    .cargador__img {
+      opacity: 1;
+    }
   }
 
   /* Tipografía y piezas sueltas */
-  .etiqueta { font-family: var(--font-pixel); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-lego-gray); }
-  .etiqueta--amarilla { color: var(--color-lego-red); }
-  .etiqueta--negra { color: var(--color-lego-black); }
-  .titulo { font-family: var(--font-title); font-weight: 700; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; color: var(--color-lego-black); margin-top: .75rem; }
-  .titulo--claro { color: var(--color-lego-black); }
-  .contenedor { max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
-  @media (min-width: 48rem) { .contenedor { padding-inline: 4rem; } }
+  .etiqueta {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-lego-gray);
+  }
+  .etiqueta--amarilla {
+    color: var(--color-lego-red);
+  }
+  .etiqueta--negra {
+    color: var(--color-lego-black);
+  }
+  .titulo {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--color-lego-black);
+    margin-top: 0.75rem;
+  }
+  .titulo--claro {
+    color: var(--color-lego-black);
+  }
+  .contenedor {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .contenedor {
+      padding-inline: 4rem;
+    }
+  }
 
   /* Botones y tarjetas */
   .btn {
-    display: inline-flex; align-items: center; gap: .6rem; padding: .75rem 1.5rem; border-radius: .5rem;
-    font-family: var(--font-title); font-weight: 600; font-size: 1.125rem; border: 4px solid var(--color-lego-black);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.125rem;
+    border: 4px solid var(--color-lego-black);
     box-shadow: 6px 6px 0 var(--color-lego-black);
-    transition: translate .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+    transition:
+      translate 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
-  .btn--amarillo { background: var(--color-lego-yellow); color: var(--color-lego-black); }
-  .btn--fantasma { background: var(--color-lego-white); color: var(--color-lego-black); }
-  .btn:hover, .btn:focus-visible { translate: 0 -.25rem; }
-  .btn--fantasma:hover, .btn--fantasma:focus-visible { background: var(--color-lego-yellow); }
-  .btn--amarillo:hover, .btn--amarillo:focus-visible { background: var(--color-lego-white); }
-  .btn:active { translate: 0 0; box-shadow: 2px 2px 0 var(--color-lego-black); }
+  .btn--amarillo {
+    background: var(--color-lego-yellow);
+    color: var(--color-lego-black);
+  }
+  .btn--fantasma {
+    background: var(--color-lego-white);
+    color: var(--color-lego-black);
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    translate: 0 -0.25rem;
+  }
+  .btn--fantasma:hover,
+  .btn--fantasma:focus-visible {
+    background: var(--color-lego-yellow);
+  }
+  .btn--amarillo:hover,
+  .btn--amarillo:focus-visible {
+    background: var(--color-lego-white);
+  }
+  .btn:active {
+    translate: 0 0;
+    box-shadow: 2px 2px 0 var(--color-lego-black);
+  }
 
-  .ph { display: grid; place-items: center; background: var(--color-lego-sand); min-height: 12rem; }
-  .ph--rojo { background: var(--color-lego-red); color: var(--color-lego-white); }
-  .ph--azul { background: var(--color-lego-blue); color: var(--color-lego-white); }
-  .tarjeta .ph--rojo .etiqueta, .tarjeta .ph--azul .etiqueta { color: var(--color-lego-white); }
-  .ph--oscuro { background: var(--color-lego-black); border-radius: .75rem; min-height: 9rem; }
+  .ph {
+    display: grid;
+    place-items: center;
+    background: var(--color-lego-sand);
+    min-height: 12rem;
+  }
+  .ph--rojo {
+    background: var(--color-lego-red);
+    color: var(--color-lego-white);
+  }
+  .ph--azul {
+    background: var(--color-lego-blue);
+    color: var(--color-lego-white);
+  }
+  .tarjeta .ph--rojo .etiqueta,
+  .tarjeta .ph--azul .etiqueta {
+    color: var(--color-lego-white);
+  }
+  .ph--oscuro {
+    background: var(--color-lego-black);
+    border-radius: 0.75rem;
+    min-height: 9rem;
+  }
 
   /* Montaje del muñeco */
-  .montaje { background: var(--color-lego-white); color: var(--color-lego-black); }
-  .montaje__escena { position: relative; height: calc(100svh - 4rem); min-height: 32rem; overflow: hidden; }
-  .montaje__visor { position: absolute; inset: 0 0 17rem 0; }
-  @media (min-width: 64rem) { .montaje__visor { inset: 0; } }
-  .mv { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
-  .mv--parte { opacity: 0; visibility: hidden; pointer-events: none; }
-  /* Piezas del muñeco: mismo encuadre en pantallas estrechas */
-  @media (max-width: 63.99rem) { .mv--parte { inset: 0 -50%; width: 200%; } }
-  .mv--completo { cursor: grab; }
-  .mv--completo:active { cursor: grabbing; }
-
-  .montaje__texto { pointer-events: none; position: absolute; z-index: 2; left: 1.25rem; right: 1.25rem; bottom: 2.2rem; display: grid; gap: .75rem; justify-items: start; }
-  .montaje__h1 .letra { display: inline-block; }
-  .montaje__h1 { font-family: var(--font-display); font-size: clamp(3.5rem, 18vw, 5.5rem); line-height: 1; color: var(--color-lego-red); }
-  .montaje__sub { font-family: var(--font-title); font-weight: 600; font-size: clamp(1.25rem, 4.5vw, 1.75rem); line-height: 1.15; max-width: 22rem; }
-  @media (min-width: 64rem) {
-    .montaje__texto { left: 4rem; right: auto; bottom: auto; top: 50%; translate: 0 -50%; max-width: 28rem; gap: 1.1rem; }
-    .montaje__h1 { font-size: clamp(5rem, 9vw, 8.5rem); }
+  .montaje {
+    background: var(--color-lego-white);
+    color: var(--color-lego-black);
   }
-  .montaje__texto a, .montaje__texto button { pointer-events: auto; }
-  .montaje__acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .montaje__escena {
+    position: relative;
+    height: calc(100svh - 4rem);
+    min-height: 32rem;
+    overflow: hidden;
+  }
+  .montaje__visor {
+    position: absolute;
+    inset: 0 0 17rem 0;
+  }
+  @media (min-width: 64rem) {
+    .montaje__visor {
+      inset: 0;
+    }
+  }
+  .mv {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    --poster-color: transparent;
+  }
+  .mv--parte {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* Piezas del muñeco: mismo encuadre en pantallas estrechas */
+  @media (max-width: 63.99rem) {
+    .mv--parte {
+      inset: 0 -50%;
+      width: 200%;
+    }
+  }
+  .mv--completo {
+    cursor: grab;
+  }
+  .mv--completo:active {
+    cursor: grabbing;
+  }
+
+  .montaje__texto {
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 2.2rem;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+  .montaje__h1 .letra {
+    display: inline-block;
+  }
+  .montaje__h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 18vw, 5.5rem);
+    line-height: 1;
+    color: var(--color-lego-red);
+  }
+  .montaje__sub {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 4.5vw, 1.75rem);
+    line-height: 1.15;
+    max-width: 22rem;
+  }
+  @media (min-width: 64rem) {
+    .montaje__texto {
+      left: 4rem;
+      right: auto;
+      bottom: auto;
+      top: 50%;
+      translate: 0 -50%;
+      max-width: 28rem;
+      gap: 1.1rem;
+    }
+    .montaje__h1 {
+      font-size: clamp(5rem, 9vw, 8.5rem);
+    }
+  }
+  .montaje__texto a,
+  .montaje__texto button {
+    pointer-events: auto;
+  }
+  .montaje__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
   /* Aviso "Baja para montarlo" */
   .montaje__aviso {
-    position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: max-content; max-width: 90%;
-    display: grid; justify-items: center; gap: .5rem; text-align: center; pointer-events: none;
-    font-family: var(--font-display); text-transform: uppercase; line-height: 1.05;
-    font-size: clamp(2rem, 8vw, 4.5rem); color: var(--color-lego-red);
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: max-content;
+    max-width: 90%;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    pointer-events: none;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 1.05;
+    font-size: clamp(2rem, 8vw, 4.5rem);
+    color: var(--color-lego-red);
   }
-  .montaje__flecha { font-size: 1.3em; animation: aviso-flota 1.6s ease-in-out infinite; }
-  html:not(.js-montaje) .montaje__aviso { display: none; }
+  .montaje__flecha {
+    font-size: 1.3em;
+    animation: aviso-flota 1.6s ease-in-out infinite;
+  }
+  html:not(.js-montaje) .montaje__aviso {
+    display: none;
+  }
 
   /* Historia: línea de tiempo de ladrillos */
-  .historia { background: var(--color-lego-white); color: var(--color-lego-black); }
-  .historia__marco { max-width: 80rem; margin-inline: auto; padding: 4.5rem 1.25rem 5rem; }
-  .historia__pista { --linea: 1; position: relative; display: flex; flex-direction: column; gap: 3.25rem; margin-top: 3.5rem; padding-left: 2.75rem; }
+  .historia {
+    background: var(--color-lego-white);
+    color: var(--color-lego-black);
+  }
+  .historia__marco {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 4.5rem 1.25rem 5rem;
+  }
+  .historia__pista {
+    --linea: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3.25rem;
+    margin-top: 3.5rem;
+    padding-left: 2.75rem;
+  }
   .historia__pista::before {
-    content: ""; position: absolute; top: var(--linea-top, 0px); bottom: var(--linea-bottom, 0px); left: .6rem; width: 4px; border-radius: 2px;
-    background: var(--color-lego-black); transform-origin: top; transform: scaleY(var(--linea));
+    content: "";
+    position: absolute;
+    top: var(--linea-top, 0px);
+    bottom: var(--linea-bottom, 0px);
+    left: 0.6rem;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--color-lego-black);
+    transform-origin: top;
+    transform: scaleY(var(--linea));
   }
 
-  .epoca, .dato, .tarjeta {
-    border: 4px solid var(--color-lego-black); border-radius: 1rem; background: var(--ladrillo, var(--color-lego-white));
-    box-shadow: 6px 6px 0 var(--color-lego-black); transition: translate .2s ease, box-shadow .2s ease;
+  .epoca,
+  .dato,
+  .tarjeta {
+    border: 4px solid var(--color-lego-black);
+    border-radius: 1rem;
+    background: var(--ladrillo, var(--color-lego-white));
+    box-shadow: 6px 6px 0 var(--color-lego-black);
+    transition:
+      translate 0.2s ease,
+      box-shadow 0.2s ease;
   }
-  .dato:hover, .dato:focus-within, .tarjeta:hover, .tarjeta:focus-visible { translate: 0 -.25rem; box-shadow: 10px 10px 0 var(--color-lego-black); }
-  .epoca:hover { translate: 0 -.25rem; box-shadow: 10px 10px 0 var(--color-lego-black); }
+  .dato:hover,
+  .dato:focus-within,
+  .tarjeta:hover,
+  .tarjeta:focus-visible {
+    translate: 0 -0.25rem;
+    box-shadow: 10px 10px 0 var(--color-lego-black);
+  }
+  .epoca:hover {
+    translate: 0 -0.25rem;
+    box-shadow: 10px 10px 0 var(--color-lego-black);
+  }
 
   .epoca {
-    position: relative; display: grid; gap: .6rem; align-content: start; padding: 1.25rem; margin-top: 1rem; border-radius: .35rem;
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 1.25rem;
+    margin-top: 1rem;
+    border-radius: 0.35rem;
     --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23ffffff' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-    --tinta: var(--color-lego-black); --anio: var(--color-lego-red); --suave: var(--color-lego-gray); color: var(--tinta);
+    --tinta: var(--color-lego-black);
+    --anio: var(--color-lego-red);
+    --suave: var(--color-lego-gray);
+    color: var(--tinta);
   }
   /* Tacos del ladrillo */
   .epoca::before {
-    content: ""; position: absolute; left: -4px; right: -4px; bottom: calc(100% + 4px); aspect-ratio: 640 / 48; pointer-events: none;
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    bottom: calc(100% + 4px);
+    aspect-ratio: 640 / 48;
+    pointer-events: none;
     background: var(--taco) 0 0 / 100% 100% no-repeat;
   }
   /* Conexión con la línea del tiempo */
   .epoca::after {
-    content: ""; position: absolute; top: 1.4rem; left: calc(-2.95rem - 2px); width: calc(2.95rem + 2px); height: 1.6rem; pointer-events: none;
+    content: "";
+    position: absolute;
+    top: 1.4rem;
+    left: calc(-2.95rem - 2px);
+    width: calc(2.95rem + 2px);
+    height: 1.6rem;
+    pointer-events: none;
     background:
-      radial-gradient(circle at .8rem 50%, var(--color-lego-red) 0 .42rem, var(--color-lego-black) .46rem .8rem, transparent .84rem) 0 0 / 1.6rem 100% no-repeat,
-      linear-gradient(var(--color-lego-black), var(--color-lego-black)) 1.2rem 50% / calc(100% - 1.2rem) 4px no-repeat;
+      radial-gradient(
+          circle at 0.8rem 50%,
+          var(--color-lego-red) 0 0.42rem,
+          var(--color-lego-black) 0.46rem 0.8rem,
+          transparent 0.84rem
+        )
+        0 0 / 1.6rem 100% no-repeat,
+      linear-gradient(var(--color-lego-black), var(--color-lego-black)) 1.2rem
+        50% / calc(100% - 1.2rem) 4px no-repeat;
   }
-  .epoca__anio { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1; color: var(--anio); }
-  .epoca__titulo { font-family: var(--font-title); font-weight: 600; font-size: 1.4rem; line-height: 1.2; color: var(--tinta); }
-  .epoca__logo { display: grid; place-items: center; height: 9rem; border: 3px solid var(--color-lego-black); border-radius: .3rem; background: var(--color-lego-white); }
-  .epoca__img { --k: .5; width: min(calc(100% - 2rem), calc(var(--w, 16) * var(--k) * 1rem)); height: auto; max-height: calc(100% - 1.5rem); object-fit: contain; }
-  .epoca__texto { color: var(--suave); font-size: .98rem; line-height: 1.6; }
+  .epoca__anio {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1;
+    color: var(--anio);
+  }
+  .epoca__titulo {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: var(--tinta);
+  }
+  .epoca__logo {
+    display: grid;
+    place-items: center;
+    height: 9rem;
+    border: 3px solid var(--color-lego-black);
+    border-radius: 0.3rem;
+    background: var(--color-lego-white);
+  }
+  .epoca__img {
+    --k: 0.5;
+    width: min(calc(100% - 2rem), calc(var(--w, 16) * var(--k) * 1rem));
+    height: auto;
+    max-height: calc(100% - 1.5rem);
+    object-fit: contain;
+  }
+  .epoca__texto {
+    color: var(--suave);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
   /* Colores de los ladrillos */
-  .epoca:nth-child(5n+1) { --ladrillo: var(--color-lego-red); --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23d01012' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
-  .epoca:nth-child(5n+2) { --ladrillo: var(--color-lego-blue); --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23006cb7' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
-  .epoca:nth-child(5n+3) { --ladrillo: #17782f; --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%2317782f' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
-  .epoca:nth-child(5n+4) { --ladrillo: var(--color-brick-orange); --tinta: var(--color-lego-black); --anio: var(--color-lego-black); --suave: var(--color-lego-black); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23ff6d00' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
-  .epoca:nth-child(5n+5) { --ladrillo: #6b2d8f; --tinta: #fff; --anio: var(--color-lego-yellow); --suave: rgb(255 255 255 / .92); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%236b2d8f' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") }
-  .epoca.epoca--hoy { --ladrillo: var(--color-lego-yellow); --tinta: var(--color-lego-black); --anio: var(--color-lego-black); --suave: var(--color-lego-black); --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23ffd500' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+  .epoca:nth-child(5n + 1) {
+    --ladrillo: var(--color-lego-red);
+    --tinta: #fff;
+    --anio: var(--color-lego-yellow);
+    --suave: rgb(255 255 255 / 0.92);
+    --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23d01012' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .epoca:nth-child(5n + 2) {
+    --ladrillo: var(--color-lego-blue);
+    --tinta: #fff;
+    --anio: var(--color-lego-yellow);
+    --suave: rgb(255 255 255 / 0.92);
+    --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23006cb7' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .epoca:nth-child(5n + 3) {
+    --ladrillo: #17782f;
+    --tinta: #fff;
+    --anio: var(--color-lego-yellow);
+    --suave: rgb(255 255 255 / 0.92);
+    --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%2317782f' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .epoca:nth-child(5n + 4) {
+    --ladrillo: var(--color-brick-orange);
+    --tinta: var(--color-lego-black);
+    --anio: var(--color-lego-black);
+    --suave: var(--color-lego-black);
+    --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23ff6d00' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .epoca:nth-child(5n + 5) {
+    --ladrillo: #6b2d8f;
+    --tinta: #fff;
+    --anio: var(--color-lego-yellow);
+    --suave: rgb(255 255 255 / 0.92);
+    --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%236b2d8f' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .epoca.epoca--hoy {
+    --ladrillo: var(--color-lego-yellow);
+    --tinta: var(--color-lego-black);
+    --anio: var(--color-lego-black);
+    --suave: var(--color-lego-black);
+    --taco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48' preserveAspectRatio='none'%3E%3Cpath d='M29 48V13Q29 2 40 2H120Q131 2 131 13V48M189 48V13Q189 2 200 2H280Q291 2 291 13V48M349 48V13Q349 2 360 2H440Q451 2 451 13V48M509 48V13Q509 2 520 2H600Q611 2 611 13V48' fill='%23ffd500' stroke='%231b1b1b' stroke-width='4' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
 
   @media (min-width: 64rem) {
-    .historia__marco { padding: 6rem 4rem 7rem; }
-    .historia__pista { --media: 3.5rem; align-items: stretch; padding-left: 0; gap: 0; }
-    .historia__pista::before { left: 50%; translate: -50% 0; }
-    .epoca { width: calc(50% - var(--media)); margin-top: 0; }
-    .epoca + .epoca { margin-top: -7rem; }
-    .epoca:nth-child(odd) { align-self: flex-start; }
-    .epoca:nth-child(even) { align-self: flex-end; }
-    .epoca:nth-child(odd)::after { left: auto; right: calc(-1 * var(--media) - 4px - .8rem); width: calc(var(--media) + .8rem + 4px);
+    .historia__marco {
+      padding: 6rem 4rem 7rem;
+    }
+    .historia__pista {
+      --media: 3.5rem;
+      align-items: stretch;
+      padding-left: 0;
+      gap: 0;
+    }
+    .historia__pista::before {
+      left: 50%;
+      translate: -50% 0;
+    }
+    .epoca {
+      width: calc(50% - var(--media));
+      margin-top: 0;
+    }
+    .epoca + .epoca {
+      margin-top: -7rem;
+    }
+    .epoca:nth-child(odd) {
+      align-self: flex-start;
+    }
+    .epoca:nth-child(even) {
+      align-self: flex-end;
+    }
+    .epoca:nth-child(odd)::after {
+      left: auto;
+      right: calc(-1 * var(--media) - 4px - 0.8rem);
+      width: calc(var(--media) + 0.8rem + 4px);
       background:
-        radial-gradient(circle at calc(100% - .8rem) 50%, var(--color-lego-red) 0 .42rem, var(--color-lego-black) .46rem .8rem, transparent .84rem) 100% 0 / 1.6rem 100% no-repeat,
-        linear-gradient(var(--color-lego-black), var(--color-lego-black)) 0 50% / calc(100% - 1.2rem) 4px no-repeat; }
-    .epoca:nth-child(even)::after { left: calc(-1 * var(--media) - 4px - .8rem); width: calc(var(--media) + .8rem + 4px); }
-    .epoca__logo { height: 11rem; }
-    .epoca__img { --k: .58; }
+        radial-gradient(
+            circle at calc(100% - 0.8rem) 50%,
+            var(--color-lego-red) 0 0.42rem,
+            var(--color-lego-black) 0.46rem 0.8rem,
+            transparent 0.84rem
+          )
+          100% 0 / 1.6rem 100% no-repeat,
+        linear-gradient(var(--color-lego-black), var(--color-lego-black)) 0
+          50% / calc(100% - 1.2rem) 4px no-repeat;
+    }
+    .epoca:nth-child(even)::after {
+      left: calc(-1 * var(--media) - 4px - 0.8rem);
+      width: calc(var(--media) + 0.8rem + 4px);
+    }
+    .epoca__logo {
+      height: 11rem;
+    }
+    .epoca__img {
+      --k: 0.58;
+    }
   }
 
   /* Cifras */
-  .cifras { background: var(--color-lego-white); padding-block: 4.5rem; }
+  .cifras {
+    background: var(--color-lego-white);
+    padding-block: 4.5rem;
+  }
   /* Fondo con puntitos de placa LEGO */
-  .montaje, .historia, .cifras {
-    background-image: radial-gradient(circle, rgb(0 0 0 / .045) 22%, transparent 24%);
+  .montaje,
+  .historia,
+  .cifras {
+    background-image: radial-gradient(
+      circle,
+      rgb(0 0 0 / 0.045) 22%,
+      transparent 24%
+    );
     background-size: 28px 28px;
   }
-  .cifras__lista { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
-  .dato { padding: 1.5rem; }
-  .dato__in { display: grid; gap: .5rem; }
-  .dato .etiqueta, .tarjeta .etiqueta { color: var(--color-lego-red); }
-  .dato__num { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; color: var(--color-lego-black); font-variant-numeric: tabular-nums; }
-  .dato__txt { color: var(--color-lego-gray); line-height: 1.6; }
-  @media (min-width: 48rem) { .cifras { padding-block: 7rem; } .cifras__lista { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+  .cifras__lista {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .dato {
+    padding: 1.5rem;
+  }
+  .dato__in {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .dato .etiqueta,
+  .tarjeta .etiqueta {
+    color: var(--color-lego-red);
+  }
+  .dato__num {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1;
+    color: var(--color-lego-black);
+    font-variant-numeric: tabular-nums;
+  }
+  .dato__txt {
+    color: var(--color-lego-gray);
+    line-height: 1.6;
+  }
+  @media (min-width: 48rem) {
+    .cifras {
+      padding-block: 7rem;
+    }
+    .cifras__lista {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
 
   /* Sigue explorando */
-  .explorar { background: var(--color-lego-yellow); padding-block: 4.5rem; }
-  .explorar__lista { display: grid; gap: 2rem; margin-top: 2.5rem; }
-  .tarjeta-wrap { display: flex; }
-  .tarjeta { display: flex; flex-direction: column; width: 100%; overflow: hidden; }
-  .tarjeta .ph { min-height: 12rem; }
-  .tarjeta__imagen { min-height: 12rem; background: var(--color-lego-sand); }
-  .tarjeta__imagen img { display: block; width: 100%; height: 100%; min-height: 12rem; object-fit: cover; }
-  .tarjeta__cuerpo { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
-  .tarjeta__titulo { font-family: var(--font-title); font-weight: 600; font-size: 1.5rem; line-height: 1.15; margin-top: .25rem; color: var(--color-lego-black); }
-  .tarjeta__txt { color: var(--color-lego-gray); margin-top: .35rem; }
-  .tarjeta__boton {
-    margin-top: auto; color: var(--color-lego-black); padding: .5rem 1rem; border: 2px solid var(--color-lego-black); border-radius: .5rem; text-align: center;
-    font-family: var(--font-title); font-weight: 600; transition: background-color .2s ease, color .2s ease; transform: none;
+  .explorar {
+    background: var(--color-lego-yellow);
+    padding-block: 4.5rem;
   }
-  .tarjeta__cuerpo > div { margin-bottom: 1rem; }
-  .tarjeta:hover .tarjeta__boton, .tarjeta:focus-visible .tarjeta__boton { background: var(--color-lego-black); color: var(--color-lego-white); }
-  @media (min-width: 48rem) { .explorar { padding-block: 7rem; } .explorar__lista { grid-template-columns: 1fr 1fr; gap: 2rem; } .tarjeta .ph, .tarjeta__imagen, .tarjeta__imagen img { min-height: 17rem; } }
+  .explorar__lista {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .tarjeta-wrap {
+    display: flex;
+  }
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+  }
+  .tarjeta .ph {
+    min-height: 12rem;
+  }
+  .tarjeta__imagen {
+    min-height: 12rem;
+    background: var(--color-lego-sand);
+  }
+  .tarjeta__imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 12rem;
+    object-fit: cover;
+  }
+  .tarjeta__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  .tarjeta__titulo {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    margin-top: 0.25rem;
+    color: var(--color-lego-black);
+  }
+  .tarjeta__txt {
+    color: var(--color-lego-gray);
+    margin-top: 0.35rem;
+  }
+  .tarjeta__boton {
+    margin-top: auto;
+    color: var(--color-lego-black);
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--color-lego-black);
+    border-radius: 0.5rem;
+    text-align: center;
+    font-family: var(--font-title);
+    font-weight: 600;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+    transform: none;
+  }
+  .tarjeta__cuerpo > div {
+    margin-bottom: 1rem;
+  }
+  .tarjeta:hover .tarjeta__boton,
+  .tarjeta:focus-visible .tarjeta__boton {
+    background: var(--color-lego-black);
+    color: var(--color-lego-white);
+  }
+  @media (min-width: 48rem) {
+    .explorar {
+      padding-block: 7rem;
+    }
+    .explorar__lista {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .tarjeta .ph,
+    .tarjeta__imagen,
+    .tarjeta__imagen img {
+      min-height: 17rem;
+    }
+  }
 }
 
 @layer utilities {
   @keyframes aviso-flota {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(.18em); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(0.18em);
+    }
   }
 }
 
 @layer utilities {
-  @keyframes lb-fusion { to { opacity: 0; } }
+  @keyframes lb-fusion {
+    to {
+      opacity: 0;
+    }
+  }
   @keyframes lb-x {
-    from { translate: calc(var(--dx) * var(--u)) 0; }
-    to   { translate: 0 0; }
+    from {
+      translate: calc(var(--dx) * var(--u)) 0;
+    }
+    to {
+      translate: 0 0;
+    }
   }
   @keyframes lb-escala {
-    from { scale: .38; }
-    to   { scale: 1; }
+    from {
+      scale: 0.38;
+    }
+    to {
+      scale: 1;
+    }
   }
   @keyframes lb-y {
-    0%   { transform: translateY(calc(var(--dy) * var(--u) / .38)); animation-timing-function: cubic-bezier(.2, .65, .35, 1); }
-    28%  { transform: translateY(calc(var(--u) * -2.4)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-    56%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-    61%  { transform: translateY(calc(var(--u) * (var(--pisa, -.2) - .22))); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-    66%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: linear; }
-    76%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-    86%  { transform: translateY(0) scale(1.03, .95); animation-timing-function: ease-out; }
-    100% { transform: translateY(0) scale(1, 1); }
+    0% {
+      transform: translateY(calc(var(--dy) * var(--u) / 0.38));
+      animation-timing-function: cubic-bezier(0.2, 0.65, 0.35, 1);
+    }
+    28% {
+      transform: translateY(calc(var(--u) * -2.4));
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    56% {
+      transform: translateY(calc(var(--u) * var(--pisa, -0.2)));
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    }
+    61% {
+      transform: translateY(calc(var(--u) * (var(--pisa, -0.2) - 0.22)));
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+    66% {
+      transform: translateY(calc(var(--u) * var(--pisa, -0.2)));
+      animation-timing-function: linear;
+    }
+    76% {
+      transform: translateY(calc(var(--u) * var(--pisa, -0.2)));
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+    }
+    86% {
+      transform: translateY(0) scale(1.03, 0.95);
+      animation-timing-function: ease-out;
+    }
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
   }
 }
 
 /* Menú móvil a pantalla completa */
 @media (max-width: 47.99rem) {
   .nav-menu {
-    position: fixed; top: calc(4rem + 4px); right: 0; bottom: 0; left: 0; height: auto;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
-    padding: 2rem 1.25rem; background: var(--color-lego-black); overflow-y: auto;
+    position: fixed;
+    top: calc(4rem + 4px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1.25rem;
+    background: var(--color-lego-black);
+    overflow-y: auto;
   }
-  .nav-menu .nav-link { font-size: clamp(2rem, 9vw, 2.75rem); padding: .6rem 1.4rem; text-align: center; }
+  .nav-menu .nav-link {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    padding: 0.6rem 1.4rem;
+    text-align: center;
+  }
 }
 
 /* Cursor con forma de mano de minifigura */
 @media (pointer: fine) {
   body {
-    cursor: url("../media/Universos_imgs/mano-abierta.png") 5 10, auto;
-    cursor: -webkit-image-set(url("../media/Universos_imgs/mano-abierta.png") 1x, url("../media/Universos_imgs/mano-abierta-2x.png") 2x) 5 10, auto;
-    cursor: image-set(url("../media/Universos_imgs/mano-abierta.png") 1x, url("../media/Universos_imgs/mano-abierta-2x.png") 2x) 5 10, auto;
+    cursor:
+      url("../media/universos/mano-abierta.png") 5 10,
+      auto;
+    cursor:
+      -webkit-image-set(
+          url("../media/universos/mano-abierta.png") 1x,
+          url("../media/universos/mano-abierta-2x.png") 2x
+        )
+        5 10,
+      auto;
+    cursor:
+      image-set(
+          url("../media/universos/mano-abierta.png") 1x,
+          url("../media/universos/mano-abierta-2x.png") 2x
+        )
+        5 10,
+      auto;
   }
 
   a,
   button,
   summary,
   [role="button"] {
-    cursor: url("../media/Universos_imgs/mano-abierta.png") 5 10, pointer;
-    cursor: -webkit-image-set(url("../media/Universos_imgs/mano-abierta.png") 1x, url("../media/Universos_imgs/mano-abierta-2x.png") 2x) 5 10, pointer;
-    cursor: image-set(url("../media/Universos_imgs/mano-abierta.png") 1x, url("../media/Universos_imgs/mano-abierta-2x.png") 2x) 5 10, pointer;
+    cursor:
+      url("../media/universos/mano-abierta.png") 5 10,
+      pointer;
+    cursor:
+      -webkit-image-set(
+          url("../media/universos/mano-abierta.png") 1x,
+          url("../media/universos/mano-abierta-2x.png") 2x
+        )
+        5 10,
+      pointer;
+    cursor:
+      image-set(
+          url("../media/universos/mano-abierta.png") 1x,
+          url("../media/universos/mano-abierta-2x.png") 2x
+        )
+        5 10,
+      pointer;
   }
 }
 
@@ -370,25 +1133,58 @@
 @media (pointer: fine) {
   html.pinza,
   html.pinza * {
-    cursor: url("../media/Universos_imgs/mano-cerrada.png") 5 10, auto !important;
-    cursor: -webkit-image-set(url("../media/Universos_imgs/mano-cerrada.png") 1x, url("../media/Universos_imgs/mano-cerrada-2x.png") 2x) 5 10, auto !important;
-    cursor: image-set(url("../media/Universos_imgs/mano-cerrada.png") 1x, url("../media/Universos_imgs/mano-cerrada-2x.png") 2x) 5 10, auto !important;
+    cursor:
+      url("../media/universos/mano-cerrada.png") 5 10,
+      auto !important;
+    cursor:
+      -webkit-image-set(
+          url("../media/universos/mano-cerrada.png") 1x,
+          url("../media/universos/mano-cerrada-2x.png") 2x
+        )
+        5 10,
+      auto !important;
+    cursor:
+      image-set(
+          url("../media/universos/mano-cerrada.png") 1x,
+          url("../media/universos/mano-cerrada-2x.png") 2x
+        )
+        5 10,
+      auto !important;
   }
 }
 
 /* Sin desbordamiento lateral */
-#contenido { overflow-x: clip; }
+#contenido {
+  overflow-x: clip;
+}
 
 /* Minifiguras decorativas: de pie sobre el borde de títulos, tarjetas y fotos */
-.lego-base { position: relative; }
+.lego-base {
+  position: relative;
+}
 .lego-fig {
   --w: 4.25rem;
-  position: absolute; z-index: 3; width: var(--w); height: auto; bottom: calc(100% - 3px);
-  left: var(--x, auto); right: var(--r, auto);
-  pointer-events: none; user-select: none; -webkit-user-drag: none;
+  position: absolute;
+  z-index: 3;
+  width: var(--w);
+  height: auto;
+  bottom: calc(100% - 3px);
+  left: var(--x, auto);
+  right: var(--r, auto);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
-.lego-fig--lado { left: calc(100% + .9rem); right: auto; bottom: 0; }
+.lego-fig--lado {
+  left: calc(100% + 0.9rem);
+  right: auto;
+  bottom: 0;
+}
 @media (max-width: 47.99rem) {
-  .lego-fig { --w: 3.4rem; }
-  .lego-fig--solo-escritorio { display: none; }
+  .lego-fig {
+    --w: 3.4rem;
+  }
+  .lego-fig--solo-escritorio {
+    display: none;
+  }
 }

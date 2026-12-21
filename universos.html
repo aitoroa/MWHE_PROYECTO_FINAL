@@ -1,26 +1,28 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LEGO | Universos</title>
-    <link rel="icon" type="image/webp" href="media/fotos/favicon.webp">
+    <link rel="icon" type="image/webp" href="media/home/favicon.webp" />
 
     <!-- Animaciones solo si hay JavaScript -->
     <script>
       document.documentElement.classList.add("js");
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap"
-      rel="stylesheet">
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
       crossorigin="anonymous"
-      referrerpolicy="no-referrer">
+      referrerpolicy="no-referrer"
+    />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme static {
@@ -47,9 +49,10 @@
     <!-- CSS de Lenis -->
     <link
       rel="stylesheet"
-      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/universos.css">
+      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/universos.css" />
   </head>
   <body id="top">
     <header
@@ -61,11 +64,12 @@
       >
         <a href="index.html" class="brand" aria-label="LEGO, ir al inicio">
           <img
-            src="media/fotos/logo-lego.webp"
+            src="media/home/logo-lego.webp"
             alt=""
             width="40"
             height="40"
-            class="h-10 w-10 rounded-sm">
+            class="h-10 w-10 rounded-sm"
+          />
         </a>
 
         <button
@@ -138,14 +142,22 @@
           <div>
             <p class="hero-texto text-lg">
               Galaxias lejanas, superdeportivos, monumentos y castillos de
-              magia.<br>
+              magia.<br />
               Todos empiezan igual: con un ladrillo.
             </p>
             <a
               href="#universos"
               class="hero-boton sombra-pieza relative mt-8 inline-flex items-center gap-3 rounded-lg border-4 border-lego-black bg-lego-yellow px-6 py-3 font-title text-lg font-semibold transition-[translate,box-shadow,background-color] hover:-translate-y-1 hover:bg-lego-white focus-visible:-translate-y-1 focus-visible:bg-lego-white"
             >
-              <img class="lego-fig lego-fig--lado" src="media/legos/lego-shrek.webp" alt="" width="61" height="91" style="--w: 3.2rem" aria-hidden="true">
+              <img
+                class="lego-fig lego-fig--lado"
+                src="media/legos/lego-shrek.webp"
+                alt=""
+                width="61"
+                height="91"
+                style="--w: 3.2rem"
+                aria-hidden="true"
+              />
               Descubre los universos
               <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
             </a>
@@ -159,7 +171,7 @@
             ></div>
             <model-viewer
               class="modelo relative block h-56 w-full animate-flotar md:h-72"
-              src="media/Universos_3D/ladrillo-2x4.glb"
+              src="media/modelos/ladrillo-2x4.glb"
               alt="Ladrillo LEGO rojo de 2x4 en 3D"
               camera-controls
               disable-zoom
@@ -251,12 +263,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-star-wars.webp"
+                  src="media/universos/minifigura-star-wars.webp"
                   alt=""
                   width="599"
                   height="640"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -337,11 +350,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-star-wars.webp"
+                  src="media/universos/universo-star-wars.webp"
                   alt="Set de LEGO Star Wars"
                   width="1600"
                   height="1000"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -393,12 +407,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-city.webp"
+                  src="media/universos/minifigura-city.webp"
                   alt=""
                   width="248"
                   height="269"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -480,11 +495,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-city.webp"
+                  src="media/universos/universo-city.webp"
                   alt="Set de LEGO City"
                   width="1600"
                   height="1000"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -537,12 +553,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-technic.webp"
+                  src="media/universos/minifigura-technic.webp"
                   alt=""
                   width="447"
                   height="456"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -625,11 +642,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-technic.webp"
+                  src="media/universos/universo-technic.webp"
                   alt="Set de LEGO Technic"
                   width="1600"
                   height="1000"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -683,12 +701,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-harry-potter.webp"
+                  src="media/universos/minifigura-harry-potter.webp"
                   alt=""
                   width="616"
                   height="640"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -771,11 +790,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-harry-potter.webp"
+                  src="media/universos/universo-harry-potter.webp"
                   alt="Set de LEGO Harry Potter"
                   width="700"
                   height="438"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -830,12 +850,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-icons.webp"
+                  src="media/universos/minifigura-icons.webp"
                   alt=""
                   width="459"
                   height="485"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -911,11 +932,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-icons.webp"
+                  src="media/universos/universo-icons.webp"
                   alt="Set de LEGO Icons"
                   width="1600"
                   height="1000"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -971,12 +993,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-ninjago.webp"
+                  src="media/universos/minifigura-ninjago.webp"
                   alt=""
                   width="673"
                   height="634"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -1058,11 +1081,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-ninjago.webp"
+                  src="media/universos/universo-ninjago.webp"
                   alt="Set de LEGO NINJAGO"
                   width="1600"
                   height="1000"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1119,12 +1143,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-marvel.webp"
+                  src="media/universos/minifigura-marvel.webp"
                   alt=""
                   width="412"
                   height="480"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -1201,11 +1226,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-marvel.webp"
+                  src="media/universos/universo-marvel.webp"
                   alt="Set de LEGO Marvel Super Heroes"
                   width="1440"
                   height="900"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1263,12 +1289,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-speed-champions.webp"
+                  src="media/universos/minifigura-speed-champions.webp"
                   alt=""
                   width="347"
                   height="376"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -1348,11 +1375,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-speed-champions.webp"
+                  src="media/universos/universo-speed-champions.webp"
                   alt="Set de LEGO Speed Champions"
                   width="800"
                   height="500"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1411,12 +1439,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-architecture.webp"
+                  src="media/universos/minifigura-architecture.webp"
                   alt=""
                   width="613"
                   height="640"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -1499,11 +1528,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-architecture.webp"
+                  src="media/universos/universo-architecture.webp"
                   alt="Set de LEGO Architecture"
                   width="700"
                   height="438"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1563,12 +1593,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-ideas.webp"
+                  src="media/universos/minifigura-ideas.webp"
                   alt=""
                   width="221"
                   height="238"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -1650,11 +1681,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-ideas.webp"
+                  src="media/universos/universo-ideas.webp"
                   alt="Set de LEGO Ideas"
                   width="1600"
                   height="1000"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1715,12 +1747,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-art.webp"
+                  src="media/universos/minifigura-art.webp"
                   alt=""
                   width="344"
                   height="380"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -1802,11 +1835,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-art.webp"
+                  src="media/universos/universo-art.webp"
                   alt="Set de LEGO Art"
                   width="1024"
                   height="640"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -1868,12 +1902,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-minifigures.webp"
+                  src="media/universos/minifigura-minifigures.webp"
                   alt=""
                   width="463"
                   height="485"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -1950,11 +1985,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-minifigures.webp"
+                  src="media/universos/universo-minifigures.webp"
                   alt="Set de LEGO Minifigures"
                   width="1500"
                   height="938"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -2017,12 +2053,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-space.webp"
+                  src="media/universos/minifigura-space.webp"
                   alt=""
                   width="351"
                   height="389"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -2102,11 +2139,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-space.webp"
+                  src="media/universos/universo-space.webp"
                   alt="Set de LEGO Space"
                   width="1120"
                   height="700"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -2170,12 +2208,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-castle.webp"
+                  src="media/universos/minifigura-castle.webp"
                   alt=""
                   width="410"
                   height="482"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -2257,11 +2296,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-castle.webp"
+                  src="media/universos/universo-castle.webp"
                   alt="Set de LEGO Castle"
                   width="1600"
                   height="1000"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -2326,12 +2366,13 @@
                 class="mundo-minifigura pointer-events-none absolute bottom-0 right-2 flex h-[90%] w-28 items-end justify-center md:right-12 md:w-48"
               >
                 <img
-                  src="media/Universos_imgs/minifigura-pirates.webp"
+                  src="media/universos/minifigura-pirates.webp"
                   alt=""
                   width="391"
                   height="491"
                   loading="lazy"
-                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                  class="max-h-full max-w-full origin-bottom object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110"
+                />
               </span>
             </button>
           </h3>
@@ -2413,11 +2454,12 @@
               >
                 <img
                   class="detalle-imagen absolute inset-0 h-full w-full object-cover"
-                  src="media/Universos_imgs/universo-pirates.webp"
+                  src="media/universos/universo-pirates.webp"
                   alt="Set de LEGO Pirates"
                   width="800"
                   height="500"
-                  loading="lazy">
+                  loading="lazy"
+                />
                 <div
                   class="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-lego-white to-transparent md:block"
                 ></div>
@@ -2457,12 +2499,13 @@
                 class="tarjeta-imagen flex h-52 items-center justify-center overflow-hidden p-4 bg-[#dd1015]"
               >
                 <img
-                  src="media/Universos_imgs/75192-halcon-milenario.webp"
+                  src="media/universos/75192-halcon-milenario.webp"
                   alt="Set LEGO Halcón Milenario"
                   width="1800"
                   height="1518"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
+                />
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2497,12 +2540,13 @@
                 class="tarjeta-imagen flex h-52 items-center justify-center overflow-hidden p-4 bg-[#dd1015]"
               >
                 <img
-                  src="media/Universos_imgs/75419-estrella-de-la-muerte.webp"
+                  src="media/universos/75419-estrella-de-la-muerte.webp"
                   alt="Set LEGO Estrella de la Muerte"
                   width="1789"
                   height="1800"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
+                />
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2537,12 +2581,13 @@
                 class="tarjeta-imagen flex h-52 items-center justify-center overflow-hidden p-4 bg-[#0176d0]"
               >
                 <img
-                  src="media/Universos_imgs/42143-ferrari-daytona-sp3.webp"
+                  src="media/universos/42143-ferrari-daytona-sp3.webp"
                   alt="Set LEGO Ferrari Daytona SP3"
                   width="1800"
                   height="661"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
+                />
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2577,12 +2622,13 @@
                 class="tarjeta-imagen flex h-52 items-center justify-center overflow-hidden p-4 bg-[#0176d0]"
               >
                 <img
-                  src="media/Universos_imgs/42232-koenigsegg-sadairs-spear.webp"
+                  src="media/universos/42232-koenigsegg-sadairs-spear.webp"
                   alt="Set LEGO Megacar Koenigsegg Sadair&#39;s Spear"
                   width="1800"
                   height="1248"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
+                />
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2617,12 +2663,13 @@
                 class="tarjeta-imagen flex h-52 items-center justify-center overflow-hidden p-4 bg-[#fed504]"
               >
                 <img
-                  src="media/Universos_imgs/21065-sagrada-familia.webp"
+                  src="media/universos/21065-sagrada-familia.webp"
                   alt="Set LEGO Sagrada Familia"
                   width="1583"
                   height="1800"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
+                />
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2657,12 +2704,13 @@
                 class="tarjeta-imagen flex h-52 items-center justify-center overflow-hidden p-4 bg-[#b39ddb]"
               >
                 <img
-                  src="media/Universos_imgs/31214-love.webp"
+                  src="media/universos/31214-love.webp"
                   alt="Set LEGO LOVE"
                   width="1680"
                   height="1800"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
+                />
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2697,12 +2745,13 @@
                 class="tarjeta-imagen flex h-52 items-center justify-center overflow-hidden p-4 bg-[#1d1d1d]"
               >
                 <img
-                  src="media/Universos_imgs/71043-castillo-de-hogwarts.webp"
+                  src="media/universos/71043-castillo-de-hogwarts.webp"
                   alt="Set LEGO Castillo de Hogwarts"
                   width="1800"
                   height="1350"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
+                />
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2737,12 +2786,13 @@
                 class="tarjeta-imagen flex h-52 items-center justify-center overflow-hidden p-4 bg-[#6a2c91]"
               >
                 <img
-                  src="media/Universos_imgs/76269-torre-de-los-vengadores.webp"
+                  src="media/universos/76269-torre-de-los-vengadores.webp"
                   alt="Set LEGO Torre de los Vengadores"
                   width="1224"
                   height="1800"
                   loading="lazy"
-                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                  class="max-h-full max-w-full object-contain drop-shadow-xl transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105"
+                />
               </div>
               <div class="flex flex-1 flex-col p-5">
                 <p class="tarjeta-universo font-pixel text-xs text-lego-red">
@@ -2836,11 +2886,12 @@
           <div>
             <a href="index.html" aria-label="LEGO, ir al inicio">
               <img
-                src="media/fotos/logo-lego.webp"
+                src="media/home/logo-lego.webp"
                 alt=""
                 width="56"
                 height="56"
-                class="h-14 w-14 rounded-sm">
+                class="h-14 w-14 rounded-sm"
+              />
             </a>
             <p class="mt-2 text-sm">Descubre la marca pieza a pieza.</p>
             <ul class="mt-4 flex flex-wrap gap-2" aria-label="Redes sociales">

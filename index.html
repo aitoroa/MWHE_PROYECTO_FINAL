@@ -1,370 +1,1010 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LEGO | Inicio</title>
-  <meta name="description" content="Monta a Emmet pieza a pieza con el scroll, recorre la historia de los logotipos de LEGO desde 1934 y descubre sus universos y su fábrica. Proyecto académico de la UDIT.">
-  <meta name="theme-color" content="#1b1b1b">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:site_name" content="LEGO · Proyecto UDIT">
-  <meta property="og:title" content="LEGO | Pieza a pieza, una historia de juego">
-  <meta property="og:description" content="Monta a Emmet pieza a pieza con el scroll, recorre la historia de los logotipos de LEGO desde 1934 y descubre sus universos y su fábrica. Proyecto académico de la UDIT.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="LEGO | Pieza a pieza, una historia de juego">
-  <meta name="twitter:description" content="Monta a Emmet pieza a pieza con el scroll, recorre la historia de los logotipos de LEGO desde 1934 y descubre sus universos y su fábrica. Proyecto académico de la UDIT.">
-  <link rel="icon" type="image/webp" href="media/fotos/favicon.webp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEGO | Inicio</title>
+    <meta
+      name="description"
+      content="Monta a Emmet pieza a pieza con el scroll, recorre la historia de los logotipos de LEGO desde 1934 y descubre sus universos y su fábrica. Proyecto académico de la UDIT."
+    />
+    <meta name="theme-color" content="#1b1b1b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="LEGO · Proyecto UDIT" />
+    <meta
+      property="og:title"
+      content="LEGO | Pieza a pieza, una historia de juego"
+    />
+    <meta
+      property="og:description"
+      content="Monta a Emmet pieza a pieza con el scroll, recorre la historia de los logotipos de LEGO desde 1934 y descubre sus universos y su fábrica. Proyecto académico de la UDIT."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="LEGO | Pieza a pieza, una historia de juego"
+    />
+    <meta
+      name="twitter:description"
+      content="Monta a Emmet pieza a pieza con el scroll, recorre la historia de los logotipos de LEGO desde 1934 y descubre sus universos y su fábrica. Proyecto académico de la UDIT."
+    />
+    <link rel="icon" type="image/webp" href="media/home/favicon.webp" />
 
-  <!-- Pantalla de carga: solo se muestra al entrar o recargar -->
-  <script>
-    (function () {
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      var tipo = nav ? nav.type : 'navigate';
-      var interna = false;
-      try { interna = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
-      if (tipo === 'back_forward' || (tipo === 'navigate' && interna)) document.documentElement.classList.add('sin-carga');
-    })();
-  </script>
+    <!-- Pantalla de carga: solo se muestra al entrar o recargar -->
+    <script>
+      (function () {
+        var nav =
+          performance.getEntriesByType &&
+          performance.getEntriesByType("navigation")[0];
+        var tipo = nav ? nav.type : "navigate";
+        var interna = false;
+        try {
+          interna =
+            !!document.referrer &&
+            new URL(document.referrer).origin === location.origin;
+        } catch (e) {}
+        if (tipo === "back_forward" || (tipo === "navigate" && interna))
+          document.documentElement.classList.add("sin-carga");
+      })();
+    </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme static {
-      --color-lego-red: #d01012;
-      --color-lego-yellow: #ffd500;
-      --color-lego-blue: #006cb7;
-      --color-lego-black: #1b1b1b;
-      --color-lego-white: #ffffff;
-      --color-lego-paper: #f6f1e6;
-      --color-lego-sand: #e9e1cd;
-      --color-lego-line: #d9d1bc;
-      --color-lego-gray: #6f6a60;
-      --color-lego-charcoal: #2a2a2a;
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Silkscreen&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme static {
+        --color-lego-red: #d01012;
+        --color-lego-yellow: #ffd500;
+        --color-lego-blue: #006cb7;
+        --color-lego-black: #1b1b1b;
+        --color-lego-white: #ffffff;
+        --color-lego-paper: #f6f1e6;
+        --color-lego-sand: #e9e1cd;
+        --color-lego-line: #d9d1bc;
+        --color-lego-gray: #6f6a60;
+        --color-lego-charcoal: #2a2a2a;
 
-      --color-brick-red: #ee1c25;
-      --color-brick-blue: #0a84e8;
-      --color-brick-green: #4fc423;
-      --color-brick-yellow: #ffd60a;
-      --color-brick-orange: #ff6d00;
+        --color-brick-red: #ee1c25;
+        --color-brick-blue: #0a84e8;
+        --color-brick-green: #4fc423;
+        --color-brick-yellow: #ffd60a;
+        --color-brick-orange: #ff6d00;
 
-      --font-display: "Bungee", sans-serif;
-      --font-title: "Fredoka", sans-serif;
-      --font-body: "Plus Jakarta Sans", sans-serif;
-      --font-pixel: "Silkscreen", monospace;
-    }
-  </style>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="preload" as="image" href="media/fotos/logo-lego.webp" type="image/webp">
-</head>
-<body id="top">
-  <a href="#contenido" class="salto">Saltar al contenido</a>
+        --font-display: "Bungee", sans-serif;
+        --font-title: "Fredoka", sans-serif;
+        --font-body: "Plus Jakarta Sans", sans-serif;
+        --font-pixel: "Silkscreen", monospace;
+      }
+    </style>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      rel="preload"
+      as="image"
+      href="media/home/logo-lego.webp"
+      type="image/webp"
+    />
+  </head>
+  <body id="top">
+    <a href="#contenido" class="salto">Saltar al contenido</a>
 
-  <header class="fixed inset-x-0 top-0 z-50 border-b-4 border-lego-yellow bg-lego-black text-lego-white">
-    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8" aria-label="Principal">
-      <a href="index.html" class="brand" aria-label="LEGO, ir al inicio">
-        <img src="media/fotos/logo-lego.webp" alt="" width="40" height="40" class="h-10 w-10 rounded-sm">
-      </a>
+    <header
+      class="fixed inset-x-0 top-0 z-50 border-b-4 border-lego-yellow bg-lego-black text-lego-white"
+    >
+      <nav
+        class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8"
+        aria-label="Principal"
+      >
+        <a href="index.html" class="brand" aria-label="LEGO, ir al inicio">
+          <img
+            src="media/home/logo-lego.webp"
+            alt=""
+            width="40"
+            height="40"
+            class="h-10 w-10 rounded-sm"
+          />
+        </a>
 
-      <button id="nav-toggle" type="button" class="nav-btn md:hidden"
-              aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
+        <button
+          id="nav-toggle"
+          type="button"
+          class="nav-btn md:hidden"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <span class="bar"></span><span class="bar"></span
+          ><span class="bar"></span>
+        </button>
 
-      <ul id="nav-menu" class="nav-menu absolute inset-x-0 top-full flex flex-col gap-3 bg-lego-black px-4 pb-6 pt-4 md:static md:flex-row md:items-center md:gap-2 md:bg-transparent md:p-0">
-        <li><a href="index.html" class="nav-link" aria-current="page">Inicio</a></li>
-        <li><a href="universos.html" class="nav-link">Universos</a></li>
-        <li><a href="fabrica.html" class="nav-link">La fábrica</a></li>
-      </ul>
-    </nav>
-  </header>
+        <ul
+          id="nav-menu"
+          class="nav-menu absolute inset-x-0 top-full flex flex-col gap-3 bg-lego-black px-4 pb-6 pt-4 md:static md:flex-row md:items-center md:gap-2 md:bg-transparent md:p-0"
+        >
+          <li>
+            <a href="index.html" class="nav-link" aria-current="page">Inicio</a>
+          </li>
+          <li><a href="universos.html" class="nav-link">Universos</a></li>
+          <li><a href="fabrica.html" class="nav-link">La fábrica</a></li>
+        </ul>
+      </nav>
+    </header>
 
-  <div id="cargador" class="cargador" role="status" aria-live="polite">
-    <span class="sr-only">Cargando</span>
-    <div class="cargador__escena" aria-hidden="true">
-      <span class="cargador__suelo"></span>
-      <span class="lb lb--base" style="--c:0;--r:4;--w:2;--dx:-4.090;--dy:0.00;--d:0.30s"></span>
-      <span class="lb lb--base" style="--c:2;--r:4;--w:3;--dx:-5.500;--dy:0.00;--d:0.35s"></span>
-      <span class="lb lb--base" style="--c:5;--r:4;--w:1;--dx:-6.600;--dy:0.00;--d:0.40s"></span>
-      <span class="lb" style="--c:0;--r:3;--w:4;--dx:-2.010;--dy:1.20;--d:0.54s"></span>
-      <span class="lb" style="--c:4;--r:3;--w:2;--dx:-3.730;--dy:1.20;--d:0.59s"></span>
-      <span class="lb" style="--c:0;--r:2;--w:1;--dx:1.480;--dy:2.40;--d:0.78s"></span>
-      <span class="lb" style="--c:1;--r:2;--w:2;--dx:0.690;--dy:2.40;--d:0.83s"></span>
-      <span class="lb" style="--c:3;--r:2;--w:3;--dx:-0.720;--dy:2.40;--d:0.88s"></span>
-      <span class="lb" style="--c:0;--r:1;--w:2;--dx:3.870;--dy:3.60;--d:1.02s"></span>
-      <span class="lb" style="--c:2;--r:1;--w:4;--dx:2.150;--dy:3.60;--d:1.07s"></span>
-      <span class="lb lb--cima" style="--c:0;--r:0;--w:3;--dx:6.120;--dy:4.80;--d:1.26s"></span>
-      <span class="lb lb--cima" style="--c:3;--r:0;--w:3;--dx:4.400;--dy:4.80;--d:1.31s"></span>
-      <img class="cargador__img" src="media/fotos/logo-lego.webp" alt="" width="512" height="512">
+    <div id="cargador" class="cargador" role="status" aria-live="polite">
+      <span class="sr-only">Cargando</span>
+      <div class="cargador__escena" aria-hidden="true">
+        <span class="cargador__suelo"></span>
+        <span
+          class="lb lb--base"
+          style="--c: 0; --r: 4; --w: 2; --dx: -4.09; --dy: 0; --d: 0.3s"
+        ></span>
+        <span
+          class="lb lb--base"
+          style="--c: 2; --r: 4; --w: 3; --dx: -5.5; --dy: 0; --d: 0.35s"
+        ></span>
+        <span
+          class="lb lb--base"
+          style="--c: 5; --r: 4; --w: 1; --dx: -6.6; --dy: 0; --d: 0.4s"
+        ></span>
+        <span
+          class="lb"
+          style="--c: 0; --r: 3; --w: 4; --dx: -2.01; --dy: 1.2; --d: 0.54s"
+        ></span>
+        <span
+          class="lb"
+          style="--c: 4; --r: 3; --w: 2; --dx: -3.73; --dy: 1.2; --d: 0.59s"
+        ></span>
+        <span
+          class="lb"
+          style="--c: 0; --r: 2; --w: 1; --dx: 1.48; --dy: 2.4; --d: 0.78s"
+        ></span>
+        <span
+          class="lb"
+          style="--c: 1; --r: 2; --w: 2; --dx: 0.69; --dy: 2.4; --d: 0.83s"
+        ></span>
+        <span
+          class="lb"
+          style="--c: 3; --r: 2; --w: 3; --dx: -0.72; --dy: 2.4; --d: 0.88s"
+        ></span>
+        <span
+          class="lb"
+          style="--c: 0; --r: 1; --w: 2; --dx: 3.87; --dy: 3.6; --d: 1.02s"
+        ></span>
+        <span
+          class="lb"
+          style="--c: 2; --r: 1; --w: 4; --dx: 2.15; --dy: 3.6; --d: 1.07s"
+        ></span>
+        <span
+          class="lb lb--cima"
+          style="--c: 0; --r: 0; --w: 3; --dx: 6.12; --dy: 4.8; --d: 1.26s"
+        ></span>
+        <span
+          class="lb lb--cima"
+          style="--c: 3; --r: 0; --w: 3; --dx: 4.4; --dy: 4.8; --d: 1.31s"
+        ></span>
+        <img
+          class="cargador__img"
+          src="media/home/logo-lego.webp"
+          alt=""
+          width="512"
+          height="512"
+        />
+      </div>
     </div>
-  </div>
 
-  <main id="contenido" class="pt-16" tabindex="-1">
+    <main id="contenido" class="pt-16" tabindex="-1">
+      <!-- Montaje del muñeco -->
+      <section id="montaje" class="montaje" aria-labelledby="titulo-inicio">
+        <div class="montaje__escena">
+          <div class="montaje__visor">
+            <model-viewer
+              class="mv mv--completo"
+              src="media/modelos/lego_completo.glb?v=4"
+              alt="Emmet, minifigura de LEGO con casco rojo y chaleco naranja, ya montado. Arrástralo para girarlo en cualquier dirección."
+              camera-orbit="0deg 80deg 1.05m"
+              camera-target="0m 0.2m 0m"
+              field-of-view="30deg"
+              min-camera-orbit="auto 0deg 1.05m"
+              max-camera-orbit="auto 180deg 1.05m"
+              min-field-of-view="30deg"
+              max-field-of-view="30deg"
+              exposure="1.1"
+              shadow-intensity="0.6"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+              camera-controls
+              disable-zoom
+              disable-pan
+              touch-action="pan-y"
+            ></model-viewer>
+            <model-viewer
+              class="mv mv--parte mv--piernas"
+              src="media/modelos/lego_piernas.glb?v=4"
+              alt="Piernas naranjas de la minifigura con cinturón y placa EMMET"
+              camera-orbit="0deg 80deg 1.05m"
+              camera-target="0m 0.2m 0m"
+              field-of-view="30deg"
+              min-camera-orbit="auto 60deg 1.05m"
+              max-camera-orbit="auto 100deg 1.05m"
+              exposure="1.1"
+              shadow-intensity="0.6"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+            ></model-viewer>
+            <model-viewer
+              class="mv mv--parte mv--torso"
+              src="media/modelos/lego_torso.glb?v=4"
+              alt="Torso de la minifigura con chaleco reflectante y brazos azules"
+              camera-orbit="0deg 80deg 1.05m"
+              camera-target="0m 0.2m 0m"
+              field-of-view="30deg"
+              min-camera-orbit="auto 60deg 1.05m"
+              max-camera-orbit="auto 100deg 1.05m"
+              exposure="1.1"
+              shadow-intensity="0.6"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+            ></model-viewer>
+            <model-viewer
+              class="mv mv--parte mv--cabeza"
+              src="media/modelos/lego_cabeza.glb?v=4"
+              alt="Cabeza sonriente de la minifigura con casco rojo de obra"
+              camera-orbit="0deg 80deg 1.05m"
+              camera-target="0m 0.2m 0m"
+              field-of-view="30deg"
+              min-camera-orbit="auto 60deg 1.05m"
+              max-camera-orbit="auto 100deg 1.05m"
+              exposure="1.1"
+              shadow-intensity="0.6"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+            ></model-viewer>
+          </div>
 
-    <!-- Montaje del muñeco -->
-    <section id="montaje" class="montaje" aria-labelledby="titulo-inicio">
-      <div class="montaje__escena">
-        <div class="montaje__visor">
-          <model-viewer class="mv mv--completo" src="media/modelos/lego_completo.glb?v=4" alt="Emmet, minifigura de LEGO con casco rojo y chaleco naranja, ya montado. Arrástralo para girarlo en cualquier dirección." camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 0deg 1.05m" max-camera-orbit="auto 180deg 1.05m" min-field-of-view="30deg" max-field-of-view="30deg" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager" camera-controls disable-zoom disable-pan touch-action="pan-y"></model-viewer>
-          <model-viewer class="mv mv--parte mv--piernas" src="media/modelos/lego_piernas.glb?v=4" alt="Piernas naranjas de la minifigura con cinturón y placa EMMET" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
-          <model-viewer class="mv mv--parte mv--torso" src="media/modelos/lego_torso.glb?v=4" alt="Torso de la minifigura con chaleco reflectante y brazos azules" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
-          <model-viewer class="mv mv--parte mv--cabeza" src="media/modelos/lego_cabeza.glb?v=4" alt="Cabeza sonriente de la minifigura con casco rojo de obra" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <div class="montaje__texto">
+            <h1 id="titulo-inicio" class="montaje__h1">LEGO</h1>
+            <p class="montaje__sub">Pieza a pieza, una historia de juego</p>
+            <div class="montaje__acciones">
+              <a href="#historia" class="btn btn--amarillo">Empieza el viaje</a>
+              <button type="button" id="reset-vista" class="btn btn--amarillo">
+                Restablecer vista
+              </button>
+            </div>
+          </div>
+          <p class="montaje__aviso" aria-hidden="true">
+            <span class="montaje__aviso-t">Baja para montarlo</span
+            ><span class="montaje__flecha">↓</span>
+          </p>
         </div>
+      </section>
 
-        <div class="montaje__texto">
-          <h1 id="titulo-inicio" class="montaje__h1">LEGO</h1>
-          <p class="montaje__sub">Pieza a pieza, una historia de juego</p>
-          <div class="montaje__acciones">
-            <a href="#historia" class="btn btn--amarillo">Empieza el viaje</a>
-            <button type="button" id="reset-vista" class="btn btn--amarillo">Restablecer vista</button>
+      <!-- Historia -->
+      <section id="historia" class="historia" aria-labelledby="titulo-historia">
+        <div class="historia__marco">
+          <header class="historia__cab">
+            <p class="etiqueta etiqueta--amarilla">Historia</p>
+            <h2 id="titulo-historia" class="titulo titulo--claro">
+              Una historia pieza a pieza
+            </h2>
+          </header>
+          <div class="historia__viewport">
+            <ol class="historia__pista">
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1934">1934 – 1936</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 38"
+                    src="media/home/logos/logo-01-1934.webp"
+                    width="334"
+                    height="90"
+                    alt="Logotipo con letras negras de trazo grueso y adornos"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Nace LEGO</h3>
+                <p class="epoca__texto">
+                  Ole Kirk Kristiansen, carpintero de Billund (Dinamarca),
+                  bautiza su taller de juguetes de madera como LEGO, de «leg
+                  godt», que en danés significa «juega bien».
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1936">1936 – 1946</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 44.2"
+                    src="media/home/logos/logo-02-1936.webp"
+                    width="340"
+                    height="69"
+                    alt="Logotipo tipográfico fino con la leyenda «Fabriken LEGO Billund»"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Juguetes de madera</h3>
+                <p class="epoca__texto">
+                  El taller fabrica patos, camiones y yoyós de madera. En 1942
+                  un incendio destruye la fábrica, y Ole Kirk la reconstruye más
+                  grande.
+                </p>
+                <img
+                  class="lego-fig lego-fig--solo-escritorio"
+                  src="media/legos/lego-dino.webp"
+                  alt=""
+                  width="77"
+                  height="93"
+                  style="--r: 8%"
+                  aria-hidden="true"
+                />
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1946">1946 – 1948</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 23.9"
+                    src="media/home/logos/logo-03-1946-klodser.webp"
+                    width="357"
+                    height="229"
+                    alt="Logotipo con letras naranjas y la palabra Klodser escrita a mano en azul"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">LEGO Klodser</h3>
+                <p class="epoca__texto">
+                  «Klodser» significa «bloques». La empresa compra la primera
+                  máquina de inyección de plástico de Dinamarca y los juguetes
+                  de plástico empiezan a convivir con los de madera.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1946">1946 – 1950</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 29.7"
+                    src="media/home/logos/logo-04-1946-bloque.webp"
+                    width="332"
+                    height="141"
+                    alt="Logotipo con letras amarillas en relieve y la leyenda Billund Denmark"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Billund, Dinamarca</h3>
+                <p class="epoca__texto">
+                  Letras en relieve con el lugar de origen bien visible:
+                  Billund, Dinamarca. Es la etiqueta de una marca pequeña que
+                  empieza a mirar a otros países.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1948">1948 – 1950</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 24.6"
+                    src="media/home/logos/logo-05-1948-ovalo-negro.webp"
+                    width="317"
+                    height="194"
+                    alt="Óvalo negro con las letras LEGO en amarillo inclinadas"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">El primer óvalo</h3>
+                <p class="epoca__texto">
+                  Aparece la forma ovalada y las letras inclinadas que acabarán
+                  siendo la seña de identidad de LEGO. En 1949 llegan los
+                  primeros ladrillos que encajan entre sí.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1950">1950 – 1953</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 19"
+                    src="media/home/logos/logo-06-1950-redondo.webp"
+                    width="240"
+                    height="240"
+                    alt="Sello redondo negro y blanco con las letras LEGO en rojo y las palabras Billund y Danmark"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Sello redondo</h3>
+                <p class="epoca__texto">
+                  Godtfred Kirk Christiansen, hijo del fundador, asume más
+                  responsabilidad en la empresa y empieza a pensar en un sistema
+                  de juego completo.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1952">1952 – 1953</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 30.4"
+                    src="media/home/logos/logo-07-1952-rojo.webp"
+                    width="343"
+                    height="140"
+                    alt="Logotipo con las letras LEGO en rojo sobre fondo blanco"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Letras rojas</h3>
+                <p class="epoca__texto">
+                  Un logotipo sencillo, solo con letras rojas. Los ladrillos se
+                  venden todavía como «Automatic Binding Bricks», nombre que
+                  pronto cambiará.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1953">1953 – 1955</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 25.2"
+                    src="media/home/logos/logo-08-1953-amarillo.webp"
+                    width="341"
+                    height="197"
+                    alt="Letras rojas sobre un rectángulo amarillo"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">LEGO Mursten</h3>
+                <p class="epoca__texto">
+                  Los ladrillos pasan a llamarse «LEGO Mursten», es decir,
+                  ladrillos LEGO. El rojo y el amarillo, los colores de la
+                  marca, ya conviven en el logotipo.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1953">1953 – 1954</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 24.4"
+                    src="media/home/logos/logo-09-1953-ovalo-puntos.webp"
+                    width="347"
+                    height="213"
+                    alt="Óvalo rojo con las letras LEGO en blanco y un punto blanco a cada lado"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Óvalo con puntos</h3>
+                <p class="epoca__texto">
+                  Vuelve el óvalo, ahora rojo, con las letras blancas
+                  redondeadas y un punto a cada lado.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1954">1954 – 1955</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 28.1"
+                    src="media/home/logos/logo-10-1954-ovalo.webp"
+                    width="349"
+                    height="164"
+                    alt="Óvalo rojo anaranjado con las letras LEGO en blanco y contorno negro"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Óvalo con contorno</h3>
+                <p class="epoca__texto">
+                  Las letras se perfilan en negro, y los puntos laterales
+                  también. Es el último paso antes del gran salto de 1955.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1955">1955 – 1959</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 25.3"
+                    src="media/home/logos/logo-11-1955-ovalo.webp"
+                    width="365"
+                    height="209"
+                    alt="Óvalo rojo con las letras LEGO en blanco con contorno negro"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">El sistema de juego</h3>
+                <p class="epoca__texto">
+                  En 1955 nace el «Sistema de juego LEGO»: sets que se pueden
+                  combinar entre sí. En 1958 se patenta el sistema de tacos y
+                  tubos que da a los ladrillos su agarre actual.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1959">1959 – 1960</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 24.3"
+                    src="media/home/logos/logo-12-1959-system.webp"
+                    width="345"
+                    height="216"
+                    alt="Óvalo rojo con las letras LEGO y la palabra System debajo"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">LEGO System</h3>
+                <p class="epoca__texto">
+                  El óvalo estrena la palabra «System», con la que la marca
+                  presume de piezas compatibles entre sí.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1960">1960 – 1964</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 26.9"
+                    src="media/home/logos/logo-13-1960-naranja.webp"
+                    width="364"
+                    height="185"
+                    alt="Rectángulo naranja con las letras LEGO y la palabra System en cursiva amarilla"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Todo plástico</h3>
+                <p class="epoca__texto">
+                  En 1960 un incendio destruye el almacén de juguetes de madera
+                  y la empresa decide dedicarse solo al plástico. En 1963 adopta
+                  el plástico ABS, el que se sigue usando.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1964">1964 – 1972</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 26.4"
+                    src="media/home/logos/logo-14-1964-franjas.webp"
+                    width="357"
+                    height="188"
+                    alt="Rectángulo rojo con las letras LEGO y franjas de colores amarilla, roja, azul, blanca y negra"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">Trenes y LEGOLAND</h3>
+                <p class="epoca__texto">
+                  Años de expansión: llegan los trenes de LEGO en 1966, abre
+                  LEGOLAND Billund en 1968 y nace DUPLO en 1969, para los más
+                  pequeños.
+                </p>
+              </li>
+              <li class="epoca">
+                <p class="epoca__anio" data-anio="1972">1972 – 1998</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 18.9"
+                    src="media/home/logos/logo-15-1972-cuadrado.webp"
+                    width="256"
+                    height="258"
+                    alt="Cuadrado rojo con las letras LEGO en blanco con contorno amarillo y negro"
+                    loading="lazy"
+                    decoding="async"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">El cuadrado rojo</h3>
+                <p class="epoca__texto">
+                  Nace el cuadrado rojo con letras redondeadas y contorno
+                  amarillo, muy parecido al actual. En 1978 llega la minifigura,
+                  de la que Emmet es un buen ejemplo.
+                </p>
+              </li>
+              <li class="epoca epoca--hoy">
+                <p class="epoca__anio" data-anio="1998">1998 – hoy</p>
+                <div class="epoca__logo">
+                  <img
+                    style="--w: 19"
+                    src="media/home/logo-lego.webp"
+                    alt="Logotipo actual de LEGO: cuadrado rojo con las letras blancas y contorno amarillo"
+                    width="160"
+                    height="160"
+                    class="epoca__img"
+                  />
+                </div>
+                <h3 class="epoca__titulo">LEGO hoy</h3>
+                <p class="epoca__texto">
+                  El logotipo se simplifica y se queda como hoy lo conocemos. En
+                  1998 llega LEGO Mindstorms y en 2014 Emmet protagoniza La LEGO
+                  película.
+                </p>
+              </li>
+            </ol>
           </div>
         </div>
-        <p class="montaje__aviso" aria-hidden="true"><span class="montaje__aviso-t">Baja para montarlo</span><span class="montaje__flecha">↓</span></p>
-      </div>
-    </section>
+      </section>
 
-    <!-- Historia -->
-    <section id="historia" class="historia" aria-labelledby="titulo-historia">
-      <div class="historia__marco">
-        <header class="historia__cab">
-          <p class="etiqueta etiqueta--amarilla">Historia</p>
-          <h2 id="titulo-historia" class="titulo titulo--claro">Una historia pieza a pieza</h2>
-        </header>
-        <div class="historia__viewport">
-          <ol class="historia__pista">
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1934">1934 – 1936</p>
-              <div class="epoca__logo"><img style="--w:38.0" src="media/fotos/logos/logo-01-1934.webp" width="334" height="90" alt="Logotipo con letras negras de trazo grueso y adornos" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Nace LEGO</h3>
-              <p class="epoca__texto">Ole Kirk Kristiansen, carpintero de Billund (Dinamarca), bautiza su taller de juguetes de madera como LEGO, de «leg godt», que en danés significa «juega bien».</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1936">1936 – 1946</p>
-              <div class="epoca__logo"><img style="--w:44.2" src="media/fotos/logos/logo-02-1936.webp" width="340" height="69" alt="Logotipo tipográfico fino con la leyenda «Fabriken LEGO Billund»" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Juguetes de madera</h3>
-              <p class="epoca__texto">El taller fabrica patos, camiones y yoyós de madera. En 1942 un incendio destruye la fábrica, y Ole Kirk la reconstruye más grande.</p>
-              <img class="lego-fig lego-fig--solo-escritorio" src="media/legos/lego-dino.webp" alt="" width="77" height="93" style="--r: 8%" aria-hidden="true">
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1946">1946 – 1948</p>
-              <div class="epoca__logo"><img style="--w:23.9" src="media/fotos/logos/logo-03-1946-klodser.webp" width="357" height="229" alt="Logotipo con letras naranjas y la palabra Klodser escrita a mano en azul" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">LEGO Klodser</h3>
-              <p class="epoca__texto">«Klodser» significa «bloques». La empresa compra la primera máquina de inyección de plástico de Dinamarca y los juguetes de plástico empiezan a convivir con los de madera.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1946">1946 – 1950</p>
-              <div class="epoca__logo"><img style="--w:29.7" src="media/fotos/logos/logo-04-1946-bloque.webp" width="332" height="141" alt="Logotipo con letras amarillas en relieve y la leyenda Billund Denmark" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Billund, Dinamarca</h3>
-              <p class="epoca__texto">Letras en relieve con el lugar de origen bien visible: Billund, Dinamarca. Es la etiqueta de una marca pequeña que empieza a mirar a otros países.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1948">1948 – 1950</p>
-              <div class="epoca__logo"><img style="--w:24.6" src="media/fotos/logos/logo-05-1948-ovalo-negro.webp" width="317" height="194" alt="Óvalo negro con las letras LEGO en amarillo inclinadas" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">El primer óvalo</h3>
-              <p class="epoca__texto">Aparece la forma ovalada y las letras inclinadas que acabarán siendo la seña de identidad de LEGO. En 1949 llegan los primeros ladrillos que encajan entre sí.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1950">1950 – 1953</p>
-              <div class="epoca__logo"><img style="--w:19.0" src="media/fotos/logos/logo-06-1950-redondo.webp" width="240" height="240" alt="Sello redondo negro y blanco con las letras LEGO en rojo y las palabras Billund y Danmark" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Sello redondo</h3>
-              <p class="epoca__texto">Godtfred Kirk Christiansen, hijo del fundador, asume más responsabilidad en la empresa y empieza a pensar en un sistema de juego completo.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1952">1952 – 1953</p>
-              <div class="epoca__logo"><img style="--w:30.4" src="media/fotos/logos/logo-07-1952-rojo.webp" width="343" height="140" alt="Logotipo con las letras LEGO en rojo sobre fondo blanco" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Letras rojas</h3>
-              <p class="epoca__texto">Un logotipo sencillo, solo con letras rojas. Los ladrillos se venden todavía como «Automatic Binding Bricks», nombre que pronto cambiará.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1953">1953 – 1955</p>
-              <div class="epoca__logo"><img style="--w:25.2" src="media/fotos/logos/logo-08-1953-amarillo.webp" width="341" height="197" alt="Letras rojas sobre un rectángulo amarillo" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">LEGO Mursten</h3>
-              <p class="epoca__texto">Los ladrillos pasan a llamarse «LEGO Mursten», es decir, ladrillos LEGO. El rojo y el amarillo, los colores de la marca, ya conviven en el logotipo.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1953">1953 – 1954</p>
-              <div class="epoca__logo"><img style="--w:24.4" src="media/fotos/logos/logo-09-1953-ovalo-puntos.webp" width="347" height="213" alt="Óvalo rojo con las letras LEGO en blanco y un punto blanco a cada lado" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Óvalo con puntos</h3>
-              <p class="epoca__texto">Vuelve el óvalo, ahora rojo, con las letras blancas redondeadas y un punto a cada lado.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1954">1954 – 1955</p>
-              <div class="epoca__logo"><img style="--w:28.1" src="media/fotos/logos/logo-10-1954-ovalo.webp" width="349" height="164" alt="Óvalo rojo anaranjado con las letras LEGO en blanco y contorno negro" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Óvalo con contorno</h3>
-              <p class="epoca__texto">Las letras se perfilan en negro, y los puntos laterales también. Es el último paso antes del gran salto de 1955.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1955">1955 – 1959</p>
-              <div class="epoca__logo"><img style="--w:25.3" src="media/fotos/logos/logo-11-1955-ovalo.webp" width="365" height="209" alt="Óvalo rojo con las letras LEGO en blanco con contorno negro" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">El sistema de juego</h3>
-              <p class="epoca__texto">En 1955 nace el «Sistema de juego LEGO»: sets que se pueden combinar entre sí. En 1958 se patenta el sistema de tacos y tubos que da a los ladrillos su agarre actual.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1959">1959 – 1960</p>
-              <div class="epoca__logo"><img style="--w:24.3" src="media/fotos/logos/logo-12-1959-system.webp" width="345" height="216" alt="Óvalo rojo con las letras LEGO y la palabra System debajo" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">LEGO System</h3>
-              <p class="epoca__texto">El óvalo estrena la palabra «System», con la que la marca presume de piezas compatibles entre sí.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1960">1960 – 1964</p>
-              <div class="epoca__logo"><img style="--w:26.9" src="media/fotos/logos/logo-13-1960-naranja.webp" width="364" height="185" alt="Rectángulo naranja con las letras LEGO y la palabra System en cursiva amarilla" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Todo plástico</h3>
-              <p class="epoca__texto">En 1960 un incendio destruye el almacén de juguetes de madera y la empresa decide dedicarse solo al plástico. En 1963 adopta el plástico ABS, el que se sigue usando.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1964">1964 – 1972</p>
-              <div class="epoca__logo"><img style="--w:26.4" src="media/fotos/logos/logo-14-1964-franjas.webp" width="357" height="188" alt="Rectángulo rojo con las letras LEGO y franjas de colores amarilla, roja, azul, blanca y negra" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">Trenes y LEGOLAND</h3>
-              <p class="epoca__texto">Años de expansión: llegan los trenes de LEGO en 1966, abre LEGOLAND Billund en 1968 y nace DUPLO en 1969, para los más pequeños.</p>
-            </li>
-            <li class="epoca">
-              <p class="epoca__anio" data-anio="1972">1972 – 1998</p>
-              <div class="epoca__logo"><img style="--w:18.9" src="media/fotos/logos/logo-15-1972-cuadrado.webp" width="256" height="258" alt="Cuadrado rojo con las letras LEGO en blanco con contorno amarillo y negro" loading="lazy" decoding="async" class="epoca__img"></div>
-              <h3 class="epoca__titulo">El cuadrado rojo</h3>
-              <p class="epoca__texto">Nace el cuadrado rojo con letras redondeadas y contorno amarillo, muy parecido al actual. En 1978 llega la minifigura, de la que Emmet es un buen ejemplo.</p>
-            </li>
-            <li class="epoca epoca--hoy">
-              <p class="epoca__anio" data-anio="1998">1998 – hoy</p>
-              <div class="epoca__logo"><img style="--w:19" src="media/fotos/logo-lego.webp" alt="Logotipo actual de LEGO: cuadrado rojo con las letras blancas y contorno amarillo" width="160" height="160" class="epoca__img"></div>
-              <h3 class="epoca__titulo">LEGO hoy</h3>
-              <p class="epoca__texto">El logotipo se simplifica y se queda como hoy lo conocemos. En 1998 llega LEGO Mindstorms y en 2014 Emmet protagoniza La LEGO película.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cifras -->
-    <section id="cifras" class="cifras" aria-labelledby="titulo-cifras">
-      <div class="contenedor">
-        <p class="etiqueta">LEGO en cifras</p>
-        <h2 id="titulo-cifras" class="titulo">LEGO en cifras</h2>
-        <ul class="cifras__lista">
-          <li class="dato">
-            <div class="dato__in"><p class="dato__num" data-contador="1932">1932</p><p class="etiqueta">Año de fundación</p><p class="dato__txt">Ole Kirk Kristiansen empieza a fabricar juguetes de madera en Billund, en Dinamarca. Dos años después, el taller pasará a llamarse LEGO.</p></div>
-          </li>
-          <li class="dato">
-            <div class="dato__in"><p class="dato__num" data-contador="1958">1958</p><p class="etiqueta">Año de la patente</p><p class="dato__txt">Se patenta el sistema de tacos y tubos que da su agarre al ladrillo: las piezas de hace más de 60 años siguen encajando con las de hoy.</p></div>
-          </li>
-          <li class="dato lego-base">
-            <img class="lego-fig lego-fig--solo-escritorio" src="media/legos/lego-ninja.webp" alt="" width="68" height="90" style="--r: 9%" aria-hidden="true">
-            <div class="dato__in"><p class="dato__num" data-contador="915">915</p><p class="etiqueta">Millones de combinaciones</p><p class="dato__txt">Con solo seis ladrillos de 2×4 se pueden montar 915.103.765 combinaciones distintas.</p></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Sigue explorando -->
-    <section id="explorar" class="explorar" aria-labelledby="titulo-explorar">
-      <div class="contenedor">
-        <p class="etiqueta etiqueta--negra">Explora la marca</p>
-        <h2 id="titulo-explorar" class="titulo">Sigue explorando</h2>
-        <ul class="explorar__lista">
-          <li class="tarjeta-wrap">
-            <a class="tarjeta" href="universos.html">
-              <div class="tarjeta__imagen"><img src="media/fotos/universos.webp" alt="Selección de personajes de LEGO: Harry Potter, Darth Vader, Kai de Ninjago, Iron Man, un policía de LEGO City y Jack Sparrow" width="880" height="440" loading="lazy"></div>
-              <div class="tarjeta__cuerpo">
-                <div><p class="etiqueta">Sets y catálogo</p><h3 class="tarjeta__titulo">Universos</h3><p class="tarjeta__txt">Elige un universo y descubre sus sets.</p></div>
-                <span class="tarjeta__boton">Ver universos</span>
+      <!-- Cifras -->
+      <section id="cifras" class="cifras" aria-labelledby="titulo-cifras">
+        <div class="contenedor">
+          <p class="etiqueta">LEGO en cifras</p>
+          <h2 id="titulo-cifras" class="titulo">LEGO en cifras</h2>
+          <ul class="cifras__lista">
+            <li class="dato">
+              <div class="dato__in">
+                <p class="dato__num" data-contador="1932">1932</p>
+                <p class="etiqueta">Año de fundación</p>
+                <p class="dato__txt">
+                  Ole Kirk Kristiansen empieza a fabricar juguetes de madera en
+                  Billund, en Dinamarca. Dos años después, el taller pasará a
+                  llamarse LEGO.
+                </p>
               </div>
-            </a>
-          </li>
-          <li class="tarjeta-wrap lego-base">
-            <img class="lego-fig lego-fig--solo-escritorio" src="media/legos/lego-chef.webp" alt="" width="68" height="100" style="--r: 12%" aria-hidden="true">
-            <a class="tarjeta" href="fabrica.html">
-              <div class="tarjeta__imagen"><img src="media/fotos/fabrica.webp" alt="Fábrica de LEGO en Kladno (República Checa), con el logotipo rojo en la fachada y camiones de reparto" width="1100" height="550" loading="lazy"></div>
-              <div class="tarjeta__cuerpo">
-                <div><p class="etiqueta">Cómo se hace</p><h3 class="tarjeta__titulo">La fábrica</h3><p class="tarjeta__txt">Mira cómo nace cada pieza, paso a paso.</p></div>
-                <span class="tarjeta__boton">Ver la fábrica</span>
+            </li>
+            <li class="dato">
+              <div class="dato__in">
+                <p class="dato__num" data-contador="1958">1958</p>
+                <p class="etiqueta">Año de la patente</p>
+                <p class="dato__txt">
+                  Se patenta el sistema de tacos y tubos que da su agarre al
+                  ladrillo: las piezas de hace más de 60 años siguen encajando
+                  con las de hoy.
+                </p>
               </div>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer bg-lego-red pb-6 pt-12 font-body text-lego-white">
-    <div class="mx-auto max-w-7xl px-4 md:px-8">
-
-      <div class="grid gap-8 md:grid-cols-[1fr_3fr]">
-        <div>
-          <a href="index.html" aria-label="LEGO, ir al inicio">
-            <img src="media/fotos/logo-lego.webp" alt="" width="56" height="56" class="h-14 w-14 rounded-sm">
-          </a>
-          <p class="mt-2 text-sm">Descubre la marca pieza a pieza.</p>
-          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Redes sociales">
-            <li><a class="social" href="https://www.instagram.com/lego" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
-            <li><a class="social" href="https://www.youtube.com/lego" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
-            <li><a class="social" href="https://www.tiktok.com/@lego" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
-            <li><a class="social" href="https://www.facebook.com/LEGO" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
-            <li><a class="social" href="https://x.com/LEGO_Group" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+            </li>
+            <li class="dato lego-base">
+              <img
+                class="lego-fig lego-fig--solo-escritorio"
+                src="media/legos/lego-ninja.webp"
+                alt=""
+                width="68"
+                height="90"
+                style="--r: 9%"
+                aria-hidden="true"
+              />
+              <div class="dato__in">
+                <p class="dato__num" data-contador="915">915</p>
+                <p class="etiqueta">Millones de combinaciones</p>
+                <p class="dato__txt">
+                  Con solo seis ladrillos de 2×4 se pueden montar 915.103.765
+                  combinaciones distintas.
+                </p>
+              </div>
+            </li>
           </ul>
         </div>
+      </section>
 
-        <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
-          <nav aria-label="Quiénes somos">
-            <h2 class="font-title text-lg font-semibold text-lego-yellow">Quiénes somos</h2>
-            <ul class="mt-2 space-y-1 text-sm">
-              <li><a class="foot-link" href="https://www.lego.com/es-es/aboutus" target="_blank" rel="noopener">Sobre LEGO</a></li>
-              <li><a class="foot-link" href="https://www.lego.com/es-es/aboutus" target="_blank" rel="noopener">Sostenibilidad</a></li>
-              <li><a class="foot-link" href="https://www.lego.com/es-es/aboutus" target="_blank" rel="noopener">Empleo</a></li>
-            </ul>
-          </nav>
-          <nav aria-label="Atención al cliente">
-            <h2 class="font-title text-lg font-semibold text-lego-yellow">Atención al cliente</h2>
-            <ul class="mt-2 space-y-1 text-sm">
-              <li><a class="foot-link" href="https://www.lego.com/es-es/service" target="_blank" rel="noopener">Contacto</a></li>
-              <li><a class="foot-link" href="https://www.lego.com/es-es/service" target="_blank" rel="noopener">Preguntas frecuentes</a></li>
-              <li><a class="foot-link" href="https://www.lego.com/es-es/service" target="_blank" rel="noopener">Instrucciones</a></li>
-            </ul>
-          </nav>
-          <nav aria-label="Atracciones">
-            <h2 class="font-title text-lg font-semibold text-lego-yellow">Atracciones</h2>
-            <ul class="mt-2 space-y-1 text-sm">
-              <li><a class="foot-link" href="https://www.legoland.com" target="_blank" rel="noopener">LEGOLAND</a></li>
-              <li><a class="foot-link" href="https://www.lego.com/es-es" target="_blank" rel="noopener">LEGO House</a></li>
-              <li><a class="foot-link" href="https://www.lego.com/es-es" target="_blank" rel="noopener">LEGO Stores</a></li>
-            </ul>
-          </nav>
-          <nav aria-label="Más información">
-            <h2 class="font-title text-lg font-semibold text-lego-yellow">Más información</h2>
-            <ul class="mt-2 space-y-1 text-sm">
-              <li><a class="foot-link" href="index.html">Inicio</a></li>
-              <li><a class="foot-link" href="universos.html">Universos</a></li>
-              <li><a class="foot-link" href="fabrica.html">La fábrica</a></li>
-            </ul>
-          </nav>
+      <!-- Sigue explorando -->
+      <section id="explorar" class="explorar" aria-labelledby="titulo-explorar">
+        <div class="contenedor">
+          <p class="etiqueta etiqueta--negra">Explora la marca</p>
+          <h2 id="titulo-explorar" class="titulo">Sigue explorando</h2>
+          <ul class="explorar__lista">
+            <li class="tarjeta-wrap">
+              <a class="tarjeta" href="universos.html">
+                <div class="tarjeta__imagen">
+                  <img
+                    src="media/home/universos.webp"
+                    alt="Selección de personajes de LEGO: Harry Potter, Darth Vader, Kai de Ninjago, Iron Man, un policía de LEGO City y Jack Sparrow"
+                    width="880"
+                    height="440"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tarjeta__cuerpo">
+                  <div>
+                    <p class="etiqueta">Sets y catálogo</p>
+                    <h3 class="tarjeta__titulo">Universos</h3>
+                    <p class="tarjeta__txt">
+                      Elige un universo y descubre sus sets.
+                    </p>
+                  </div>
+                  <span class="tarjeta__boton">Ver universos</span>
+                </div>
+              </a>
+            </li>
+            <li class="tarjeta-wrap lego-base">
+              <img
+                class="lego-fig lego-fig--solo-escritorio"
+                src="media/legos/lego-chef.webp"
+                alt=""
+                width="68"
+                height="100"
+                style="--r: 12%"
+                aria-hidden="true"
+              />
+              <a class="tarjeta" href="fabrica.html">
+                <div class="tarjeta__imagen">
+                  <img
+                    src="media/home/fabrica.webp"
+                    alt="Fábrica de LEGO en Kladno (República Checa), con el logotipo rojo en la fachada y camiones de reparto"
+                    width="1100"
+                    height="550"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tarjeta__cuerpo">
+                  <div>
+                    <p class="etiqueta">Cómo se hace</p>
+                    <h3 class="tarjeta__titulo">La fábrica</h3>
+                    <p class="tarjeta__txt">
+                      Mira cómo nace cada pieza, paso a paso.
+                    </p>
+                  </div>
+                  <span class="tarjeta__boton">Ver la fábrica</span>
+                </div>
+              </a>
+            </li>
+          </ul>
         </div>
-      </div>
+      </section>
+    </main>
 
-      <div class="mt-8 pt-4 text-xs">
-        <ul class="flex flex-wrap gap-x-5 gap-y-1">
-          <li><a class="foot-link" href="https://www.lego.com/es-es/legal" target="_blank" rel="noopener">Cookies</a></li>
-          <li><a class="foot-link" href="https://www.lego.com/es-es/legal" target="_blank" rel="noopener">Accesibilidad</a></li>
-          <li><a class="foot-link" href="https://www.lego.com/es-es/legal" target="_blank" rel="noopener">Privacidad</a></li>
-        </ul>
-        <div class="mt-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+    <footer class="footer bg-lego-red pb-6 pt-12 font-body text-lego-white">
+      <div class="mx-auto max-w-7xl px-4 md:px-8">
+        <div class="grid gap-8 md:grid-cols-[1fr_3fr]">
           <div>
-            <p><span class="font-semibold text-lego-yellow">Integrantes:</span> Alena Robles, Jaime Amaya, Martina García y Aitor Ochoa</p>
-            <p class="mt-1">Proyecto académico UDIT 2026/27  MWHE</p>
+            <a href="index.html" aria-label="LEGO, ir al inicio">
+              <img
+                src="media/home/logo-lego.webp"
+                alt=""
+                width="56"
+                height="56"
+                class="h-14 w-14 rounded-sm"
+              />
+            </a>
+            <p class="mt-2 text-sm">Descubre la marca pieza a pieza.</p>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Redes sociales">
+              <li>
+                <a
+                  class="social"
+                  href="https://www.instagram.com/lego"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Instagram"
+                  ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  class="social"
+                  href="https://www.youtube.com/lego"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="YouTube"
+                  ><i class="fa-brands fa-youtube" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  class="social"
+                  href="https://www.tiktok.com/@lego"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="TikTok"
+                  ><i class="fa-brands fa-tiktok" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  class="social"
+                  href="https://www.facebook.com/LEGO"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Facebook"
+                  ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  class="social"
+                  href="https://x.com/LEGO_Group"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="X"
+                  ><i class="fa-brands fa-x-twitter" aria-hidden="true"></i
+                ></a>
+              </li>
+            </ul>
           </div>
-          <a class="foot-link font-pixel" href="#top">Volver arriba ↑</a>
+
+          <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+            <nav aria-label="Quiénes somos">
+              <h2 class="font-title text-lg font-semibold text-lego-yellow">
+                Quiénes somos
+              </h2>
+              <ul class="mt-2 space-y-1 text-sm">
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.lego.com/es-es/aboutus"
+                    target="_blank"
+                    rel="noopener"
+                    >Sobre LEGO</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.lego.com/es-es/aboutus"
+                    target="_blank"
+                    rel="noopener"
+                    >Sostenibilidad</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.lego.com/es-es/aboutus"
+                    target="_blank"
+                    rel="noopener"
+                    >Empleo</a
+                  >
+                </li>
+              </ul>
+            </nav>
+            <nav aria-label="Atención al cliente">
+              <h2 class="font-title text-lg font-semibold text-lego-yellow">
+                Atención al cliente
+              </h2>
+              <ul class="mt-2 space-y-1 text-sm">
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.lego.com/es-es/service"
+                    target="_blank"
+                    rel="noopener"
+                    >Contacto</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.lego.com/es-es/service"
+                    target="_blank"
+                    rel="noopener"
+                    >Preguntas frecuentes</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.lego.com/es-es/service"
+                    target="_blank"
+                    rel="noopener"
+                    >Instrucciones</a
+                  >
+                </li>
+              </ul>
+            </nav>
+            <nav aria-label="Atracciones">
+              <h2 class="font-title text-lg font-semibold text-lego-yellow">
+                Atracciones
+              </h2>
+              <ul class="mt-2 space-y-1 text-sm">
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.legoland.com"
+                    target="_blank"
+                    rel="noopener"
+                    >LEGOLAND</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.lego.com/es-es"
+                    target="_blank"
+                    rel="noopener"
+                    >LEGO House</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="foot-link"
+                    href="https://www.lego.com/es-es"
+                    target="_blank"
+                    rel="noopener"
+                    >LEGO Stores</a
+                  >
+                </li>
+              </ul>
+            </nav>
+            <nav aria-label="Más información">
+              <h2 class="font-title text-lg font-semibold text-lego-yellow">
+                Más información
+              </h2>
+              <ul class="mt-2 space-y-1 text-sm">
+                <li><a class="foot-link" href="index.html">Inicio</a></li>
+                <li>
+                  <a class="foot-link" href="universos.html">Universos</a>
+                </li>
+                <li><a class="foot-link" href="fabrica.html">La fábrica</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 text-xs">
+          <ul class="flex flex-wrap gap-x-5 gap-y-1">
+            <li>
+              <a
+                class="foot-link"
+                href="https://www.lego.com/es-es/legal"
+                target="_blank"
+                rel="noopener"
+                >Cookies</a
+              >
+            </li>
+            <li>
+              <a
+                class="foot-link"
+                href="https://www.lego.com/es-es/legal"
+                target="_blank"
+                rel="noopener"
+                >Accesibilidad</a
+              >
+            </li>
+            <li>
+              <a
+                class="foot-link"
+                href="https://www.lego.com/es-es/legal"
+                target="_blank"
+                rel="noopener"
+                >Privacidad</a
+              >
+            </li>
+          </ul>
+          <div
+            class="mt-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between"
+          >
+            <div>
+              <p>
+                <span class="font-semibold text-lego-yellow">Integrantes:</span>
+                Alena Robles, Jaime Amaya, Martina García y Aitor Ochoa
+              </p>
+              <p class="mt-1">Proyecto académico UDIT 2026/27 MWHE</p>
+            </div>
+            <a class="foot-link font-pixel" href="#top">Volver arriba ↑</a>
+          </div>
         </div>
       </div>
+    </footer>
 
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
-  <script src="js/nav.js" defer></script>
-  <script src="js/home.js" defer></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"
+    ></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/home.js" defer></script>
+  </body>
 </html>
