@@ -247,7 +247,7 @@
   .fb--blue   { --c: var(--color-brick-blue); }
   .fb--green  { --c: var(--color-brick-green); z-index: 2; }
 
-  /* Precisión */
+  /* Pieza de lego*/
   .fx-precision {
     background-color: var(--color-lego-white); color: var(--ink); padding: clamp(5rem, 12vh, 8rem) 0; overflow: hidden;
     background-image: radial-gradient(circle, rgb(0 0 0 / .045) 22%, transparent 24%); background-size: 28px 28px;
@@ -396,5 +396,53 @@
   .fx-precision__img {
     display: block; width: 100%; height: auto; background: var(--color-lego-white);
     border: 4px solid var(--color-lego-black); border-radius: 1rem; box-shadow: 6px 6px 0 var(--color-lego-black);
+  }
+}
+
+@layer components {
+  .fx-intro__small, .fx-step__text, .fx-stats dd, .fx-precision__lead, .fx-end__text p {
+    font-family: var(--font-title); font-weight: 400;
+  }
+}
+
+.fx-checks i.fa-solid {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.9rem; height: 1.9rem; line-height: 1; box-sizing: border-box;
+}
+.fx-checks i.fa-solid::before { display: block; line-height: 1; }
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] { opacity: 1 !important; transform: none !important; }
+  .callout::before { transform: scaleX(1); }
+  .callout::after { scale: 1; }
+}
+
+/* Carrusel móvil */
+.fx-swipe { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1.75rem; }
+.fx-swipe .fx-count { color: var(--color-lego-black); }
+.fx-swipe .fx-count span { color: var(--color-lego-red); }
+.fx-swipe .fx-arrow { width: 3rem; height: 3rem; font-size: 1.2rem; }
+.fx-swipe .fx-arrow:disabled { opacity: .35; translate: none; box-shadow: 2px 2px 0 var(--color-lego-black); cursor: default; }
+.fx-process.is-pinned .fx-swipe { display: none; }
+
+/* Responsive */
+@media (max-width: 63.99rem) {
+  .fx-process:not(.is-pinned) { padding-top: 2.5rem; }
+  .fx-process:not(.is-pinned) .fx-step { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 2px solid rgb(27 27 27 / .12); }
+  .fx-process:not(.is-pinned) .fx-step__title { margin-top: .35rem; }
+  .fx-process:not(.is-pinned) .fx-step__text { margin-top: .75rem; font-size: 1.02rem; line-height: 1.55; }
+  .fx-process:not(.is-pinned) .fx-stats { margin-top: 1.1rem; }
+  .fx-process:not(.is-pinned) .fx-process__viewport { margin-top: 2.25rem; }
+}
+
+@layer components {
+  .fx-process__title b { display: block; }
+}
+
+@layer components {
+  .fx-precision__title { white-space: nowrap; font-size: clamp(1.9rem, 7.6vw, 3rem); }
+  @media (min-width: 64rem) {
+    .fx-precision__title { font-size: clamp(2.2rem, 3.2vw, 3.4rem); }
   }
 }
