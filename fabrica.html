@@ -55,9 +55,270 @@
   </header>
 
   <main class="pt-16">
-    <!-- Aquí van las secciones de La fábrica -->
+    <!-- 01 · HERO: vídeo a pantalla completa + titular gigante ============ -->
+    <section id="hero" class="fx-hero" aria-labelledby="hero-title">
+      <div class="media media--fill" data-label="hero-fabrica.mp4">
+        <video class="js-video" autoplay muted loop playsinline preload="metadata" poster="media/fabrica/hero-poster.webp">
+          <source src="media/fabrica/LEGO_fabrica_hero_solo_minifiguras.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="fx-hero__shade"></div>
+
+      <div class="fx-hero__inner">
+        <h1 id="hero-title" class="fx-hero__title">
+          <span class="fw-light">Dentro de</span>
+          <br><b>la fábrica</b>
+          <span class="dot">.</span>
+        </h1>
+        <p class="fx-lead fx-hero__lead">
+          <b>Descubre el viaje que hay detrás de cada pieza LEGO,</b> desde un pequeño gránulo de plástico hasta convertirse en parte de tus construcciones.
+        </p>
+        <a href="#proceso" class="fx-pill">Descubre el proceso <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+      </div>
+
+      <a href="#intro" class="fx-scroll" aria-label="Bajar a la introducción"><span class="stud" aria-hidden="true"></span>Scroll <br>down</a>
+  </section>
+
+  <!-- 02 · INTRO: texto central rodeado de fotos que se abren hacia los lados -->
+  <section id="intro" class="fx-intro" aria-labelledby="intro-title">
+    <div class="fx-intro__stage">
+      <figure class="sc sc--1 sc--l">
+        <div class="media" data-label="intro-1.webp" style="--ph:#3a3a3a">
+          <img src="media/fabrica/01-cabezas-amarillas.webp" alt="Montón de cabezas amarillas de minifigura" loading="lazy">
+        </div>
+      </figure>
+
+      <figure class="sc sc--2 sc--l">
+        <div class="media" data-label="intro-2.webp" style="--ph:var(--color-lego-red)">
+          <img src="media/fabrica/02-almacen-perspectiva.webp" alt="Pasillo del almacén automático con estanterías de cajas de colores" loading="lazy">
+        </div>
+      </figure>
+
+      <figure class="sc sc--3 sc--l">
+        <div class="media" data-label="intro-3.webp" style="--ph:var(--color-lego-blue)">
+          <img src="media/fabrica/02-molde-rojo.webp" alt="Molde de inyección con ladrillos rojos" loading="lazy">
+        </div>
+      </figure>
+
+      <figure class="sc sc--4 sc--l">
+        <div class="media" data-label="intro-4.webp" style="--ph:#3a3a3a">
+          <img src="media/fabrica/03-fabrica-luminosa.webp" alt="Operario revisando la maquinaria en una nave luminosa" loading="lazy">
+        </div>
+      </figure>
+
+      <figure class="sc sc--5 sc--r">
+        <div class="media" data-label="intro-5.webp" style="--ph:var(--color-lego-yellow)">
+          <img src="media/fabrica/02-cinta-verde.webp" alt="Piezas verdes recién fabricadas sobre una cinta" loading="lazy">
+        </div>
+      </figure>
+
+      <figure class="sc sc--6 sc--r">
+        <div class="media" data-label="intro-6.webp" style="--ph:#3a3a3a">
+          <img src="media/fabrica/07-cascada-piezas.webp" alt="Cascada de piezas amarillas cayendo en una caja azul" loading="lazy">
+        </div>
+      </figure>
+
+      <figure class="sc sc--7 sc--r">
+        <div class="media" data-label="intro-7.webp" style="--ph:var(--color-brick-green)">
+          <img src="media/fabrica/04-piezas-en-canaletas.webp" alt="Piezas clasificadas en canaletas antes de empaquetarse" loading="lazy">
+        </div>
+      </figure>
+
+      <figure class="sc sc--8 sc--r">
+        <div class="media" data-label="intro-8.webp" style="--ph:var(--color-lego-red)">
+          <img src="media/fabrica/04-envasado-cajas.webp" alt="Operaria en la línea de empaquetado" loading="lazy">
+        </div>
+      </figure>
+
+      <div class="fx-intro__text">
+        <span class="brick-mark" aria-hidden="true"></span>
+        <h2 id="intro-title" class="fx-intro__title">
+          <b>De un pequeño grano a infinitas posibilidades.</b>
+          Detrás de cada pieza hay un proceso en el que 
+          <b>la tecnología, la precisión y la creatividad</b>
+          se unen.
+        </h2>
+  
+        <p class="fx-intro__small">Aunque todas las grandes construcciones empiezan con una pequeña pieza, detrás de cada una de ellas hay un proceso de fabricación. Descubre cómo se fabrican las piezas que llevan generaciones dando forma a nuestra imaginación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · PROCESO: scroll vertical que mueve un carrusel horizontal ===== -->
+  <section id="proceso" class="fx-process" aria-labelledby="proceso-title">
+    <div class="fx-process__panel">
+      <svg class="fx-wire" viewBox="0 0 600 600" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="60" y="150" width="480" height="300" rx="14"/>
+          <rect x="80" y="170" width="440" height="260" rx="8"/>
+          <circle cx="150" cy="235" r="44"/><circle cx="150" cy="235" r="30"/>
+          <circle cx="250" cy="235" r="44"/><circle cx="250" cy="235" r="30"/>
+          <circle cx="350" cy="235" r="44"/><circle cx="350" cy="235" r="30"/>
+          <circle cx="450" cy="235" r="44"/><circle cx="450" cy="235" r="30"/>
+          <circle cx="150" cy="365" r="44"/><circle cx="150" cy="365" r="30"/>
+          <circle cx="250" cy="365" r="44"/><circle cx="250" cy="365" r="30"/>
+          <circle cx="350" cy="365" r="44"/><circle cx="350" cy="365" r="30"/>
+          <circle cx="450" cy="365" r="44"/><circle cx="450" cy="365" r="30"/>
+          <circle cx="200" cy="300" r="22"/><circle cx="300" cy="300" r="22"/><circle cx="400" cy="300" r="22"/>
+          <path d="M60 150 L0 110 M540 150 L600 110 M60 450 L0 490 M540 450 L600 490"/>
+        </g>
+      </svg>
+
+      <p class="fx-label">El proceso</p>
+      <h2 id="proceso-title" class="fx-process__title"><span class="fw-light">Cuatro fases,</span> <b>una pieza</b></h2>
+
+      <div class="fx-steps">
+        <article class="fx-step is-active" data-step="0">
+          <p class="fx-step__tag">Fase 01 · La materia prima</p>
+          <h3 class="fx-step__title">Todo empieza aquí.</h3>
+          <p class="fx-step__text">Antes de convertirse en una pieza LEGO, el plástico llega a la fábrica en forma de pequeños gránulos de diferentes colores. La mayoría de los ladrillos están fabricados con ABS, un material que destaca por su resistencia, durabilidad y precisión de encaje.</p>
+        </article>
+
+        <article class="fx-step" data-step="1">
+          <p class="fx-step__tag">Fase 02 · El moldeado</p>
+          <h3 class="fx-step__title">Una pieza toma forma.</h3>
+          <p class="fx-step__text">Los gránulos de plástico se calientan hasta fundirse y se inyectan a presión en moldes. Una vez enfriado el plástico, las piezas salen con su forma definitiva, listas para continuar su recorrido por la fábrica.</p>
+          <dl class="fx-stats">
+            <div><dt>230 °C</dt><dd>Temperatura aproximada a la que se funde el plástico.</dd></div>
+            <div><dt>10 s</dt><dd>Tiempo aproximado de enfriamiento y extracción de las piezas del molde.</dd></div>
+          </dl>
+        </article>
+
+        <article class="fx-step" data-step="2">
+          <p class="fx-step__tag">Fase 03 · Decoración y ensamblaje</p>
+          <h3 class="fx-step__title">Cada detalle cuenta.</h3>
+          <p class="fx-step__text">Algunas piezas pasan por máquinas de impresión que añaden expresiones, símbolos y otros detalles. También se ensamblan las minifiguras y se realizan controles de calidad para garantizar que las piezas encajen correctamente.</p>
+        </article>
+
+        <article class="fx-step" data-step="3">
+          <p class="fx-step__tag">Fase 04 · Clasificación y empaquetado</p>
+          <h3 class="fx-step__title">Todo en su sitio.</h3>
+          <p class="fx-step__text">Las piezas se clasifican y se agrupan según el set al que pertenecen. Después, se introducen en sus bolsas y cajas junto con las instrucciones de montaje, listas para llegar a manos de sus próximos constructores.</p>
+        </article>
+      </div>
+
+      <div class="fx-nav">
+        <button type="button" class="fx-arrow js-prev" aria-label="Fase anterior">
+          <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
+        </button>
+
+        <p class="fx-count">
+          <span class="js-current">01</span> / 04
+        </p>
+
+        <button type="button" class="fx-arrow js-next" aria-label="Fase siguiente">
+          <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="fx-process__viewport">
+      <div class="fx-track">
+        <figure class="fx-slide">
+          <div class="media" data-label="proceso-materiales.webp" style="--ph:var(--color-lego-yellow)">
+            <img src="media/fabrica/01-materiales.webp" alt="Gránulos de plástico rojos, amarillos, azules y blancos" loading="lazy">
+          </div>
+          <figcaption class="fx-chip">01 · Materiales</figcaption>
+        </figure>
+
+        <figure class="fx-slide">
+          <div class="media" data-label="proceso-moldeado.mp4" style="--ph:var(--color-lego-red)">
+            <video class="js-video" autoplay muted loop playsinline preload="metadata" poster="media/fabrica/moldeado-poster.webp">
+              <source src="media/fabrica/moldeado.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="fx-chip">02 · Moldeado</figcaption>
+        </figure>
+
+        <figure class="fx-slide">
+          <div class="media" data-label="proceso-acabados.webp" style="--ph:var(--color-lego-blue)">
+            <img src="media/fabrica/03-clasificacion-minifiguras.webp" alt="Piezas amarillas ordenándose en el alimentador antes de la decoración" loading="lazy">
+          </div>
+          <figcaption class="fx-chip">03 · Acabados</figcaption>
+        </figure>
+
+        <figure class="fx-slide">
+          <div class="media" data-label="proceso-empaquetado.webp" style="--ph:var(--color-brick-green)">
+            <img src="media/fabrica/05-cajas-abiertas.webp" alt="Cajas abiertas con las bolsas de piezas avanzando por la línea" loading="lazy">
+          </div>
+          <figcaption class="fx-chip">04 · Empaquetado</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · SEPARADOR: texto gigante en movimiento + ladrillos flotando === -->
+  <section class="fx-marquee" aria-label="Pieza a pieza">
+      <div class="fx-marquee__bricks" aria-hidden="true">
+        <i class="fb fb--4 fb--red"    style="--x:6%;  --y:8%;  --r:-14deg" data-speed="-1.2"></i>
+        <i class="fb fb--2 fb--yellow" style="--x:30%; --y:70%; --r:10deg"  data-speed="1"></i>
+        <i class="fb fb--3 fb--blue"   style="--x:58%; --y:4%;  --r:18deg"  data-speed="-0.8"></i>
+        <i class="fb fb--2 fb--green"  style="--x:80%; --y:66%; --r:-22deg" data-speed="1.4"></i>
+        <i class="fb fb--1 fb--yellow" style="--x:90%; --y:14%; --r:30deg"  data-speed="-1.6"></i>
+        <i class="fb fb--1 fb--red"    style="--x:44%; --y:82%; --r:-8deg"  data-speed="0.6"></i>
+      </div>
+
+      <p class="fx-marquee__line" aria-hidden="true">
+        <span>
+          <b>Pieza</b>
+          a pieza
+          <i class="fa-solid fa-arrow-down-long"></i>
+          <b>Del gránulo</b>
+          a tus manos
+          <i class="fa-solid fa-arrow-down-long"></i>
+        </span>
+        
+          <span>
+            <b>Pieza</b>
+            a pieza
+            <i class="fa-solid fa-arrow-down-long"></i>
+            <b>Del gránulo</b>
+            a tus manos
+            <i class="fa-solid fa-arrow-down-long"></i>
+          </span>
+      </p>
+  </section>
+
+  <!-- 05 · PRECISIÓN ================================================ -->
+  <section id="precision" class="fx-precision" aria-labelledby="precision-title">
+      <div class="fx-precision__inner">
+        <div class="fx-precision__text">
+          <p class="fx-badge" data-aos="fade-up">La precisión</p>
+          <h2 id="precision-title" class="fx-precision__title" data-aos="fade-up" data-aos-delay="80">Pequeñas piezas, <span class="fw-light">grandes detalles</span></h2>
+          <p class="fx-precision__lead" data-aos="fade-up" data-aos-delay="160">Las piezas LEGO están diseñadas con una precisión milimétrica para encajar perfectamente, una y otra vez.</p>
+          <ul class="fx-checks" data-aos="fade-up" data-aos-delay="240">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Sistema de encaje único</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Alta resistencia</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Compatibilidad entre generaciones</li>
+          </ul>
+        </div>
+
+        <figure class="fx-precision__visual">
+          <img class="fx-precision__img" src="media/fabrica/precision-ladrillo-info.webp" width="1774" height="887" loading="lazy"
+          alt="Ladrillo LEGO rojo de 2×4 con tres detalles señalados: conexión perfecta en los tetones, diseño icónico y tubos interiores en una vista ampliada de la parte de abajo.">
+        </figure>
+        </div>
+      </div>
+  </section>
+
+  <!-- 06 · CIERRE ====================================================== -->
+  <section id="cierre"  class="fx-end" aria-labelledby="cierre-title">
+    <figure class="fx-end__img" data-aos="fade-right">
+      <div class="media media--soft" data-label="cierre-ladrillos.webp" style="--ph:#e6e2d8">
+        <img src="media/fabrica/06-caja-city.webp" alt="Caja de un set LEGO City terminada en la línea de empaquetado" loading="lazy">
+      </div>
+    </figure>
+
+    <div class="fx-end__text">
+      <h2 id="cierre-title" class="fx-end__title" data-aos="fade-up">Nuestra parte termina aquí. <b>La tuya acaba de empezar.</b></h2>
+      <p data-aos="fade-up" data-aos-delay="100">Ahora que ya sabes cómo se fabrica cada pieza, es tu turno de darles vida y construir nuevas historias.</p>
+      <a href="universos.html" class="fx-pill fx-pill--dark" data-aos="fade-up" data-aos-delay="180">Explorar los universos LEGO <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="fx-end__ghost" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </section>
   </main>
 
+  <!-- INICIO FOOTER -->
   <footer class="footer bg-lego-red pb-6 pt-12 font-body text-lego-white">
     <div class="mx-auto max-w-7xl px-4 md:px-8">
 

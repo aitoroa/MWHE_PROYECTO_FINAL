@@ -353,7 +353,7 @@ function animarPagina() {
       scrollTrigger: {
         trigger: mundo,
         start: "top 85%",
-        toggleActions: "play none none reverse",
+        once: true,
         markers: verMarcadores,
       },
     });
@@ -377,18 +377,40 @@ function animarPagina() {
       );
   });
 
-  // Las tarjetas del catálogo suben por tandas, según van entrando en pantalla
-  ScrollTrigger.batch(".tarjeta", {
-    start: "top 85%",
-    markers: verMarcadores,
-    onEnter: function (lote) {
-      gsap.from(lote, {
-        y: 60,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "back.out(1.4)",
-      });
-    },
+  // Animación de las tarjetas del catálogo siguiendo el scroll.
+  gsap.utils.toArray(".tarjeta").forEach(function (tarjeta, i) {
+    gsap.fromTo(
+      tarjeta,
+      { y: 150, opacity: 0, scale: 0.9, rotate: i % 2 === 0 ? -4 : 4 },
+      {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        rotate: 0,
+        ease: "power2.out",
+        onComplete: function () {
+          gsap.set(tarjeta, { clearProps: "transform,translate,rotate,scale" });
+        },
+        scrollTrigger: {
+          trigger: tarjeta,
+          start: function () {
+            return "top+=" + columnaDe(tarjeta) * 70 + " bottom";
+          },
+          end: function () {
+            return "top+=" + columnaDe(tarjeta) * 70 + " 60%";
+          },
+          scrub: 1,
+          invalidateOnRefresh: true,
+          markers: verMarcadores,
+        },
+      },
+    );
   });
+}
+
+function columnaDe(tarjeta) {
+  const fila = [...tarjeta.parentElement.children].filter(function (otra) {
+    return otra.offsetTop === tarjeta.offsetTop;
+  });
+  return fila.indexOf(tarjeta);
 }
