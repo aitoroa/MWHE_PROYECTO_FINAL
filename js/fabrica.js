@@ -143,4 +143,49 @@
 
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
+
+  /* Carrusel móvil */
+  const viewport = document.querySelector('.fx-process__viewport');
+  if (viewport) {
+    const fotos = [...viewport.querySelectorAll('.fx-slide')];
+    const ctrl = document.createElement('div');
+    ctrl.className = 'fx-swipe';
+    ctrl.innerHTML =
+      '<button type="button" class="fx-arrow fx-swipe__prev" aria-label="Foto anterior"><i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i></button>' +
+      '<p class="fx-count"><span class="fx-swipe__now">01</span> / ' + String(fotos.length).padStart(2, '0') + '</p>' +
+      '<button type="button" class="fx-arrow fx-swipe__next" aria-label="Foto siguiente"><i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></button>';
+    viewport.after(ctrl);
+
+    const actual = () => {
+      const x = viewport.scrollLeft;
+      let i = 0;
+      fotos.forEach((f, k) => { if (Math.abs(f.offsetLeft - fotos[0].offsetLeft - x) < Math.abs(fotos[i].offsetLeft - fotos[0].offsetLeft - x)) i = k; });
+      return i;
+    };
+    const ir = (i) => {
+      const k = Math.max(0, Math.min(fotos.length - 1, i));
+      viewport.scrollTo({ left: fotos[k].offsetLeft - fotos[0].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+    const pintar = () => {
+      const i = actual();
+      ctrl.querySelector('.fx-swipe__now').textContent = String(i + 1).padStart(2, '0');
+      ctrl.querySelector('.fx-swipe__prev').disabled = i === 0;
+      ctrl.querySelector('.fx-swipe__next').disabled = i === fotos.length - 1;
+    };
+    ctrl.querySelector('.fx-swipe__prev').addEventListener('click', () => ir(actual() - 1));
+    ctrl.querySelector('.fx-swipe__next').addEventListener('click', () => ir(actual() + 1));
+    viewport.addEventListener('scroll', () => requestAnimationFrame(pintar), { passive: true });
+    pintar();
+  }
+
+  /* Pieza de lego */
+  const callouts = document.querySelector('.js-callouts');
+  if (callouts) {
+    if (reduceMotion) callouts.classList.add('is-in');
+    else {
+      new IntersectionObserver((entries, obs) => {
+        if (entries[0].isIntersecting) { callouts.classList.add('is-in'); obs.disconnect(); }
+      }, { threshold: .4 }).observe(callouts);
+    }
+  }
 })();
