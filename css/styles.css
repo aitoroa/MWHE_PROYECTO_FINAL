@@ -125,11 +125,12 @@
     background-size: calc(var(--u) * 6) calc(var(--u) * 6);
     background-position: calc(var(--c) * var(--u) * -1) calc(var(--r) * var(--u) * -1.2);
     /* x: viaja de lado mientras crece · y: sube, se coloca encima de su hueco y cae · el aplastón final está dentro de lb-y */
-    animation: lb-x .5s var(--d) cubic-bezier(.45, 0, .25, 1) both, lb-escala .5s var(--d) cubic-bezier(.3, .7, .3, 1) both, lb-y 1.05s var(--d) linear both;
+    animation: lb-x .5s var(--d) cubic-bezier(.45, 0, .25, 1) both, lb-escala .5s var(--d) cubic-bezier(.3, .7, .3, 1) both, lb-y 1.4s var(--d) linear both;
     will-change: transform, translate, scale;
   }
-  .lb::before {                       /* los tacos: se quedan siempre; el ladrillo de arriba cae justo sobre ellos y los cubre */
-    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.13); height: calc(var(--u) * .16);
+  .lb--base { --pisa: 0; }              /* la fila del suelo no encaja sobre nada: baja hasta el suelo */
+  .lb::before {                       /* los tacos: se quedan siempre; el ladrillo de arriba los pisa, se hunde y los cubre */
+    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.2); height: calc(var(--u) * .22);
     background: repeating-linear-gradient(90deg, transparent 0, transparent calc(var(--u) * .2), #d8171b calc(var(--u) * .2),
                 #d8171b calc(var(--u) * .8), transparent calc(var(--u) * .8), transparent var(--u));
     border-radius: 3px 3px 0 0;
@@ -323,12 +324,16 @@
     from { scale: .38; }
     to   { scale: 1; }
   }
-  /* y: sube, se coloca encima de su hueco, cae (acelerando) y se asienta con un pequeño aplastón */
+  /* y: sube, se coloca encima de su hueco, cae y APOYA sobre los tacos del ladrillo de abajo (rebota un poco),
+     se queda un instante, y entonces se hunde a presión hasta encajar del todo (con un pequeño aplastón) */
   @keyframes lb-y {
     0%   { transform: translateY(calc(var(--dy) * var(--u) / .38)); animation-timing-function: cubic-bezier(.2, .65, .35, 1); }   /* /.38: compensa la escala inicial para que arranque justo en el suelo */
-    38%  { transform: translateY(calc(var(--u) * -2.4)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-    78%  { transform: translateY(0); animation-timing-function: ease-out; }
-    88%  { transform: translateY(0) scale(1.03, .94); animation-timing-function: ease-out; }
+    28%  { transform: translateY(calc(var(--u) * -2.4)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+    56%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }  /* toca los tacos */
+    61%  { transform: translateY(calc(var(--u) * (var(--pisa, -.2) - .22))); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }  /* rebota sobre ellos */
+    66%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: linear; }
+    76%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }  /* ahí se queda un instante */
+    86%  { transform: translateY(0) scale(1.03, .95); animation-timing-function: ease-out; }                                   /* se hunde y encaja */
     100% { transform: translateY(0) scale(1, 1); }
   }
 }

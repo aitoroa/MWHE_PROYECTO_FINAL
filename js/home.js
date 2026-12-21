@@ -27,7 +27,7 @@
   const cargador = $('#cargador');
   const visores = $$('model-viewer');
   const progreso = new Map(visores.map((v) => [v, v.loaded ? 1 : 0]));
-  const MINIMO_MS = reduce.matches ? 400 : 3100;
+  const MINIMO_MS = reduce.matches ? 400 : 3300;
   const inicio = performance.now();
   let real = 0;
   // sin pantalla de carga si vienes de otra página de la web o con el botón de atrás (lo decide el script del <head>)
