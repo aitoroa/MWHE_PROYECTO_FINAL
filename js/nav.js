@@ -25,7 +25,7 @@
     e.preventDefault();
     if (window.lenis) window.lenis.scrollTo(target, { offset: -64 });
     else (target === 0 ? window.scrollTo(0, 0) : target.scrollIntoView());
-    // el foco del teclado sigue al destino (así "Saltar al contenido" deja el foco en el contenido)
+    // el foco del teclado sigue al destino (asÃ­ "Saltar al contenido" deja el foco en el contenido)
     if (target !== 0) target.focus({ preventScroll: true });
   });
 

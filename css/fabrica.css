@@ -49,7 +49,7 @@
   .fx-pill:active { translate: 0 0; box-shadow: 2px 2px 0 var(--color-lego-black); }
   .fx-pill:hover i { transform: translateX(4px); }
   .fx-pill--dark { background: var(--color-lego-red); color: #fff; padding: .9rem 1.8rem; }
-  .fx-pill--dark:hover, .fx-pill--dark:focus-visible { background: var(--color-lego-black); }
+  .fx-pill--dark:hover, .fx-pill--dark:focus-visible { background: var(--color-lego-white); color: var(--color-lego-black); }
 
   /* Hero */
   .fx-hero {
@@ -405,7 +405,8 @@
   display: inline-flex; align-items: center; justify-content: center;
   width: 1.9rem; height: 1.9rem; line-height: 1; box-sizing: border-box;
 }
-.fx-checks i.fa-solid::before { display: block; line-height: 1; }
+/* el glifo del tick de Font Awesome queda ~1 px más alto de lo que toca: se compensa para que quede centrado */
+.fx-checks i.fa-solid::before { display: block; line-height: 1; transform: translate(0, .08em); }
 
 /* Movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
