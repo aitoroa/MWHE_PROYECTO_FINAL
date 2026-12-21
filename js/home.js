@@ -27,7 +27,7 @@
   const cargador = $('#cargador');
   const visores = $$('model-viewer');
   const progreso = new Map(visores.map((v) => [v, v.loaded ? 1 : 0]));
-  const MINIMO_MS = reduce.matches ? 400 : 3100;
+  const MINIMO_MS = reduce.matches ? 400 : 3900;
   const inicio = performance.now();
   let real = 0;
   // sin pantalla de carga si vienes de otra página de la web o con el botón de atrás (lo decide el script del <head>)
@@ -36,6 +36,17 @@
 
   if (sinCarga) cargador.setAttribute('aria-hidden', 'true');
   else document.documentElement.classList.add('cargando');
+
+  // El logo se compone de ladrillos: con un tamaño múltiplo de 30 píxeles de pantalla, todas las juntas caen en píxeles enteros
+  // y no se ve ninguna línea fina entre los trozos. Al acabar, se quitan las animaciones y queda el logo unido.
+  const escena = $('.cargador__escena');
+  if (escena) {
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const dpr = window.devicePixelRatio || 1;   // en pantallas con zoom o escalado (125 %, 150 %...) también tiene que caer en píxeles enteros
+    const px = Math.max(150, Math.floor(Math.min(window.innerWidth * 0.42, 22 * rem) * dpr / 30) * 30) / dpr;
+    escena.style.setProperty('--tile', px + 'px');
+  }
+  if (!sinCarga && !reduce.matches) setTimeout(() => cargador.classList.add('unido'), 3400);
 
   function cerrar() {
     if (cerrado) return;
@@ -167,7 +178,7 @@
         start: 'top top+=64',                       // justo bajo la cabecera fija (4rem)
         end: () => `+=${Math.round(window.innerHeight * 3.8)}`,
         pin: true,
-        scrub: 0.6,
+        scrub: 0.3,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },
@@ -204,7 +215,7 @@
     // la línea del tiempo se va dibujando según se baja
     gsap.fromTo(pista, { '--linea': 0 }, {
       '--linea': 1, ease: 'none',
-      scrollTrigger: { trigger: pista, start: 'top 75%', end: 'bottom 75%', scrub: 0.4 },
+      scrollTrigger: { trigger: pista, start: 'top 75%', end: 'bottom 75%', scrub: 0.25 },
     });
 
     // cada época cae como un ladrillo y rebota al encajar; si subes, se va hacia arriba

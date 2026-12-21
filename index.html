@@ -76,18 +76,18 @@
     <span class="sr-only">Cargando</span>
     <div class="cargador__escena" aria-hidden="true">
       <span class="cargador__suelo"></span>
-      <span class="lb" style="--c:0;--r:4;--w:2;--dx:-4.090;--dy:0.00;--d:0.35s"></span>
-      <span class="lb" style="--c:2;--r:4;--w:3;--dx:-5.500;--dy:0.00;--d:0.40s"></span>
-      <span class="lb" style="--c:5;--r:4;--w:1;--dx:-6.600;--dy:0.00;--d:0.45s"></span>
-      <span class="lb" style="--c:0;--r:3;--w:4;--dx:-2.010;--dy:1.20;--d:0.61s"></span>
-      <span class="lb" style="--c:4;--r:3;--w:2;--dx:-3.730;--dy:1.20;--d:0.66s"></span>
-      <span class="lb" style="--c:0;--r:2;--w:1;--dx:1.480;--dy:2.40;--d:0.87s"></span>
-      <span class="lb" style="--c:1;--r:2;--w:2;--dx:0.690;--dy:2.40;--d:0.92s"></span>
-      <span class="lb" style="--c:3;--r:2;--w:3;--dx:-0.720;--dy:2.40;--d:0.97s"></span>
-      <span class="lb" style="--c:0;--r:1;--w:2;--dx:3.870;--dy:3.60;--d:1.13s"></span>
-      <span class="lb" style="--c:2;--r:1;--w:4;--dx:2.150;--dy:3.60;--d:1.18s"></span>
-      <span class="lb lb--cima" style="--c:0;--r:0;--w:3;--dx:6.120;--dy:4.80;--d:1.39s"></span>
-      <span class="lb lb--cima" style="--c:3;--r:0;--w:3;--dx:4.400;--dy:4.80;--d:1.44s"></span>
+      <span class="lb lb--base" style="--c:0;--r:4;--w:2;--dx:-4.090;--dy:0.00;--d:0.30s"></span>
+      <span class="lb lb--base" style="--c:2;--r:4;--w:3;--dx:-5.500;--dy:0.00;--d:0.35s"></span>
+      <span class="lb lb--base" style="--c:5;--r:4;--w:1;--dx:-6.600;--dy:0.00;--d:0.40s"></span>
+      <span class="lb" style="--c:0;--r:3;--w:4;--dx:-2.010;--dy:1.20;--d:0.54s"></span>
+      <span class="lb" style="--c:4;--r:3;--w:2;--dx:-3.730;--dy:1.20;--d:0.59s"></span>
+      <span class="lb" style="--c:0;--r:2;--w:1;--dx:1.480;--dy:2.40;--d:0.78s"></span>
+      <span class="lb" style="--c:1;--r:2;--w:2;--dx:0.690;--dy:2.40;--d:0.83s"></span>
+      <span class="lb" style="--c:3;--r:2;--w:3;--dx:-0.720;--dy:2.40;--d:0.88s"></span>
+      <span class="lb" style="--c:0;--r:1;--w:2;--dx:3.870;--dy:3.60;--d:1.02s"></span>
+      <span class="lb" style="--c:2;--r:1;--w:4;--dx:2.150;--dy:3.60;--d:1.07s"></span>
+      <span class="lb lb--cima" style="--c:0;--r:0;--w:3;--dx:6.120;--dy:4.80;--d:1.26s"></span>
+      <span class="lb lb--cima" style="--c:3;--r:0;--w:3;--dx:4.400;--dy:4.80;--d:1.31s"></span>
       <img class="cargador__img" src="media/fotos/logo-lego.webp" alt="" width="512" height="512">
     </div>
   </div>
@@ -98,10 +98,10 @@
     <section id="montaje" class="montaje" aria-labelledby="titulo-inicio">
       <div class="montaje__escena">
         <div class="montaje__visor">
-          <model-viewer class="mv mv--completo" src="media/modelos/lego_completo.glb?v=3" alt="Emmet, minifigura de LEGO con casco rojo y chaleco naranja, ya montado. Arrástralo para girarlo en cualquier dirección." camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 0deg 1.05m" max-camera-orbit="auto 180deg 1.05m" min-field-of-view="30deg" max-field-of-view="30deg" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager" camera-controls disable-zoom disable-pan touch-action="pan-y"></model-viewer>
-          <model-viewer class="mv mv--parte mv--piernas" src="media/modelos/lego_piernas.glb?v=3" alt="Piernas naranjas de la minifigura con cinturón y placa EMMET" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
-          <model-viewer class="mv mv--parte mv--torso" src="media/modelos/lego_torso.glb?v=3" alt="Torso de la minifigura con chaleco reflectante y brazos azules" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
-          <model-viewer class="mv mv--parte mv--cabeza" src="media/modelos/lego_cabeza.glb?v=3" alt="Cabeza sonriente de la minifigura con casco rojo de obra" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <model-viewer class="mv mv--completo" src="media/modelos/lego_completo.glb?v=4" alt="Emmet, minifigura de LEGO con casco rojo y chaleco naranja, ya montado. Arrástralo para girarlo en cualquier dirección." camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 0deg 1.05m" max-camera-orbit="auto 180deg 1.05m" min-field-of-view="30deg" max-field-of-view="30deg" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager" camera-controls disable-zoom disable-pan touch-action="pan-y"></model-viewer>
+          <model-viewer class="mv mv--parte mv--piernas" src="media/modelos/lego_piernas.glb?v=4" alt="Piernas naranjas de la minifigura con cinturón y placa EMMET" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <model-viewer class="mv mv--parte mv--torso" src="media/modelos/lego_torso.glb?v=4" alt="Torso de la minifigura con chaleco reflectante y brazos azules" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
+          <model-viewer class="mv mv--parte mv--cabeza" src="media/modelos/lego_cabeza.glb?v=4" alt="Cabeza sonriente de la minifigura con casco rojo de obra" camera-orbit="0deg 80deg 1.05m" camera-target="0m 0.2m 0m" field-of-view="30deg" min-camera-orbit="auto 60deg 1.05m" max-camera-orbit="auto 100deg 1.05m" exposure="1.1" shadow-intensity="0.6" environment-image="neutral" interaction-prompt="none" loading="eager"></model-viewer>
         </div>
 
         <div class="montaje__texto">

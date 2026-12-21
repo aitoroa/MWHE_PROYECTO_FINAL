@@ -120,25 +120,30 @@
   }
   .lb {
     position: absolute; left: calc(var(--c) * var(--u)); top: calc(var(--r) * var(--u) * 1.2);
-    width: calc(var(--w) * var(--u)); height: calc(var(--u) * 1.2); transform-origin: 50% 100%;
-    background: #d8171b url("../media/fotos/logo-lego.webp") no-repeat;
+    width: calc(var(--w) * var(--u) + 1px); height: calc(var(--u) * 1.2 + 1px); transform-origin: 50% 100%;   /* +1 px: se solapan y no queda ninguna rendija */
+    background: url("../media/fotos/logo-lego.webp") no-repeat;
     background-size: calc(var(--u) * 6) calc(var(--u) * 6);
     background-position: calc(var(--c) * var(--u) * -1) calc(var(--r) * var(--u) * -1.2);
     /* x: viaja de lado mientras crece · y: sube, se coloca encima de su hueco y cae · el aplastón final está dentro de lb-y */
-    animation: lb-x .5s var(--d) cubic-bezier(.45, 0, .25, 1) both, lb-escala .5s var(--d) cubic-bezier(.3, .7, .3, 1) both, lb-y 1.05s var(--d) linear both;
+    animation: lb-x .5s var(--d) cubic-bezier(.45, 0, .25, 1) both, lb-escala .5s var(--d) cubic-bezier(.3, .7, .3, 1) both, lb-y 1.4s var(--d) linear both;
     will-change: transform, translate, scale;
   }
-  .lb::before {                       /* los tacos: se quedan siempre; el ladrillo de arriba cae justo sobre ellos y los cubre */
-    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.13); height: calc(var(--u) * .16);
+  .lb--base { --pisa: 0; }              /* la fila del suelo no encaja sobre nada: baja hasta el suelo */
+  .lb::before {                       /* los tacos: se quedan siempre; el ladrillo de arriba los pisa, se hunde y los cubre */
+    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--u) * -.2); height: calc(var(--u) * .2);
     background: repeating-linear-gradient(90deg, transparent 0, transparent calc(var(--u) * .2), #d8171b calc(var(--u) * .2),
                 #d8171b calc(var(--u) * .8), transparent calc(var(--u) * .8), transparent var(--u));
     border-radius: 3px 3px 0 0;
   }
   .lb--cima::before { display: none; }   /* la fila de arriba no lleva tacos: no hay ninguna ficha encima que los use */
-  .lb::after {                        /* volumen del ladrillo (luz arriba, sombra abajo); se queda */
+  .lb::after {                        /* volumen del ladrillo (luz arriba, sombra abajo): marca las juntas mientras se monta... */
     content: ""; position: absolute; inset: 0;
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, .22), inset 0 -3px 0 rgba(0, 0, 0, .22), 0 2px 3px rgba(80, 0, 0, .3);
+    animation: lb-fusion .5s 2.8s ease-in-out both;   /* ...y cuando ya han encajado todos, las juntas se funden: el logo queda unido del todo */
   }
+  /* al terminar de fundirse las juntas, se quitan las animaciones: queda el logo estático, con los trozos en píxeles enteros */
+  .cargador.unido .lb { animation: none; will-change: auto; }
+  .cargador.unido .lb::before, .cargador.unido .lb::after { display: none; }
   /* el logo entero solo se usa si no hay animación (movimiento reducido) */
   .cargador__img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   @media (prefers-reduced-motion: reduce) {
@@ -183,6 +188,10 @@
   @media (min-width: 64rem) { .montaje__visor { inset: 0; } }
   .mv { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
   .mv--parte { opacity: 0; visibility: hidden; pointer-events: none; }
+  /* model-viewer abre el campo de visi�n para que quepa el modelo a lo ancho: en pantallas estrechas el torso
+     (el m�s ancho) se ve�a m�s peque�o que piernas y cabeza. Con el visor m�s ancho que la pantalla (recortado
+     por .montaje__escena) las tres piezas se encuadran igual y salen a la misma escala. */
+  @media (max-width: 63.99rem) { .mv--parte { inset: 0 -50%; width: 200%; } }
   .mv--completo { cursor: grab; }
   .mv--completo:active { cursor: grabbing; }
 
@@ -314,6 +323,7 @@
 }
 
 @layer utilities {
+  @keyframes lb-fusion { to { opacity: 0; } }
   /* x: viaja hacia su columna mientras crece */
   @keyframes lb-x {
     from { translate: calc(var(--dx) * var(--u)) 0; }
@@ -323,12 +333,16 @@
     from { scale: .38; }
     to   { scale: 1; }
   }
-  /* y: sube, se coloca encima de su hueco, cae (acelerando) y se asienta con un pequeño aplastón */
+  /* y: sube, se coloca encima de su hueco, cae y APOYA sobre los tacos del ladrillo de abajo (rebota un poco),
+     se queda un instante, y entonces se hunde a presión hasta encajar del todo (con un pequeño aplastón) */
   @keyframes lb-y {
     0%   { transform: translateY(calc(var(--dy) * var(--u) / .38)); animation-timing-function: cubic-bezier(.2, .65, .35, 1); }   /* /.38: compensa la escala inicial para que arranque justo en el suelo */
-    38%  { transform: translateY(calc(var(--u) * -2.4)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-    78%  { transform: translateY(0); animation-timing-function: ease-out; }
-    88%  { transform: translateY(0) scale(1.03, .94); animation-timing-function: ease-out; }
+    28%  { transform: translateY(calc(var(--u) * -2.4)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+    56%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }  /* toca los tacos */
+    61%  { transform: translateY(calc(var(--u) * (var(--pisa, -.2) - .22))); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }  /* rebota sobre ellos */
+    66%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: linear; }
+    76%  { transform: translateY(calc(var(--u) * var(--pisa, -.2))); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }  /* ahí se queda un instante */
+    86%  { transform: translateY(0) scale(1.03, .95); animation-timing-function: ease-out; }                                   /* se hunde y encaja */
     100% { transform: translateY(0) scale(1, 1); }
   }
 }
@@ -361,3 +375,9 @@
       pointer;
   }
 }
+
+/* ---------- Sin desborde lateral ----------
+   Algunas tarjetas entran desde los lados con una animación y, antes de entrar, quedan fuera de pantalla a la derecha.
+   Eso ensanchaba la página y el móvil hacía zoom out (el menú fijo se veía más ancho que el contenido).
+   "clip" recorta ese desborde sin crear un contenedor de scroll, así que no afecta a las secciones fijadas. */
+#contenido { overflow-x: clip; }
