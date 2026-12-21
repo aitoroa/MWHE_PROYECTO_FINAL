@@ -348,23 +348,47 @@
   .nav-menu .nav-link { font-size: clamp(2rem, 9vw, 2.75rem); padding: .6rem 1.4rem; text-align: center; }
 }
 
-/* Cursor con forma de cabeza de minifigura */
+/* Cursor con forma de mano de minifigura */
 @media (pointer: fine) {
   body {
-    cursor:
-      url("../media/Universos_imgs/cursor-lego.svg") 16 16,
-      auto;
+    cursor: url("../media/Universos_imgs/mano-abierta.png") 5 10, auto;
+    cursor: -webkit-image-set(url("../media/Universos_imgs/mano-abierta.png") 1x, url("../media/Universos_imgs/mano-abierta-2x.png") 2x) 5 10, auto;
+    cursor: image-set(url("../media/Universos_imgs/mano-abierta.png") 1x, url("../media/Universos_imgs/mano-abierta-2x.png") 2x) 5 10, auto;
   }
 
   a,
   button,
   summary,
   [role="button"] {
-    cursor:
-      url("../media/Universos_imgs/cursor-lego-enlace.svg") 16 16,
-      pointer;
+    cursor: url("../media/Universos_imgs/mano-abierta.png") 5 10, pointer;
+    cursor: -webkit-image-set(url("../media/Universos_imgs/mano-abierta.png") 1x, url("../media/Universos_imgs/mano-abierta-2x.png") 2x) 5 10, pointer;
+    cursor: image-set(url("../media/Universos_imgs/mano-abierta.png") 1x, url("../media/Universos_imgs/mano-abierta-2x.png") 2x) 5 10, pointer;
+  }
+}
+
+/* Al hacer clic la mano se cierra como una pinza (la clase "pinza" la pone nav.js) */
+@media (pointer: fine) {
+  html.pinza,
+  html.pinza * {
+    cursor: url("../media/Universos_imgs/mano-cerrada.png") 5 10, auto !important;
+    cursor: -webkit-image-set(url("../media/Universos_imgs/mano-cerrada.png") 1x, url("../media/Universos_imgs/mano-cerrada-2x.png") 2x) 5 10, auto !important;
+    cursor: image-set(url("../media/Universos_imgs/mano-cerrada.png") 1x, url("../media/Universos_imgs/mano-cerrada-2x.png") 2x) 5 10, auto !important;
   }
 }
 
 /* Sin desbordamiento lateral */
 #contenido { overflow-x: clip; }
+
+/* Minifiguras decorativas: de pie sobre el borde de títulos, tarjetas y fotos */
+.lego-base { position: relative; }
+.lego-fig {
+  --w: 4.25rem;
+  position: absolute; z-index: 3; width: var(--w); height: auto; bottom: calc(100% - 3px);
+  left: var(--x, auto); right: var(--r, auto);
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+.lego-fig--lado { left: calc(100% + .9rem); right: auto; bottom: 0; }
+@media (max-width: 47.99rem) {
+  .lego-fig { --w: 3.4rem; }
+  .lego-fig--solo-escritorio { display: none; }
+}

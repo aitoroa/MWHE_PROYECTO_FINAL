@@ -1,4 +1,4 @@
-// Navbar: menú móvil, enlaces internos y mosaico de fichas de los enlaces.
+// Navbar: menú móvil, enlaces internos, mosaico de fichas de los enlaces y cursor (mano y pinza).
 (() => {
   /* Menú móvil (hamburguesa) */
   const toggle = document.getElementById('nav-toggle');
@@ -147,4 +147,44 @@
       }
     });
   });
+
+  /* Al hacer clic la mano se cierra como una pinza (se mantiene un instante para que se vea en un clic rápido) */
+  if (window.matchMedia('(pointer: fine)').matches) {
+    // Precarga de las manos: si no, la cerrada se descarga justo en el primer clic y el cursor tarda en cambiar
+    ['mano-abierta', 'mano-abierta-2x', 'mano-cerrada', 'mano-cerrada-2x'].forEach((nombre) => {
+      new Image().src = `media/Universos_imgs/${nombre}.png`;
+    });
+    const html = document.documentElement;
+    let temporizador;
+    window.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      clearTimeout(temporizador);
+      html.classList.add('pinza');
+    }, true);
+    const soltar = () => {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => html.classList.remove('pinza'), 220);
+    };
+    window.addEventListener('pointerup', soltar, true);
+    window.addEventListener('pointercancel', soltar, true);
+  }
+
+  /* Cursor de mano también sobre los visores 3D (por defecto usan el del sistema) */
+  if (window.matchMedia('(pointer: fine)').matches && 'adoptedStyleSheets' in document) {
+    const dir = 'media/Universos_imgs/';
+    const cursor = (n, x, y, resto) =>
+      `cursor: url("${dir}${n}.png") ${x} ${y}, ${resto} !important;` +
+      `cursor: -webkit-image-set(url("${dir}${n}.png") 1x, url("${dir}${n}-2x.png") 2x) ${x} ${y}, ${resto} !important;` +
+      `cursor: image-set(url("${dir}${n}.png") 1x, url("${dir}${n}-2x.png") 2x) ${x} ${y}, ${resto} !important;`;
+    const css = `.userInput, .userInput *, canvas { ${cursor('mano-abierta', 5, 10, 'auto')} }` +
+      ` .userInput:active, .userInput:active *, canvas:active { ${cursor('mano-cerrada', 5, 10, 'grabbing')} }`;
+    customElements.whenDefined('model-viewer').then(() => {
+      document.querySelectorAll('model-viewer').forEach((mv) => {
+        if (!mv.shadowRoot) return;
+        const hoja = new CSSStyleSheet();
+        hoja.replaceSync(css);
+        mv.shadowRoot.adoptedStyleSheets = [...mv.shadowRoot.adoptedStyleSheets, hoja];
+      });
+    });
+  }
 })();
