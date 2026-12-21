@@ -3,6 +3,7 @@
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const HEADER = 64;
 
+  /* Imágenes y vídeos */
   document.querySelectorAll('.media img').forEach((img) => {
     const drop = () => img.remove();
     if (img.complete && img.naturalWidth === 0) drop();
@@ -32,6 +33,7 @@
   const scrollToY = (y) => (window.lenis ? window.lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' }));
 
   /* Enlaces del hero */
+
   const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   document.addEventListener('click', (e) => {
     const enlace = e.target.closest('.fx-hero a[href^="#"]');
@@ -49,6 +51,15 @@
     AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic', offset: 80, disable: reduceMotion });
   }
 
+  /* Estado del proceso */
+  const process = document.querySelector('.fx-process');
+  const steps = [...document.querySelectorAll('.fx-step')];
+  const current = document.querySelector('.js-current');
+  const setActive = (i) => {
+    steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    if (current) current.textContent = String(i + 1).padStart(2, '0');
+  };
+
   /* GSAP */
   if (hasGSAP) {
     gsap.registerPlugin(ScrollTrigger);
@@ -65,6 +76,7 @@
     });
 
     /* Introducción */
+
     const intro = (final, distancia) => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -79,6 +91,43 @@
     mm.add('(min-width: 48rem) and (prefers-reduced-motion: no-preference)', () => intro('+=130%', .62));
     mm.add('(max-width: 47.99rem) and (prefers-reduced-motion: no-preference)', () => intro('+=70%', .75));
 
+    /* Carrusel de escritorio */
+    mm.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
+      const track = document.querySelector('.fx-track');
+      const slides = [...document.querySelectorAll('.fx-slide')];
+      const n = slides.length;
+      process.classList.add('is-pinned');
+
+      const tween = gsap.to(track, {
+        x: () => -(slides[n - 1].offsetLeft - slides[0].offsetLeft),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: process, start: `top top+=${HEADER}`,
+          end: () => `+=${(n - 1) * window.innerHeight}`,
+          pin: true, scrub: .6, invalidateOnRefresh: true,
+          snap: { snapTo: 1 / (n - 1), duration: { min: .2, max: .6 }, ease: 'power1.inOut' },
+          onUpdate: (self) => setActive(Math.round(self.progress * (n - 1)))
+        }
+      });
+
+      const goTo = (i) => {
+        const st = tween.scrollTrigger;
+        const target = Math.max(0, Math.min(n - 1, i));
+        scrollToY(st.start + (st.end - st.start) * (target / (n - 1)));
+      };
+      const active = () => steps.findIndex((s) => s.classList.contains('is-active'));
+      const prev = () => goTo(active() - 1);
+      const next = () => goTo(active() + 1);
+      document.querySelector('.js-prev').addEventListener('click', prev);
+      document.querySelector('.js-next').addEventListener('click', next);
+
+      return () => {
+        process.classList.remove('is-pinned');
+        document.querySelector('.js-prev').removeEventListener('click', prev);
+        document.querySelector('.js-next').removeEventListener('click', next);
+        steps.forEach((s) => s.classList.add('is-active'));
+      };
+    });
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 })();
