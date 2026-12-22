@@ -26,6 +26,11 @@ if (reducirMovimiento) {
 const modelo = document.querySelector(".modelo");
 const carga = document.querySelector(".carga");
 
+// Sin animaciones el ladrillo no gira solo, pero se puede girar con el ratón
+if (reducirMovimiento) {
+  modelo.removeAttribute("auto-rotate");
+}
+
 modelo.addEventListener("progress", function (evento) {
   const porcentaje = Math.round(evento.detail.totalProgress * 100);
   carga.querySelector(".carga-relleno").style.width = porcentaje + "%";
