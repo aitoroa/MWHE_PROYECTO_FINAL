@@ -55,6 +55,26 @@ modelo.addEventListener("error", function () {
     "No se ha podido cargar el modelo";
 });
 
+/* Cursor de cabeza LEGO */
+if (
+  window.matchMedia("(pointer: fine)").matches &&
+  "adoptedStyleSheets" in document
+) {
+  customElements.whenDefined("model-viewer").then(function () {
+    const hoja = new CSSStyleSheet();
+    hoja.replaceSync(
+      `.userInput, .userInput *, canvas,
+       .userInput:active, .userInput:active *, canvas:active {
+         cursor: url("media/universos/cursor-lego.svg") 16 16, grab !important;
+       }`,
+    );
+    modelo.shadowRoot.adoptedStyleSheets = [
+      ...modelo.shadowRoot.adoptedStyleSheets,
+      hoja,
+    ];
+  });
+}
+
 /* Universos: abrir y cerrar cada banner */
 const botonesMundo = document.querySelectorAll(".mundo-boton");
 

@@ -2,49 +2,22 @@
 
 /* ---------- BASE ---------- */
 @layer base {
-  /* Cursor con forma de mano de minifigura */
+  /* Cursor con forma de cabeza de minifigura */
   @media (pointer: fine) {
-    body {
+    body,
+    html.pinza,
+    html.pinza * {
       cursor:
-        url("../media/universos/mano-abierta.png") 5 10,
-        auto;
-      cursor:
-        -webkit-image-set(
-            url("../media/universos/mano-abierta.png") 1x,
-            url("../media/universos/mano-abierta-2x.png") 2x
-          )
-          5 10,
-        auto;
-      cursor:
-        image-set(
-            url("../media/universos/mano-abierta.png") 1x,
-            url("../media/universos/mano-abierta-2x.png") 2x
-          )
-          5 10,
-        auto;
+        url("../media/universos/cursor-lego.svg") 16 16,
+        auto !important;
     }
 
-    a,
-    button,
-    summary,
-    [role="button"] {
+    :is(a, button, summary, [role="button"]),
+    html.pinza :is(a, button, summary, [role="button"]),
+    html.pinza :is(a, button, summary, [role="button"]) * {
       cursor:
-        url("../media/universos/mano-abierta.png") 5 10,
-        pointer;
-      cursor:
-        -webkit-image-set(
-            url("../media/universos/mano-abierta.png") 1x,
-            url("../media/universos/mano-abierta-2x.png") 2x
-          )
-          5 10,
-        pointer;
-      cursor:
-        image-set(
-            url("../media/universos/mano-abierta.png") 1x,
-            url("../media/universos/mano-abierta-2x.png") 2x
-          )
-          5 10,
-        pointer;
+        url("../media/universos/cursor-lego-enlace.svg") 16 16,
+        pointer !important;
     }
   }
 }
